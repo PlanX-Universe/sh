@@ -101,6 +101,17 @@ object PlanningServices {
     PlanGeneration(state, domain.tasks, domain.operators).process(goal, numberOfPlans)
   }
 
+  def planWithGivenDomainAndProblemPaths(domainPath: String, problemPath: String,
+                                         numberOfPlans: Int = 1): Option[ListBuffer[Plan]] = {
+    val tStart = currentTime
+    val domain = HPDLDomainParser.processDomainFileToObject(domainPath)
+    val problem = HPDLProblemParser.processProblemFileToObject(problemPath)
+    Statistics.parsingTime = (currentTime - tStart)
+
+    val goal = domain.preprocessGoalTaskList(problem.goalTaskList)
+    PlanGeneration(problem.state, domain.tasks, domain.operators).process(goal, numberOfPlans)
+  }
+
   def planWithGivenDomainAndProblemNamePrintPlans(domainName: String, problemName: String, numberOfPlans: Int = 1): Unit = {
     val domainPath = Resources.getDomainPath(domainName)
 

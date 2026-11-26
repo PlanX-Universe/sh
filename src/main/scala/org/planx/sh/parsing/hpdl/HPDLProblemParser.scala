@@ -7,7 +7,7 @@ import org.planx.sh.solving.State
 import org.planx.sh.utility.{DomainRequirements, Messaging}
 
 import scala.collection.mutable.ListBuffer
-import scala.io.Source._
+import scala.io.Source
 
 class HPDLProblemParser extends HPDLParser with Logging {
 
@@ -55,40 +55,48 @@ class HPDLProblemParser extends HPDLParser with Logging {
 
 object HPDLProblemParser extends HPDLProblemParser {
 
-  private def parseStringToObject(input: String) = {
+  // FIX: explicit return type (was inferred as Any because Failure/Error
+  //      branches returned Unit).  Now throws HPDLParseException so line
+  //      and column are never discarded.
+  private def parseStringToObject(input: String): Problem = {
     info(Messaging.printPlanningSystemMessage + "Processing the problem specification.")
     val phrase_problem = phrase(problem)
     val scan_phrased_problem = phrase_problem (new lexical.Scanner(input))
     scan_phrased_problem match {
-      case Success(result, _) => {
+      case Success(result, _) =>
         info(Messaging.printPlanningSystemMessage + "The problem specification is correctly processed.")
-        Some(result).get
-      }
-      case Failure(msg, next) => error(Messaging.printPlanningSystemMessage + "Failure at [" + next.pos.line +"."+ next.pos.column + "] - " + msg)
-      case Error(msg, next) => error(Messaging.printPlanningSystemMessage + "Error at ["+ next.pos.line +"."+ next.pos.column + "] - " + msg)
+        result
+      // FIX: was `error(...)` which logged and returned Unit; callers then
+      //      threw a generic RuntimeException with no position.  Now we throw
+      //      directly with line + column embedded in the message.
+      case Failure(msg, next) =>
+        throw HPDLParseException(msg, next.pos.line, next.pos.column, "Failure")
+      case Error(msg, next) =>
+        throw HPDLParseException(msg, next.pos.line, next.pos.column, "Error")
     }
   }
 
-  private def parseFileToObject(file: String) = parseStringToObject(fromFile(file).mkString)
-
-  def processProblemFileToObject(file: String) = parseFileToObject(file) match {
-    case p: Problem => p
-    case _ => throw new RuntimeException(Messaging.printPlanningSystemMessage + "Processing failed. Please fix the problem file according to the HPDL syntax")
+  // FIX: explicit encoding + resource close (was `fromFile(f).mkString` with
+  //      the platform default charset and no close(), leaking the file handle).
+  private def readFile(file: String): String = {
+    val src = Source.fromFile(file, "UTF-8")
+    try src.mkString finally src.close()
   }
 
-  def processProblemStringToObject(problemString: String) = parseStringToObject(problemString) match {
-    case p: Problem => p
-    case _ => throw new RuntimeException(Messaging.printPlanningSystemMessage + "Processing failed. Please fix the problem file according to the HPDL syntax")
-  }
+  private def parseFileToObject(file: String): Problem = parseStringToObject(readFile(file))
 
-  def checkProblemStringSyntax(input: String) = {
+  def processProblemFileToObject(file: String): Problem = parseFileToObject(file)
+
+  def processProblemStringToObject(problemString: String): Problem = parseStringToObject(problemString)
+
+  def checkProblemStringSyntax(input: String): Unit = {
     info(Messaging.printPlanningSystemMessage + "Processing the problem specification.")
     phrase(problem)(new lexical.Scanner(input)) match {
       case Success(result, _) => info(Messaging.printPlanningSystemMessage + "The problem specification is correctly formulated.")
-      case Failure(msg, next) => error(Messaging.printPlanningSystemMessage + "Failure at [" + next.pos.line +"."+ next.pos.column + "] - " + msg)
-      case Error(msg, next) => error(Messaging.printPlanningSystemMessage + "Error at ["+ next.pos.line +"."+ next.pos.column + "] - " + msg)
+      case Failure(msg, next) => throw HPDLParseException(msg, next.pos.line, next.pos.column, "Failure")
+      case Error(msg, next) => throw HPDLParseException(msg, next.pos.line, next.pos.column, "Error")
     }
   }
 
-  def checkProblemFileSyntax(file: String) = checkProblemStringSyntax(fromFile(file).mkString)
+  def checkProblemFileSyntax(file: String): Unit = checkProblemStringSyntax(readFile(file))
 }

@@ -9,10 +9,12 @@ case class Plan(p: Traversable[InstanceUnifier]) {
   private val steps = p.toList
   val length: Int = steps.length
 
-  def print(): Unit = {
-    for ((op, i) <- steps.reverse.zipWithIndex)
-      println("%4d) ".format(i+1) + op.name + "(" + op.arguments.mkString(",") + ")")
-  }
+  def toSimpleText: String =
+    steps.reverse.zipWithIndex
+      .map { case (op, i) => "%4d) ".format(i + 1) + op.name + "(" + op.arguments.mkString(",") + ")" }
+      .mkString("\n")
+
+  def print(): Unit = println(toSimpleText)
 
   override def toString: String = {
     var result = ""

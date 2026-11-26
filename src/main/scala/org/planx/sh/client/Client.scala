@@ -1,22 +1,116 @@
 package org.planx.sh.client
 
-import org.planx.sh.services.PlanningServices
+import org.planx.sh.parsing.hpdl.HPDLParseException
+import org.planx.sh.services.{CliOptions, PlanningServices}
+import org.planx.sh.solution.Plan
+import org.planx.sh.storing.FileStorer
+import org.planx.sh.utility.{Messaging, Statistics}
 
-object Client extends App {
-  //PlanningServices.planWithGivenDomainAndProblemNamePrintPlans("satellite", "problem", 1)
+import java.io.File
+import scala.collection.mutable.ListBuffer
 
-  //PlanningServices.planWithGivenDomainAndProblemNamePrintPlans("rover", "problem", 1)
+object Client {
+  sealed abstract class Outcome(val status: String, val code: Int)
+  case object Solved   extends Outcome("solved", 0)
+  case object NoPlan   extends Outcome("no plan", 1)
+  case object BadUsage extends Outcome("error", 2)
+  case object Mismatch extends Outcome("domain mismatch", 3)   // produced from P3 on
+  case object Failure  extends Outcome("error", 4)
 
-  //PlanningServices.planWithGivenDomainAndProblemNamePrintPlans("forall", "problem", 1)
+  def main(args: Array[String]): Unit = {
+    val outcome = run(args)
+    Console.flush
+    sys.exit(outcome.code)                                     // the only sys.exit (D12)
+  }
 
-  //PlanningServices.planWithGivenDomainAndProblemNamePrintPlans("dwr", "problem", 1)
+  private def run(args: Array[String]): Outcome = {
+    val parsed = CliOptions.parse(args)
 
-  //PlanningServices.planWithGivenDomainAndProblemNamePrintPlans("deployment", "p-dashboard", 1)
+    val outcome: Outcome = parsed match {
+      case Left(message) =>
+        Console.err.println(usage)
+        Console.err.println(message)
+        BadUsage
+      case Right(options) =>
+        if (options.format == CliOptions.Ipc) {
+          // TODO(P6): delete this guard once IPC output exists — D16
+          Console.err.println(Messaging.printPlanningSystemMessage + "IPC output is not implemented yet — use --format simple")
+          Failure
+        } else {
+          planAndWrite(options)
+        }
+    }
 
-  //PlanningServices.planWithGivenDomainAndProblemNamePrintPlans("cafeteria", "problem", 1)
+    // The library may set a status the caller cannot observe ("stack overflow").
+    Statistics.status = if (Statistics.status.nonEmpty) Statistics.status else outcome.status
 
-  //PlanningServices.planWithGivenDomainAndProblemNamePrintPlans("blocksworld", "problem", 1)
+    val finalOutcome = parsed match {
+      case Right(options) =>
+        options.statsPath match {
+          case Some(path) =>
+            try {
+              Statistics.writeJson(path, baseName(options.domainPath), baseName(options.problemPath), "SH")
+              outcome
+            } catch {
+              // A failed write must not swallow the outcome; it maps to Failure (D22).
+              case e: java.io.IOException => reportFailure(e); Failure
+              case e: RuntimeException    => reportFailure(e); Failure
+            }
+          case None => outcome
+        }
+      case Left(_) =>
+        // Bad usage: no statistics file is written (D22 narrowed).
+        outcome
+    }
 
-  //PlanningServices.planWithGivenDomainAndProblemNamePrintPlans("basic", "problem", 1)
+    parsed match {
+      case Right(options) if options.energy =>
+        Console.err.println(Messaging.printPlanningSystemMessage + "Energy measurement is not implemented yet.")
+      case _ =>
+    }
 
+    finalOutcome
+  }
+
+  private def planAndWrite(options: CliOptions): Outcome = {
+    val outcome =
+      try {
+        PlanningServices.planWithGivenDomainAndProblemPaths(options.domainPath, options.problemPath, 1) match {
+          case None => NoPlan
+          case Some(plans) =>
+            options.planPath match {
+              case Some(path) => FileStorer.writeText(path, planText(plans))
+              case None       => printSimple(plans)
+            }
+            Solved
+        }
+      } catch {
+        case e: HPDLParseException  => reportFailure(e); Failure
+        case e: java.io.IOException => reportFailure(e); Failure
+        case e: RuntimeException    => reportFailure(e); Failure
+      }
+
+    if (options.statsPath.isEmpty && outcome != Failure) Statistics.print()
+    outcome
+  }
+
+  private def printSimple(plans: ListBuffer[Plan]): Unit = {
+    for ((p, i) <- plans.reverse.zipWithIndex) {
+      println("Plan %d:".format(i + 1))
+      p.print()
+      println
+    }
+  }
+
+  private def planText(plans: ListBuffer[Plan]): String =
+    plans.reverse.map(_.toSimpleText).mkString("\n") + "\n"
+
+  private def baseName(path: String): String = new File(path).getName
+
+  private def reportFailure(e: Throwable): Unit =
+    Console.err.println(Messaging.printPlanningSystemMessage +
+      Option(e.getMessage).filter(_.nonEmpty).getOrElse(e.getClass.getSimpleName))
+
+  private def usage: String =
+    "Usage: Client <domain.hpdl> <problem.hpdl> [--format simple|ipc] [--plan <file>] [--stats <file>] [--energy]"
 }
