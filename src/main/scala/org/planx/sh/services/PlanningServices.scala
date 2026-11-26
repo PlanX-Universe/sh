@@ -121,6 +121,6 @@ object PlanningServices {
         }
       case None => "Planning process failed to deliver result."
     }
-    Statistics.print
+    Statistics.print()
   }
 }

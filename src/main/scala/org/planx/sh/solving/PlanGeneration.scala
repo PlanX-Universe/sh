@@ -37,6 +37,7 @@ case class PlanGeneration(_state: State, domainTasks: List[Task], domainOperator
       }
     } catch {
       case e: StackOverflowError => error(Messaging.printPlanningSystemMessage + " Could not find a plan due to stack overflow.")
+        Statistics.status = "stack overflow"
         Statistics.planningTime = (currentTime - tStart)
         Statistics.memory = ManagementFactory.getMemoryMXBean.getHeapMemoryUsage.getUsed
         Statistics.numberOfPlans = plans.size
