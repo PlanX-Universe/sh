@@ -1,7 +1,7 @@
 package org.planx.sh.services
 
 import org.planx.sh.parsing.hpdl.{HPDLDomainParser, HPDLProblemParser}
-import org.planx.sh.problem.Domain
+import org.planx.sh.problem.{Domain, Problem}
 import org.planx.sh.solution.Plan
 import org.planx.sh.utility.{Resources, Statistics}
 import org.planx.sh.solving.PlanGeneration
@@ -101,13 +101,16 @@ object PlanningServices {
     PlanGeneration(state, domain.tasks, domain.operators).process(goal, numberOfPlans)
   }
 
-  def planWithGivenDomainAndProblemPaths(domainPath: String, problemPath: String,
-                                         numberOfPlans: Int = 1): Option[ListBuffer[Plan]] = {
+  def parseDomainAndProblem(domainPath: String, problemPath: String): (Domain, Problem) = {
     val tStart = currentTime
     val domain = HPDLDomainParser.processDomainFileToObject(domainPath)
     val problem = HPDLProblemParser.processProblemFileToObject(problemPath)
     Statistics.parsingTime = (currentTime - tStart)
+    (domain, problem)
+  }
 
+  def planWithParsedDomainAndProblem(domain: Domain, problem: Problem,
+                                     numberOfPlans: Int = 1): Option[ListBuffer[Plan]] = {
     val goal = domain.preprocessGoalTaskList(problem.goalTaskList)
     PlanGeneration(problem.state, domain.tasks, domain.operators).process(goal, numberOfPlans)
   }

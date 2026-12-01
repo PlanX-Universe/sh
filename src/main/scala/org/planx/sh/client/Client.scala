@@ -1,7 +1,7 @@
 package org.planx.sh.client
 
 import org.planx.sh.parsing.hpdl.HPDLParseException
-import org.planx.sh.services.{CliOptions, PlanningServices}
+import org.planx.sh.services.{CliOptions, DomainName, PlanningServices}
 import org.planx.sh.solution.Plan
 import org.planx.sh.storing.FileStorer
 import org.planx.sh.utility.{Messaging, Statistics}
@@ -75,14 +75,22 @@ object Client {
   private def planAndWrite(options: CliOptions): Outcome = {
     val outcome =
       try {
-        PlanningServices.planWithGivenDomainAndProblemPaths(options.domainPath, options.problemPath, 1) match {
-          case None => NoPlan
-          case Some(plans) =>
-            options.planPath match {
-              case Some(path) => FileStorer.writeText(path, planText(plans))
-              case None       => printSimple(plans)
-            }
-            Solved
+        val (domain, problem) = PlanningServices.parseDomainAndProblem(options.domainPath, options.problemPath)
+        if (!DomainName.matches(domain.name, problem.domainName)) {
+          Console.err.println(Messaging.printPlanningSystemMessage +
+            "Domain mismatch: domain '" + domain.name +
+            "' does not match the problem's domain '" + problem.domainName + "'")
+          Mismatch                                   // exit 3, no planning, no plan file (D28/Q8)
+        } else {
+          PlanningServices.planWithParsedDomainAndProblem(domain, problem, 1) match {
+            case None => NoPlan
+            case Some(plans) =>
+              options.planPath match {
+                case Some(path) => FileStorer.writeText(path, planText(plans))
+                case None       => printSimple(plans)
+              }
+              Solved
+          }
         }
       } catch {
         case e: HPDLParseException  => reportFailure(e); Failure
@@ -90,7 +98,7 @@ object Client {
         case e: RuntimeException    => reportFailure(e); Failure
       }
 
-    if (options.statsPath.isEmpty && outcome != Failure) Statistics.print()
+    if (options.statsPath.isEmpty && outcome != Failure && outcome != Mismatch) Statistics.print()
     outcome
   }
 

@@ -51,7 +51,8 @@ class SimpleOutputSuite {
 
     val dt = tempFile(".hpdl", d)
     val pt = tempFile(".hpdl", p)
-    val plans = PlanningServices.planWithGivenDomainAndProblemPaths(dt.getAbsolutePath, pt.getAbsolutePath, 1)
+    val (domain, problem) = PlanningServices.parseDomainAndProblem(dt.getAbsolutePath, pt.getAbsolutePath)
+    val plans = PlanningServices.planWithParsedDomainAndProblem(domain, problem, 1)
 
     assertTrue("new path returned no plan", plans.isDefined)
     assertEquals(legacyAtoms(legacy), atoms(plans.get.head.toSimpleText))
@@ -63,9 +64,26 @@ class SimpleOutputSuite {
 
     val dt = tempFile(".hpdl", d)
     val pt = tempFile(".hpdl", p)
-    val plans = PlanningServices.planWithGivenDomainAndProblemPaths(dt.getAbsolutePath, pt.getAbsolutePath, 1)
+    val (domain, problem) = PlanningServices.parseDomainAndProblem(dt.getAbsolutePath, pt.getAbsolutePath)
+    val plans = PlanningServices.planWithParsedDomainAndProblem(domain, problem, 1)
 
     assertTrue("new path returned no plan", plans.isDefined)
     assertTrue("plan should contain at least one step", atoms(plans.get.head.toSimpleText).nonEmpty)
+  }
+
+  /** 5.3: the split must expose the two parsed objects, and a matching pair must
+    * carry equal declared names (guideline §7 — classpath resources, no `data/`).
+    */
+  @Test def verifyParseExposesMatchingNames(): Unit = {
+    val d = resource("/repository/blocksworld/blocksworld.hpdl")
+    val p = resource("/repository/blocksworld/problem.hpdl")
+
+    val dt = tempFile(".hpdl", d)
+    val pt = tempFile(".hpdl", p)
+    val (domain, problem) = PlanningServices.parseDomainAndProblem(dt.getAbsolutePath, pt.getAbsolutePath)
+
+    assertTrue("domain name should be non-empty", domain.name.nonEmpty)
+    assertTrue("problem domain name should be non-empty", problem.domainName.nonEmpty)
+    assertEquals(domain.name, problem.domainName)
   }
 }
