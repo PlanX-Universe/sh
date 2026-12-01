@@ -12,17 +12,19 @@ import management._
 case class PlanGeneration(_state: State, domainTasks: List[Task], domainOperators: List[Operator]) extends Logging {
   private var nPlans = 0
   var plans = ListBuffer[Plan]()
+  private val d = new Stack[(InstanceUnifier, String, List[InstanceUnifier])]
 
   info(Messaging.printPlanningSystemMessage + "Starting the plan-generation process.")
 
   def process(goalTaskList: List[List[InstanceUnifier]], numPlans: Int): Option[ListBuffer[Plan]] = {
     nPlans = numPlans
     val state = this._state.clone
+    val roots = goalTaskList.flatten
 
     val tStart = currentTime
 
     try {
-      search(goalTaskList, List(), state, new Stack[InstanceUnifier])
+      search(goalTaskList, List(), state, new Stack[InstanceUnifier], roots)
 
       Statistics.planningTime = (currentTime - tStart)
       Statistics.memory = ManagementFactory.getMemoryMXBean.getHeapMemoryUsage.getUsed
@@ -45,21 +47,22 @@ case class PlanGeneration(_state: State, domainTasks: List[Task], domainOperator
     }
   }
 
-  private def search(l: List[List[InstanceUnifier]], r: List[List[InstanceUnifier]], state: State, s: Stack[InstanceUnifier]): Unit = {
+  private def search(l: List[List[InstanceUnifier]], r: List[List[InstanceUnifier]], state: State, s: Stack[InstanceUnifier], roots: List[InstanceUnifier]): Unit = {
     def helper(left: List[List[InstanceUnifier]], right: List[List[InstanceUnifier]]): Boolean = {
       Statistics.numberOfRecursiveCalls += 1
       (left.head.isEmpty, right.isEmpty) match {
         case (true, false) => return helper(List(right.head), right.tail)
         case (true, true) => 
-          plans += Plan(s)
+          plans += Plan(s, d.toList.reverse, roots)
           return !(plans.size < nPlans)
         case (_, _) =>
           left.head.head match {
             case (t: TaskInstance) =>
               Statistics.numberOfEvaluatedStates += 1
-              for (tl <- t.decompose(state, domainTasks, domainOperators)) {
+              for ((mName, tl) <- t.decompose(state, domainTasks, domainOperators)) {
                 Statistics.numberOfDecomposedTasks += 1
                 val instanceList = translateToInstances(tl)
+                d.push((left.head.head, mName, instanceList.flatten))
                 if(instanceList.nonEmpty) {
                   for (instance <- instanceList) {
                     if(helper(List(List(instance.head)), ((instance.tail :::  left.head.tail) :: left.tail ::: right) filter (_ != Nil))) return true
@@ -67,6 +70,7 @@ case class PlanGeneration(_state: State, domainTasks: List[Task], domainOperator
                 } else {
                   if (helper(List(left.head.tail) ++ left.tail, right)) return true
                 }
+                d.pop
               }
               false
             case (o: OperatorInstance) =>

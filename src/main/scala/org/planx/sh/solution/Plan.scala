@@ -4,8 +4,13 @@ import org.planx.sh.solving.InstanceUnifier
 
 /** Beware: the traversable includes a null element at the end. See the
   * implementation of PlanGeneration for more information.
+  *
+  * `decompositions` is the decomposition path (task, method name, subtasks) in push
+  * order for the recorded plan; `roots` is the ordered goal task list.
   */
-case class Plan(p: Traversable[InstanceUnifier]) {
+case class Plan(p: Traversable[InstanceUnifier],
+                decompositions: List[(InstanceUnifier, String, List[InstanceUnifier])] = Nil,
+                roots: List[InstanceUnifier] = Nil) {
   private val steps = p.toList
   val length: Int = steps.length
 

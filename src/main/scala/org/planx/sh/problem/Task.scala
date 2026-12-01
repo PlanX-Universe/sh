@@ -20,13 +20,14 @@ abstract class Task() {
   override def toString = _name + "(" + parameters.mkString(",") + methods +")"
 
   protected trait Instance extends TaskInstance with InstanceUnifier {
-    /** Return an iterator over possible bindings for the first precondition that has at least a single valid binding. */
-    override def decompose(state: State, domainTasks: List[Task], domainOperators: List[Operator]) = {
+    /** Return an iterator over the decompositions of the first method with at least a single
+      * valid binding; every decomposition is paired with that method's name. */
+    override def decompose(state: State, domainTasks: List[Task], domainOperators: List[Operator]): Iterator[(String, TaskList)] = {
       //println("state: " + state)
       val i = (for (
         m <- methods.iterator
       ) yield {
-        m.precondition.getBindings(state, binding).map(instantiateTaskList(_, deepCloneTaskList(m.taskList, domainTasks, domainOperators)))
+        m.precondition.getBindings(state, binding).map(b => (m.name, instantiateTaskList(b, deepCloneTaskList(m.taskList, domainTasks, domainOperators))))
 
       }).find(_.nonEmpty).getOrElse(Iterator.empty)
       i

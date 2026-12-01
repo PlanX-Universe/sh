@@ -18,7 +18,10 @@ trait InstanceUnifier extends TaskUnifier {
 
   /** Returns an iterator of possible decompositions. */
   def decompose2(state: State): Iterator[Binding]
-  def decompose(state: State, domainTasks: List[Task], domainOperators: List[Operator]): Iterator[TaskList]
+
+  /** Returns an iterator over the decompositions of this task; each decomposition is paired
+    * with the name of the method that produced it. */
+  def decompose(state: State, domainTasks: List[Task], domainOperators: List[Operator]): Iterator[(String, TaskList)]
 
   /** Methods to "execute" or "undo" a task to/from the state.
     * This is generally only overridden in the OperatorTemplate subclass, because
