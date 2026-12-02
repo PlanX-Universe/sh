@@ -27,4 +27,40 @@ case class Plan(p: Traversable[InstanceUnifier],
       result += (i+1) + ". " + op.name + "(" + op.arguments.mkString(",") + ")" + "\n"
     result
   }
+
+  /** The plan in the task's IPC format: `==>` … `<==`, one action line per step (plan order),
+    * a `root` line, then one line per recorded decomposition. `bk-` bookkeeping tasks are omitted
+    * everywhere. Ids are assigned roots first, then decomposition entries in push order, giving a
+    * subtask an id as it is first met. LF only, and the text ends with a newline.
+    */
+  def toIPC: String = {
+    // Boxed on purpose: a missing key must come back as null, not an unboxed 0.
+    val ids = new java.util.IdentityHashMap[InstanceUnifier, java.lang.Integer]()
+    var next = 0
+    def idOf(task: InstanceUnifier): Int = {
+      val known = ids.get(task)
+      if (known != null) known.intValue
+      else { ids.put(task, java.lang.Integer.valueOf(next)); next += 1; next - 1 }
+    }
+
+    val rootTasks = roots.filterNot(isBookkeeping)
+    rootTasks.foreach(idOf)
+    for ((task, _, subtasks) <- decompositions) {
+      idOf(task)
+      subtasks.filterNot(isBookkeeping).foreach(idOf)
+    }
+
+    val actionLines = steps.reverse.filterNot(isBookkeeping).map(t => render(idOf(t), t))
+    val rootLine    = "root" + rootTasks.map(t => " " + idOf(t)).mkString
+    val decompLines = decompositions.filterNot(e => isBookkeeping(e._1)).map { case (task, method, subtasks) =>
+      render(idOf(task), task) + " -> " + method + subtasks.filterNot(isBookkeeping).map(t => " " + idOf(t)).mkString
+    }
+
+    ("==>" :: actionLines ::: rootLine :: decompLines ::: List("<==")).mkString("\n") + "\n"
+  }
+
+  private def isBookkeeping(task: InstanceUnifier): Boolean = task.name.startsWith("bk-")
+
+  private def render(id: Int, task: InstanceUnifier): String =
+    id + " " + task.name + (if (task.arguments.isEmpty) "" else " " + task.arguments.mkString(" "))
 }

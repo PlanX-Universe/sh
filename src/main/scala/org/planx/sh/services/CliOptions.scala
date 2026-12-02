@@ -18,8 +18,7 @@ object CliOptions {
 
   def parse(args: Array[String]): Either[String, CliOptions] = {
     var i = 0
-    // TODO(P6): Ipc is the default per 5.2 — flipped in P6
-    var format: Format = Simple
+    var format: Format = Ipc
     var formatSeen = false
     var planPath: Option[String] = None
     var statsPath: Option[String] = None

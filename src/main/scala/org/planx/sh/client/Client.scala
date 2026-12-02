@@ -32,13 +32,7 @@ object Client {
         Console.err.println(message)
         BadUsage
       case Right(options) =>
-        if (options.format == CliOptions.Ipc) {
-          // TODO(P6): delete this guard once IPC output exists — D16
-          Console.err.println(Messaging.printPlanningSystemMessage + "IPC output is not implemented yet — use --format simple")
-          Failure
-        } else {
-          planAndWrite(options)
-        }
+        planAndWrite(options)
     }
 
     // The library may set a status the caller cannot observe ("stack overflow").
@@ -86,8 +80,8 @@ object Client {
             case None => NoPlan
             case Some(plans) =>
               options.planPath match {
-                case Some(path) => FileStorer.writeText(path, planText(plans))
-                case None       => printSimple(plans)
+                case Some(path) => FileStorer.writeText(path, planOutput(plans, options.format))
+                case None       => printPlan(plans, options.format)
               }
               Solved
           }
@@ -98,7 +92,8 @@ object Client {
         case e: RuntimeException    => reportFailure(e); Failure
       }
 
-    if (options.statsPath.isEmpty && outcome != Failure && outcome != Mismatch) Statistics.print()
+    if (options.statsPath.isEmpty && options.format == CliOptions.Simple &&
+        outcome != Failure && outcome != Mismatch) Statistics.print()
     outcome
   }
 
@@ -112,6 +107,17 @@ object Client {
 
   private def planText(plans: ListBuffer[Plan]): String =
     plans.reverse.map(_.toSimpleText).mkString("\n") + "\n"
+
+  /** 5.2 asks for one plan, so IPC mode renders the (single) plan as 5.4 defines it. */
+  private def planOutput(plans: ListBuffer[Plan], format: CliOptions.Format): String = format match {
+    case CliOptions.Ipc    => plans.reverse.head.toIPC
+    case CliOptions.Simple => planText(plans)
+  }
+
+  private def printPlan(plans: ListBuffer[Plan], format: CliOptions.Format): Unit = format match {
+    case CliOptions.Ipc    => print(planOutput(plans, format))   // toIPC already ends with '\n'
+    case CliOptions.Simple => printSimple(plans)
+  }
 
   private def baseName(path: String): String = new File(path).getName
 

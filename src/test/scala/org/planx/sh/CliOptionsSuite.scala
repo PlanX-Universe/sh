@@ -16,9 +16,9 @@ class CliOptionsSuite {
     case Right(o) => fail("unexpected Right: " + o); throw new RuntimeException("unexpected Right")
   }
 
-  @Test def verifyDefaultsToSimple(): Unit = {
+  @Test def verifyDefaultsToIpc(): Unit = {
     val o = ok(Array("d.hpdl", "p.hpdl"))
-    assertEquals(CliOptions.Simple, o.format)
+    assertEquals(CliOptions.Ipc, o.format)
     assertTrue(o.planPath.isEmpty)
     assertTrue(o.statsPath.isEmpty)
     assertFalse(o.energy)
