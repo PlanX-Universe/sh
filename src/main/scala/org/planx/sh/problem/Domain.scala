@@ -80,8 +80,11 @@ case class Domain(name: String,
     val goalPredicates = translateToPredicates(goalTaskList)
     goalPredicates map (gp => gp map (p => findTask(p) match {
       case List() => findOperator(p) match {
-        case List() => throw new RuntimeException("The " + p + " cannot be found in the domain specification.")
-        case o: Operator => o(p.arguments)
+        case List() => throw new RuntimeException("The goal task " + p + " cannot be found in the domain specification.")
+        // FIX: findOperator returns a List[Operator], so `case o: Operator` could never match it and a
+        //      goal task naming an operator (the bk-goal-* checks appended to rover/rover-ext goals)
+        //      threw scala.MatchError. Take the first operator, as the task branch below takes l.head.
+        case o :: _ => o(p.arguments)
       }
       case l => /*fillTask(l.head)*/l.head(p.arguments)
     }))
