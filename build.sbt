@@ -1,3 +1,6 @@
+import sbtassembly.MergeStrategy
+import sbtassembly.PathList
+
 val commonsCodecV = "1.9"
 val logbackClassicV = "1.1.2"
 scalaVersion := "2.11.12"
@@ -21,3 +24,13 @@ lazy val shPlanningSystem = (project in file("."))
       "com.typesafe.akka" %% "akka-http" % "10.1.15"
   )
   )
+
+Compile / mainClass := Some("org.planx.sh.client.Client")
+assembly / assemblyJarName := "sh.jar"
+assembly / assemblyMergeStrategy := {
+  case PathList("META-INF", "MANIFEST.MF") => MergeStrategy.discard   // stray HTTPServer manifest
+  case PathList("META-INF", xs @ _*)       => MergeStrategy.discard
+  case "reference.conf"                    => MergeStrategy.concat     // akka/spray need this
+  case "application.conf"                  => MergeStrategy.concat
+  case x                                   => MergeStrategy.first
+}
