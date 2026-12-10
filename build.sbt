@@ -26,7 +26,7 @@ lazy val shPlanningSystem = (project in file("."))
   )
 
 Compile / mainClass := Some("org.planx.sh.client.Client")
-assembly / assemblyJarName := "sh.jar"
+assembly / assemblyJarName := "sh-mb.jar"
 assembly / assemblyMergeStrategy := {
   case PathList("META-INF", "MANIFEST.MF") => MergeStrategy.discard   // stray HTTPServer manifest
   case PathList("META-INF", xs @ _*)       => MergeStrategy.discard

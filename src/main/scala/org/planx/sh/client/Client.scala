@@ -43,7 +43,7 @@ object Client {
         options.statsPath match {
           case Some(path) =>
             try {
-              Statistics.writeJson(path, baseName(options.domainPath), baseName(options.problemPath), "SH")
+              Statistics.writeJson(path, baseName(options.domainPath), baseName(options.problemPath), "SH-MB")
               outcome
             } catch {
               // A failed write must not swallow the outcome; it maps to Failure (D22).

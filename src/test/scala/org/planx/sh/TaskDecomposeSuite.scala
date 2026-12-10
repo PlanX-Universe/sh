@@ -5,7 +5,12 @@ import org.junit.Assert._
 import org.planx.sh.problem.{Constant, Method, Operator, Predicate, Task, TaskList, Var}
 import org.planx.sh.solving.{Bindable, ExpressionAtomic, ExpressionNil, ExpressionNot, InstanceUnifier, State}
 
-/** 5.4(a): decompose pairs every decomposition with the method that produced it. */
+/** 5.4(a): decompose pairs every decomposition with the method that produced it.
+  *
+  * Branch note: this suite lives on `sh-mb`, where every method is tried in declaration order.
+  * The `sh` branch keeps its own copy of this file, which asserts the "first method that binds
+  * wins" contract instead. Only `verifyYieldsEveryMethodInDeclarationOrder` differs between the
+  * two branches; the other four tests hold identically on both. */
 class TaskDecomposeSuite {
 
   private val emptyList = TaskList("sequence", List())
@@ -27,11 +32,14 @@ class TaskDecomposeSuite {
     t(List())
   }
 
-  @Test def verifyNamesFirstMethodWhosePreconditionBinds(): Unit = {
+  /** SH: only `first` was yielded (`Task.scala` used `.find(_.nonEmpty)`).
+    * SH-MB: `second` is still reachable, so both are yielded, in declaration order. */
+  @Test def verifyYieldsEveryMethodInDeclarationOrder(): Unit = {
     val inst = instanceWith(
       Method("first", ExpressionNil(), emptyList),
       Method("second", ExpressionNil(), emptyList))
-    assertEquals(List(("first", emptyList)), inst.decompose(new State, List(), List()).toList)
+    assertEquals(List(("first", emptyList), ("second", emptyList)),
+      inst.decompose(new State, List(), List()).toList)
   }
 
   @Test def verifySkipsMethodWhosePreconditionFails(): Unit = {
@@ -56,7 +64,12 @@ class TaskDecomposeSuite {
     assertEquals(Set("p(a)", "p(b)"), result.map { case (_, tl) => tl.tasks.head.toString }.toSet)
   }
 
-  /** The first method that *binds* is the third one declared; the fourth also binds and must be ignored. */
+  /** A method that fails to bind must not produce a decomposition, on either branch.
+    * Verified fixture contents: `no1`, `no2` and `no5` are `ExpressionNot(ExpressionNil())` and
+    * therefore never bind (`ExpressionNot` returns a single binding only when its inner expression
+    * has none). `yes3` is also an `ExpressionNot(ExpressionNil())` — despite its name it does not
+    * bind either. `yes4` is the only method that binds, so SH and SH-MB agree here and this test is
+    * unchanged on `sh-mb`. Its name is a legacy artefact of the original fixture. */
   @Test def verifyNamesTheThirdMethodWhenEarlierOnesFail(): Unit = {
     val inst = instanceWith(
       Method("no1", ExpressionNot(ExpressionNil()), emptyList),

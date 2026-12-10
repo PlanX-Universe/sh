@@ -20,18 +20,19 @@ abstract class Task() {
   override def toString = _name + "(" + parameters.mkString(",") + methods +")"
 
   protected trait Instance extends TaskInstance with InstanceUnifier {
-    /** Return an iterator over the decompositions of the first method with at least a single
-      * valid binding; every decomposition is paired with that method's name. */
-    override def decompose(state: State, domainTasks: List[Task], domainOperators: List[Operator]): Iterator[(String, TaskList)] = {
-      //println("state: " + state)
-      val i = (for (
-        m <- methods.iterator
-      ) yield {
-        m.precondition.getBindings(state, binding).map(b => (m.name, instantiateTaskList(b, deepCloneTaskList(m.taskList, domainTasks, domainOperators))))
-
-      }).find(_.nonEmpty).getOrElse(Iterator.empty)
-      i
-    }
+    /** Return an iterator over the decompositions of every method, in declaration order, pairing
+      * each decomposition with the name of the method that produced it. Unlike SH, a method that
+      * binds does not hide the methods declared after it: once its bindings are exhausted the next
+      * method is tried.
+      *
+      * The iterator is lazy: a method's precondition is evaluated only when the search asks for
+      * that method's first decomposition, and each method's own bindings are produced lazily too.
+      * That matters because a failing branch may run for a long time before the next method is
+      * reached. */
+    override def decompose(state: State, domainTasks: List[Task], domainOperators: List[Operator]): Iterator[(String, TaskList)] =
+      methods.iterator.flatMap(m =>
+        m.precondition.getBindings(state, binding).map(b =>
+          (m.name, instantiateTaskList(b, deepCloneTaskList(m.taskList, domainTasks, domainOperators)))))
 
     override def decompose2(state: State) = Iterator.empty
 
