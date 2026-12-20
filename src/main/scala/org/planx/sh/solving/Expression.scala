@@ -3,7 +3,6 @@ package org.planx.sh.solving
 import org.planx.sh.problem.{Term, Var}
 
 import scala.collection.immutable._
-import scala.language.{implicitConversions, postfixOps}
 
 trait Expression {
   def getBindings(state: State, binding: Binding): Iterator[Binding]
@@ -24,7 +23,7 @@ trait ExpressionConversions  {
   }
 
   private def bindable(params: Any): Bindable = params match {
-    case params: List[Term] => Bindable(params)
+    case params: List[_] => Bindable(params.asInstanceOf[List[Term]])
     case params: Term => Bindable(List(params))
     case params: Product => Bindable(fProduct(params).toList)
     case _ => throw new RuntimeException("Somethings wrong with " + params)
@@ -33,12 +32,12 @@ trait ExpressionConversions  {
   /** Task to create a 'forall' precondition. */
   def forall(params: List[Var], leftExpr: Expression, rightExpr: Expression) = ExpressionForall(params, leftExpr, rightExpr)
 
-  implicit def createAtomic(predicateName: String) = new {
-    def ->(params: Any) = ExpressionAtomic(predicateName, bindable(params))
+  implicit class AtomicBuilder(predicateName: String) {
+    def ->(params: Any): ExpressionAtomic = ExpressionAtomic(predicateName, bindable(params))
   }
 
-  implicit def createComparison(comparator: String) = new {
-    def compare(params: List[FunExpression]) = ExpressionComparison(Comparison(comparator, params))
+  implicit class ComparisonBuilder(comparator: String) {
+    def compare(params: List[FunExpression]): ExpressionComparison = ExpressionComparison(Comparison(comparator, params))
   }
 }
 
@@ -91,9 +90,9 @@ case class ExpressionAnd(left: Expression, right: Expression) extends Expression
 case class ExpressionOr(left: Expression, right: Expression) extends Expression {
 
   def getBindings(state: State, binding: Binding) = {
-    val iterators = left.getBindings(state, binding)
-    if(iterators.isEmpty) right.getBindings(state, binding)
-    else left.getBindings(state, binding) ++ right.getBindings(state, binding)
+    val leftBindings = left.getBindings(state, binding)
+    if (!leftBindings.hasNext) right.getBindings(state, binding)
+    else leftBindings ++ right.getBindings(state, binding)
   }
 
   //override def toString = left + " or " + right
@@ -120,10 +119,20 @@ case class ExpressionForall(params: List[Term], firstExpr: Expression, secondExp
     */
 
   def getBindings(state: State, binding: Binding): Iterator[Binding] = {
-    val iterators = firstExpr.getBindings(state, binding).map(_ filter params.asInstanceOf[List[Var]]).map(secondExpr.getBindings(state, _))
+    /** Keep the incoming binding and the quantified variables; drop other variables bound by firstExpr. */
+    val visible = binding.keys.toList ++ params.asInstanceOf[List[Var]]
+    val iterators = firstExpr.getBindings(state, binding).map(_ filter visible).map(secondExpr.getBindings(state, _))
     /** Note: when there are no iterators, it means there are no bindings
       * to begin with which makes the forall precondition evaluate to truth. */
-    if (iterators.nonEmpty && iterators.exists(_ isEmpty)) Iterator.empty
+    if (iterators.nonEmpty && iterators.exists(_.isEmpty)) Iterator.empty
     else Iterator.single(binding)
   }
+}
+/** (exists (?x ...) e): holds if `expr` has a solution. Returns the incoming binding once and binds no
+  * variable outside it. The quantified variables are renamed apart when the condition is built, so they
+  * cannot be confused with variables of the enclosing condition. */
+case class ExpressionExists(params: List[Term], expr: Expression) extends Expression {
+  def getBindings(state: State, binding: Binding): Iterator[Binding] =
+    if (expr.getBindings(state, binding).hasNext) Iterator.single(binding)
+    else Iterator.empty
 }

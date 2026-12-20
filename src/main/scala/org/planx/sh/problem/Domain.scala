@@ -1,7 +1,9 @@
 package org.planx.sh.problem
 
 import org.planx.sh.problem
-import org.planx.sh.solving.{Expression, ExpressionAnd, ExpressionAtomic, ExpressionComparison, ExpressionForall, ExpressionImply, ExpressionNil, ExpressionNot, ExpressionOr, Function, InstanceUnifier, TaskUnifier}
+import org.planx.sh.solving.{Bindable, Binding, ConditionOrder, State}
+import org.planx.sh.utility.DomainRequirements
+import org.planx.sh.solving.{Expression, ExpressionAnd, ExpressionAtomic, ExpressionComparison, ExpressionExists, ExpressionForall, ExpressionImply, ExpressionNil, ExpressionNot, ExpressionOr, Function, InstanceUnifier, TaskUnifier}
 
 case class DomainMethod(name: String = "", precondition: Expression, tasks: TaskList)
 case class DomainTask(name: String, parameters: List[Term])
@@ -15,13 +17,14 @@ case class Domain(name: String,
                   functions: List[Function],
                   _operators: List[DomainOperator],
                   uncoupledTasks: List[(DomainTask, List[DomainMethod])],
-                  axioms: List[Axiom]) {
+                  axioms: List[Axiom],
+                  constants: List[ProblemObject] = Nil) {
   private var coupled: List[Task] = List()
 
   val operators: List[Operator] = _operators map (o => new Operator(){
     _name = o.name
     parameters = o.parameters
-    precondition = o.precondition
+    precondition = ConditionOrder.pushFilters(o.precondition)
     add = o.add
     delete = o.delete
     assignment = o.assignment
@@ -45,12 +48,15 @@ case class Domain(name: String,
         parameters = ut._1.parameters
       }
       ut._2 foreach (method => {
-        task.addMethod(Method(method.name, checkPreconditionsForAxioms(method.precondition), method.tasks))
+        task.addMethod(Method(method.name, ConditionOrder.pushFilters(checkPreconditionsForAxioms(method.precondition)), method.tasks))
       })
       task
     }
       )
   }
+
+  /** A condition as SH evaluates it: derived predicates replaced by their axioms, filters moved forward. */
+  def prepareCondition(condition: Expression): Expression = ConditionOrder.pushFilters(checkPreconditionsForAxioms(condition))
 
   private def checkPreconditionsForAxioms(precondition: Expression): Expression = {
     precondition match {
@@ -61,16 +67,53 @@ case class Domain(name: String,
       case imply: ExpressionImply => ExpressionImply(checkPreconditionsForAxioms(imply.first), checkPreconditionsForAxioms(imply.second))
       case comparison: ExpressionComparison => comparison
       case forall: ExpressionForall => ExpressionForall(forall.params, checkPreconditionsForAxioms(forall.firstExpr), checkPreconditionsForAxioms(forall.secondExpr))
+      case exists: ExpressionExists => ExpressionExists(exists.params, checkPreconditionsForAxioms(exists.expr))
       case nil: ExpressionNil => nil
     }
   }
 
-  private def iterateAxioms(atomic: ExpressionAtomic): Expression = {
-    var resultExpression: Expression = atomic
-    for (axiom <- axioms )
-      if (axiom.n.equals(atomic.predicateName)) resultExpression = axiom
-    resultExpression
+  /** Replace an atom whose predicate is derived by the axiom applied to the atom's arguments.
+    * Several axioms for the same predicate are alternatives and are combined with `or`. */
+  /** The root type every object belongs to, declared or not. */
+  final val RootType = "object"
+
+  /** Declared types, the supertypes they name, and the root type. */
+  def typeNames: Set[String] =
+    (types.map(_.name) ++ types.map(_.supertype).filter(_ != DomainRequirements.NOTYPE)).toSet + RootType
+
+  /** The supertypes of a type, ending with the root type: all types reachable through the declared
+    * (type, supertype) pairs, nearest first. A type can have several supertypes. */
+  def supertypesOf(typeName: String): List[String] = {
+    val parents: Map[String, List[String]] = types.groupBy(_.name).map { case (n, ts) => n -> ts.map(_.supertype).distinct }
+    val found = scala.collection.mutable.LinkedHashSet[String]()
+    var frontier = List(typeName)
+    while (frontier.nonEmpty) {
+      val next = frontier.flatMap(t => parents.getOrElse(t, Nil))
+        .filter(st => st != DomainRequirements.NOTYPE && st != RootType && st != typeName && !found.contains(st)).distinct
+      found ++= next
+      frontier = next
+    }
+    if (typeName == RootType) Nil else found.toList :+ RootType
   }
+
+  /** Add the domain's constants to the state, as objects of their types, and make every object an
+    * instance of all its supertypes and of the root type: an object of type t
+    * is represented by the atom (t o), and (s o) is added for each supertype s of t. Returns the state. */
+  def withTypeAtoms(state: State): State = {
+    for (c <- constants) state.add(c._type, Array(Constant(c._value)))
+    val x = Var(Symbol("?object"))
+    for (t <- typeNames + DomainRequirements.NOTYPE; supertypes = supertypesOf(t) if supertypes.nonEmpty) {
+      val objects = state.getBindings(t, Bindable(List(x)), Binding()).flatMap(_.get(x)).toList
+      for (o <- objects; s <- supertypes) state.add(s, Array(o))
+    }
+    state
+  }
+
+  private def iterateAxioms(atomic: ExpressionAtomic): Expression =
+    axioms.filter(_.n.equals(atomic.predicateName)).map(_.apply(atomic.blueprint): Expression) match {
+      case Nil          => atomic
+      case first :: rest => rest.foldLeft(first)((acc, axiom) => ExpressionOr(acc, axiom))
+    }
 
   private def findTask(p: Predicate) =  tasks.filter(task => task._name.equals(p.name) & task.parameters.size == p.arguments.size)
 
@@ -148,7 +191,7 @@ case class Domain(name: String,
 
   private def perm[T](n: Int, l: List[T]): List[List[T]] =  n match {
     case 0 => List(List())
-    case _ => for(el <- l; sl <- perm(n-1, l filter (_ != el))) yield el :: sl
+    case _ => for ((el, i) <- l.zipWithIndex; sl <- perm(n - 1, l.patch(i, Nil, 1))) yield el :: sl
   }
 
   /** Validates that every atomic predicate used in operator preconditions/effects,
@@ -162,7 +205,7 @@ case class Domain(name: String,
       predicates.map(_.name) ++
       functions.map(_.name) ++
       axioms.map(_.n) ++
-      types.map(_.name)
+      typeNames
     ).toSet
 
     val validTaskRefs: Set[String] = (tasks.map(_._name) ++ operators.map(_._name)).toSet
@@ -178,9 +221,11 @@ case class Domain(name: String,
       case not: ExpressionNot => visitExpression(not.precond, location)
       case or: ExpressionOr => { visitExpression(or.left, location); visitExpression(or.right, location) }
       case imply: ExpressionImply => { visitExpression(imply.first, location); visitExpression(imply.second, location) }
-      case comparison: ExpressionComparison => // comparisons don't refer to atomic predicates
+      case _: ExpressionComparison => // comparisons don't refer to atomic predicates
       case forall: ExpressionForall => { visitExpression(forall.firstExpr, location); visitExpression(forall.secondExpr, location) }
-      case nil: ExpressionNil => // nothing to check
+      case exists: ExpressionExists => visitExpression(exists.expr, location)
+      case _: ExpressionNil => // nothing to check
+      case _: Axiom => // a derived predicate substituted for an atom; its name is declared by the axiom itself
     }
 
     def visitEffect(e: Effect, location: String): Unit = e match {

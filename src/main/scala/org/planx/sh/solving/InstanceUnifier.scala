@@ -26,8 +26,14 @@ trait InstanceUnifier extends TaskUnifier {
   /** Methods to "execute" or "undo" a task to/from the state.
     * This is generally only overridden in the OperatorTemplate subclass, because
     * that has an actual effect on the state. */
-  def execute(state: State, binding: Binding): Unit = Unit
-  def undo(state: State): Unit = Unit
+  /** The task this instance was created by when decomposing it (null for goal tasks), and the number of
+    * actions executed on the current search path when this instance itself was decomposed (-1 if not yet).
+    * Used by loop detection. */
+  var parent: InstanceUnifier = null
+  var decomposedAtAction: Long = -1L
+
+  def execute(state: State, binding: Binding): Unit = ()
+  def undo(state: State): Unit = ()
 
   /** Method 'assignValues' assigns actual values to the task parameters
     * given a particular binding and mementos. It is used when the task is a part

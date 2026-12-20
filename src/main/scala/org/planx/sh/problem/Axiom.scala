@@ -13,14 +13,33 @@ abstract class Axiom(name: String, generalArguments: Bindable) extends Expressio
     /** Check that generalArguments override the specificArguments. */
     if (specificArguments == null) throw new RuntimeException(Messaging.printPlanningSystemComponentMessage("Axiom") + "Cannot use axiom without #apply!")
 
-    /** Apply binding to specificArguments to get arguments that can be unified with the generalArguments. */
-    generalArguments.unify(specificArguments.apply(binding), Binding()) match {
-      case Some(_binding) => {
-        val defined = (for (pre <- preconditions.iterator) yield pre.getBindings(state, _binding)).find(!_.isEmpty).isDefined
-        if (defined) Iterator.single(binding)
+    /** The caller's arguments under its binding: values, or variables the caller has not bound yet ("open"). */
+    val actual = specificArguments.apply(binding)
+    if (actual.length != generalArguments.arguments.length) return Iterator.empty
+    val (open, given) = generalArguments.arguments.zip(actual).partition(_._2.isInstanceOf[Var])
+
+    /** Bind the axiom's own parameters to the values the caller gives. */
+    Bindable(given.map(_._1)).unify(given.map(_._2), Binding()) match {
+      case None => Iterator.empty
+      case Some(inner) if open.isEmpty =>
+        /** Nothing to bind for the caller: the axiom only checks. */
+        if (preconditions.exists(pre => pre.getBindings(state, inner).hasNext)) Iterator.single(binding)
         else Iterator.empty
-      }
-      case _ => Iterator.empty
+      case Some(inner) =>
+        /** Each distinct way the axiom holds binds the caller's open variables once. */
+        val seen = scala.collection.mutable.Set[List[Term]]()
+        preconditions.iterator.flatMap(pre => pre.getBindings(state, inner)).flatMap { b =>
+          val values = open.map { case (general, _) => general match {
+            case v: Var => b.get(v)
+            case value  => Some(value)
+          }}
+          if (values.exists(_.isEmpty) || !seen.add(values.map(_.get))) None
+          else open.map(_._2.asInstanceOf[Var]).zip(values.map(_.get))
+            .foldLeft(Option(binding)) {
+              case (Some(acc), (v, value)) => acc.bind(v, value)
+              case (None, _)               => None
+            }
+        }
     }
   }
 

@@ -72,13 +72,13 @@ object Calculator {
     */
   def compare(operation: (String, List[Any])): Boolean = {
     operation match {
-      case ("<", arguments: List[Number])   => functionate(arguments, { case (x: Double, y: Double) => x < y })
-      case ("<=", arguments: List[Number])  => functionate(arguments, { case (x: Double, y: Double) => x <= y })
-      case (">", arguments: List[Number])   => functionate(arguments, { case (x: Double, y: Double) => x > y })
-      case (">=", arguments: List[Number])  => functionate(arguments, { case (x: Double, y: Double) => x >= y })
-      case ("=", arguments: List[Any])      => functionate(arguments, { case (x, y) => x == y })
-      case ("!=", arguments: List[Any])     => functionate(arguments, { case (x, y) => x != y })
-      case ("member", arguments: List[Term]) => {
+      case ("<", arguments: List[_])   => functionate(arguments, { case (x: Double, y: Double) => x < y })
+      case ("<=", arguments: List[_])  => functionate(arguments, { case (x: Double, y: Double) => x <= y })
+      case (">", arguments: List[_])   => functionate(arguments, { case (x: Double, y: Double) => x > y })
+      case (">=", arguments: List[_])  => functionate(arguments, { case (x: Double, y: Double) => x >= y })
+      case ("=", arguments: List[_])      => functionate(arguments, { case (x, y) => x == y })
+      case ("!=", arguments: List[_])     => functionate(arguments, { case (x, y) => x != y })
+      case ("member", arguments: List[_]) => {
         arguments.tail.head match {
           //case p: Params => p.parameters.contains(params.head)
           case _ => arguments.tail.contains(arguments.head)
@@ -95,19 +95,22 @@ object Calculator {
     */
   def calculate(operation: (String, List[Term])): Number = {
     operation match {
-      case ("+", arguments: List[Number])   => Number(arguments.foldLeft(0.0)((acc, v) => acc + v.n))
-      case ("-", arguments: List[Number])   => Number(arguments.head.n - arguments.tail.foldLeft(0.0)((acc, v) => acc + v.n))
-      case ("*", arguments: List[Number])   => Number(arguments.foldLeft(1.0)((acc, v) => acc * v.n))
-      case ("/", arguments: List[Number])   => Number(arguments.head.n / arguments.tail.foldLeft(1.0)((acc, v) => acc * v.n))
-      case ("^", arguments: List[Number])   => Number(compute(arguments.head.n, arguments.tail))
+      case ("+", arguments: List[_])   => Number(numbers(arguments).foldLeft(0.0)((acc, v) => acc + v.n))
+      case ("-", arguments: List[_])   => Number(numbers(arguments).head.n - numbers(arguments).tail.foldLeft(0.0)((acc, v) => acc + v.n))
+      case ("*", arguments: List[_])   => Number(numbers(arguments).foldLeft(1.0)((acc, v) => acc * v.n))
+      case ("/", arguments: List[_])   => Number(numbers(arguments).head.n / numbers(arguments).tail.foldLeft(1.0)((acc, v) => acc * v.n))
+      case ("^", arguments: List[_])   => Number(compute(numbers(arguments).head.n, numbers(arguments).tail))
       case _                                => throw new RuntimeException("Unsupported arithmetic operation!")
     }
   }
 
+  /** The arguments of an arithmetic operation, which are numbers. */
+  private def numbers(arguments: List[_]): List[Number] = arguments.asInstanceOf[List[Number]]
+
   protected def functionate(list: List[Any], f: (Any, Any) => Boolean): Boolean = {
     list match {
       case Nil => true
-      case e :: Nil => true
+      case _ :: Nil => true
       case e1 :: rest => {
         (e1, rest.head) match {
           case (s: Number, r: Number) => f(s.n, r.n) && functionate(rest, f)

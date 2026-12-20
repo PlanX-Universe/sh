@@ -8,7 +8,7 @@ import org.planx.sh.solving.InstanceUnifier
   * `decompositions` is the decomposition path (task, method name, subtasks) in push
   * order for the recorded plan; `roots` is the ordered goal task list.
   */
-case class Plan(p: Traversable[InstanceUnifier],
+case class Plan(p: Iterable[InstanceUnifier],
                 decompositions: List[(InstanceUnifier, String, List[InstanceUnifier])] = Nil,
                 roots: List[InstanceUnifier] = Nil) {
   private val steps = p.toList
@@ -24,13 +24,13 @@ case class Plan(p: Traversable[InstanceUnifier],
   override def toString: String = {
     var result = ""
     for ((op, i) <- steps.reverse.zipWithIndex)
-      result += (i+1) + ". " + op.name + "(" + op.arguments.mkString(",") + ")" + "\n"
+      result += s"${i + 1}. " + op.name + "(" + op.arguments.mkString(",") + ")" + "\n"
     result
   }
 
   /** The plan in the task's IPC format: `==>` … `<==`, one action line per step (plan order),
     * a `root` line, then one line per recorded decomposition. `bk-` bookkeeping tasks are omitted
-    * everywhere. Ids are assigned roots first, then decomposition entries in push order, giving a
+    * everywhere; a bookkeeping root is replaced by its subtasks. Ids are assigned roots first, then decomposition entries in push order, giving a
     * subtask an id as it is first met. LF only, and the text ends with a newline.
     */
   def toIPC: String = {
@@ -43,7 +43,11 @@ case class Plan(p: Traversable[InstanceUnifier],
       else { ids.put(task, java.lang.Integer.valueOf(next)); next += 1; next - 1 }
     }
 
-    val rootTasks = roots.filterNot(isBookkeeping)
+    // a bookkeeping task among the roots (the task binding the goal tasks' variables) stands for its subtasks
+    def expand(task: InstanceUnifier): List[InstanceUnifier] =
+      if (!isBookkeeping(task)) List(task)
+      else decompositions.find(_._1 eq task).map(_._3.flatMap(expand)).getOrElse(Nil)
+    val rootTasks = roots.flatMap(expand)
     rootTasks.foreach(idOf)
     for ((task, _, subtasks) <- decompositions) {
       idOf(task)
@@ -62,5 +66,5 @@ case class Plan(p: Traversable[InstanceUnifier],
   private def isBookkeeping(task: InstanceUnifier): Boolean = task.name.startsWith("bk-")
 
   private def render(id: Int, task: InstanceUnifier): String =
-    id + " " + task.name + (if (task.arguments.isEmpty) "" else " " + task.arguments.mkString(" "))
+    s"$id " + task.name + (if (task.arguments.isEmpty) "" else " " + task.arguments.mkString(" "))
 }

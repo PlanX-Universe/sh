@@ -4,7 +4,11 @@ import org.planx.sh.utility.Messaging
 import org.planx.sh.solving.{Bindable, Binding, Calculator, Expression, ExpressionNil, FunExpression, Function, InstanceUnifier, State}
 
 /** Case class Operator represents an actual instance of an OperatorTemplate */
-trait OperatorInstance
+trait OperatorInstance {
+  /** The changes made by the most recent `execute` that has not been undone:
+    * (added, predicate name, arguments), with added = false for a removed atom. */
+  def lastChanges: List[(Boolean, String, List[Any])]
+}
 
 abstract class Operator() {
   var _name: String = ""
@@ -98,18 +102,45 @@ abstract class Operator() {
       vtu
     }
 
-    /** 'execute' applies an operator to the state - it changes the state */
+    /** The changes made by each `execute` that has not been undone yet, most recent first.
+      * A change is (added, predicate name, arguments): added = true for an atom that `execute`
+      * added, false for one it removed. Only changes that actually altered the state are recorded. */
+    private var trail: List[List[(Boolean, String, List[Any])]] = Nil
+
+    override def lastChanges: List[(Boolean, String, List[Any])] = trail.headOption.getOrElse(Nil)
+
+    /** 'execute' applies an operator to the state - it changes the state.
+      * All effects are determined in the state before the action: the atoms to delete and to add, the
+      * conditions of conditional effects, and the new values of numeric functions. Then the deletions are
+      * applied, then the additions (so an atom that is both deleted and added holds afterwards), then the
+      * numeric updates. */
     override def execute(state: State, _binding: Binding): Unit = {
-      for ((predicateName, arguments) <- valuesToDelete(state)) state.remove(predicateName, arguments)    //   valuesToDelete
-      for ((predicateName, arguments) <- valuesToAdd(state)) state.add(predicateName, arguments) // valuesToAdd
-      for ((functionName, arguments, value) <- valuesToUpdate(state)) state.update(functionName, arguments, value) //valuesToUpdate
+      val toDelete = valuesToDelete(state).toList
+      val toAdd = valuesToAdd(state).toList
+      val toUpdate = valuesToUpdate(state).toList
+      var changes: List[(Boolean, String, List[Any])] = Nil
+      for ((predicateName, arguments) <- toDelete)
+        if (state.remove(predicateName, arguments)) changes = (false, predicateName, arguments.toList) :: changes
+      for ((predicateName, arguments) <- toAdd)
+        if (state.add(predicateName, arguments)) changes = (true, predicateName, arguments.toList) :: changes
+      for ((functionName, arguments, value) <- toUpdate) {
+        val old = arguments.toList
+        val updated = old.dropRight(1) :+ value
+        if (state.remove(functionName, old.toArray)) changes = (false, functionName, old) :: changes
+        if (state.add(functionName, updated.toArray)) changes = (true, functionName, updated) :: changes
+      }
+      trail = changes :: trail
     }
 
-    /** Method 'undo' undoes an applied operator from the state - it returns the state as it was before applying this operator */
-    override def undo(state: State): Unit = {
-      for ((predicateName, arguments) <- valuesToAdd(state)) state.remove(predicateName, arguments) // valuesToAdd
-      for ((predicateName, arguments) <- valuesToDelete(state)) state.add(predicateName, arguments) //valuesToDelete
-      for ((functionName, arguments, value) <- valuesToUpdate(state)) state.update(functionName, arguments.dropRight(1) :+ value, arguments.last.asInstanceOf[Number]) // valuesToUpdate
+    /** Method 'undo' returns the state to what it was before the last 'execute', by reverting the
+      * recorded changes in reverse order. */
+    override def undo(state: State): Unit = trail match {
+      case changes :: rest =>
+        for ((added, name, arguments) <- changes)
+          if (added) state.remove(name, arguments.toArray) else state.add(name, arguments.toArray)
+        trail = rest
+      case Nil =>
+        throw new IllegalStateException("undo of " + toString + " without a matching execute")
     }
   }
 }
@@ -160,11 +191,11 @@ case class NumericAssignment(name: String, firstExpr: FunExpression, secondExpr:
     val lv = f.evaluate(state, binding)
     function_args = function_args :+ lv
     expr match {
-      case n: Number => if(operator.isEmpty) n else Calculator.calculate(operator, List(lv, n))
+      case n: Number => if(operator.isEmpty) n else Calculator.calculate((operator, List(lv, n)))
       case v: Var => val value = Bindable(v).apply(binding).head.asInstanceOf[Number]
-        if(operator.isEmpty) value else Calculator.calculate(operator, List(lv, value))
+        if(operator.isEmpty) value else Calculator.calculate((operator, List(lv, value)))
       case ff: Function => val rv = ff.evaluate(state, binding)
-        if(operator.isEmpty) rv else Calculator.calculate(operator, List(lv, rv))
+        if(operator.isEmpty) rv else Calculator.calculate((operator, List(lv, rv)))
     }
   }
 }

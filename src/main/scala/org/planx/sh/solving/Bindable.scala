@@ -1,27 +1,40 @@
 package org.planx.sh.solving
 
-import org.planx.sh.problem.{Term, Value, Var}
+import org.planx.sh.problem.{Term, Var}
+import org.planx.sh.utility.Statistics
 
+import scala.annotation.tailrec
 import scala.collection.immutable._
 import scala.language.implicitConversions
 
 case class Bindable(arguments: List[Term]) {
   val arity = arguments.length
 
-  /** Unifies the parameters with actual values */
+  /** Whether any argument is a variable; when not, substitution returns the arguments themselves. */
+  val hasVars: Boolean = arguments.exists(_.isInstanceOf[Var])
+
+  /** Unifies the parameters with actual values: walks both lists once, without intermediate collections. */
   def unify(other: List[Any], in: Binding): Option[Binding] = {
-    /** Impossible to unify when the arrays have unequal size. */
-    if (other.length != arguments.length) return None
-    /** Unify every pair. */
-    val abc =arguments.zip(other).foldLeft(Option(in))({
-      case (Some(binding), tuple) => tuple match {
-        case (variable: Var, value: Term) => binding.bind(variable, value)
-        /** For non-symbols in the bindable list, the argument to unify with should match the bindable argument. */
-        case _ => if (tuple._1 == tuple._2) Some(binding) else {println("here");None}
-      }
+    Statistics.unificationCalls += 1
+    @tailrec
+    def loop(params: List[Term], values: List[Any], binding: Binding): Option[Binding] = (params, values) match {
+      case (Nil, Nil) => Some(binding)
+      case (param :: restParams, value :: restValues) =>
+        val next = (param, value) match {
+          case (variable: Var, term: Term) => binding.bind(variable, term)
+          /** For non-variables in the bindable list, the argument to unify with should match the bindable argument. */
+          case _ => if (param == value) Some(binding) else None
+        }
+        next match {
+          case Some(b) => loop(restParams, restValues, b)
+          case None    => None
+        }
+      /** Impossible to unify when the lists have unequal length. */
       case _ => None
-    })
-    abc
+    }
+    val result = loop(arguments, other, in)
+    if (result.isDefined) Statistics.unificationSuccesses += 1
+    result
   }
 
   def isGround = arguments forall ({
@@ -29,15 +42,15 @@ case class Bindable(arguments: List[Term]) {
     case _ => true
   })
 
-  def apply(binding: Binding): List[Term] = arguments.map((argument: Term) => argument match {
-    case v: Var => {
-      binding.get(v) match {
-      case Some(value) => value
-      case None => v // TODO: This is not correct
+  def apply(binding: Binding): List[Term] =
+    if (!hasVars || binding.isEmpty) arguments
+    else arguments.map {
+      case v: Var => binding.get(v) match {
+        case Some(value) => value
+        case None => v
+      }
+      case value => value
     }
-    }
-    case value: Value => value
-  })
 }
 
 /** This object is called whenever Bindable('something) is created */

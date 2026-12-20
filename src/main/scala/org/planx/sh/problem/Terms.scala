@@ -18,6 +18,8 @@ case class Var(name: Symbol, _type: String = DomainRequirements.NOTYPE) extends 
 
 /** HPDL constant; it is a value */
 case class Constant(c: String) extends Value with FunExpression {
+  /** Computed once: constants are hashed whenever an atom is looked up, added or removed. */
+  override val hashCode: Int = c.hashCode
   override def toString = c
 }
 
