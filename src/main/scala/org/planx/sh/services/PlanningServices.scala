@@ -3,40 +3,12 @@ package org.planx.sh.services
 import org.planx.sh.ir.Pipeline
 import org.planx.sh.problem.{Domain, Method, Operator, Problem, Task}
 import org.planx.sh.solution.Plan
-import org.planx.sh.utility.{Measurement, Messaging, Resources, Statistics}
+import org.planx.sh.utility.{Measurement, Messaging, Statistics}
 import org.planx.sh.solving.{Bindable, Expression, ExpressionAnd, ExpressionAtomic, InstanceUnifier, LoopDetection, PlanGeneration}
-import org.planx.sh.storing.ResourceStorer
 
 import scala.collection.mutable.ListBuffer
 
 object PlanningServices {
-  def planWithProvidedProblemInString(problemToBeSolved: String, numberOfPlans: Int = 1): String = {
-    val problem = Pipeline.problemFromString(problemToBeSolved)
-    val domain = Pipeline.domainFromFile(Resources.getDomainPath(problem.domainName))
-    val plans = planWithParsedDomainAndProblem(domain, problem, numberOfPlans)
-    var result = ""
-    for ((p, _) <- plans.zipWithIndex) {
-      result = p.toString
-    }
-    result
-  }
-
-  def storeProvidedDomainAndProblemInString(domainToBeSolved: String, problemToBeSolved: String): String = {
-    val problem = Pipeline.problemFromString(problemToBeSolved)
-    val domain = Pipeline.domainFromString(domainToBeSolved)
-    var result = ""
-    if (ResourceStorer.storeDomainFileInRepository(domain.name, domainToBeSolved)) {
-      if (ResourceStorer.storeProblemFileInRepository(domain.name, problem.name, problemToBeSolved)) {
-        result = "Domain and problem stored successfully."
-      } else {
-        result = "Failed to store the problem. Domain stored successfully. Make sure problem name and domain name are different."
-      }
-    } else {
-      result = "Failed to store the domain."
-    }
-    result
-  }
-
   def planWithProvidedDomainAndProblemInString(domainToBeSolved: String, problemToBeSolved: String, numberOfPlans: Int = 1): String = {
     val problem = Pipeline.problemFromString(problemToBeSolved)
     val domain = Pipeline.domainFromString(domainToBeSolved)
@@ -70,17 +42,6 @@ object PlanningServices {
           "Processing failed. Please fix the domain string according to the HPDL syntax"
         )
     }
-  }
-
-  def planWithGivenDomainAndProblemNameReturnString(domainName: String, problemName: String, numberOfPlans: Int = 1): String = {
-    val domain = Pipeline.domainFromFile(Resources.getDomainPath(domainName))
-    val problem = Pipeline.problemFromFile(Resources.getProblemPath(domainName, problemName))
-    val plans = planWithParsedDomainAndProblem(domain, problem, numberOfPlans)
-    var result = ""
-    for ((p, _) <- plans.zipWithIndex) {
-      result = p.toString
-    }
-    result
   }
 
   def planWithGivenDomainObjectAndProblemPathReturnPlan(domain: Domain, domainName: String, problemPath: String, numberOfPlans: Int = 1): Option[ListBuffer[Plan]] = {
@@ -146,24 +107,4 @@ object PlanningServices {
         Statistics.goalCheck = "none"
         (goal, domain.operators)
     }
-
-  def planWithGivenDomainAndProblemNamePrintPlans(domainName: String, problemName: String, numberOfPlans: Int = 1): Unit = {
-    val domainPath = Resources.getDomainPath(domainName)
-
-    val measuring = Measurement.start()
-    val domain = Pipeline.domainFromFile(domainPath)
-    val problem = Pipeline.problemFromFile(Resources.getProblemPath(domainName, problemName))
-    Statistics.recordParsing(measuring.stop())
-
-    planWithParsedDomainAndProblem(domain, problem, numberOfPlans) match {
-      case Some(plans) =>
-        for ((p, i) <- plans.reverse.zipWithIndex) {
-          println("Plan %d:".format(i + 1))
-          p.print()
-          println()
-        }
-      case None => "Planning process failed to deliver result."
-    }
-    Statistics.print()
-  }
 }

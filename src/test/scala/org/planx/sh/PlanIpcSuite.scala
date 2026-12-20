@@ -16,7 +16,7 @@ import java.io.File
   */
 class PlanIpcSuite {
 
-  /** Locate a file of the planning repository (`src/main/resources/repository`) on the classpath. */
+  /** Locate a file of the planning repository (`src/test/resources/repository`) on the classpath. */
   private def dataFile(relative: String): File = {
     val url = getClass.getResource("/repository/" + relative)
     if (url == null) fail("cannot locate /repository/" + relative + " on the classpath")
@@ -40,8 +40,8 @@ class PlanIpcSuite {
   private def lines(text: String): List[String] = text.split("\n", -1).toList
 
   private lazy val transportPlan: Plan = {
-    val domain = dataFile("domains/hpdl/transport.hpdl")
-    val problem = dataFile("problems/ipc/hpdl/transport/pfile01.hpdl")
+    val domain = dataFile("transport/transport.hpdl")
+    val problem = dataFile("transport/pfile01.hpdl")
     val (d, p) = PlanningServices.parseDomainAndProblem(domain.getAbsolutePath, problem.getAbsolutePath)
     val plans = PlanningServices.planWithParsedDomainAndProblem(d, p, 1)
     assertTrue("transport/pfile01 should solve", plans.isDefined)

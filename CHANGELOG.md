@@ -2,8 +2,8 @@
 
 ## 2.2.0 (20 December 2026)
 
-SH reads HPDL and HDDL through an intermediate representation (IR) designed for both. A front end for each language builds the IR, and a lowering step builds SH's domain
-and problem from it; the previous HPDL parser is removed. Before the removal, the domains and problems built
+SH reads HPDL and HDDL through an intermediate representation (IR) designed for both. A front end for each language builds the IR, and a lowering step builds SH's
+domain and problem from it; the previous HPDL parser is removed. Before the removal, the domains and problems built
 through the IR were compared with those of the previous parser for all 16 domains and 252 problems in the
 repository: they were identical except for the types recorded with variables that are not declared (which
 do not change the search). All 70 golden plans are unchanged. Parsing is faster: about 0.5 s instead of
@@ -11,6 +11,16 @@ do not change the search). All 70 golden plans are unchanged. Parsing is faster:
 
 ### Changed behaviour
 
+- **No bundled domains.** SH no longer ships with domains or keeps a repository of them: the folder
+  `src/main/resources/repository` is removed. The domains and problems are in the repository
+  [htn-domains](https://github.com/PlanX-Universe/htn-domains), and the domain and problem are always
+  passed to SH. The services that depended on the bundled folder are removed:
+  `PlanningServices.planWithProvidedProblemInString`, `storeProvidedDomainAndProblemInString`,
+  `planWithGivenDomainAndProblemNameReturnString` and `planWithGivenDomainAndProblemNamePrintPlans`,
+  the classes `Resources` and `ResourceStorer`, and the web endpoints
+  `services/plan-generation/problem-in-string`, `services/plan-generation/<domain>/<problem>` and
+  `services/storing/domain-and-problem`. Small domains for the unit tests are in
+  `src/test/resources/repository`.
 - **Type guards first.** The type conditions of action and task parameters are checked before the
   precondition instead of after it. The golden plans do not change, because these parameters are bound
   when the action or task is called.
@@ -105,7 +115,10 @@ The unification counters cost about 1% (within the noise) and stay on.
   another task, and in an unordered network; tasks that repeat only after an action are not checked.
 - Golden plans: 94 HDDL cases added (164 in all): the HDDL versions of the 59 IPC problems already in the
   set, and 35 problems of the IPC 2020 total-order track, all with plans checked by the IPC verifier. A
-  case can set the loop detection, and `-Dsh.golden.cases` selects cases by name.
+  case can set the loop detection, and `-Dsh.golden.cases` selects cases by name. A path in `cases.tsv`
+  is read from the test resources, from the golden directory (`golden:`) or from a checkout of
+  htn-domains (`domains:`, passed with `SH_DOMAINS`). The HDDL files of the IPC cases are kept in the
+  golden directory.
 - `HddlSuite` (8 tests): names, ordering, method heads, head conditions, partial order rejected, `:htn`
   parameters, constraints, method errors.
 - `HpdlIrSuite` (17 tests): positions, method names and variables, requirement checks and warnings,

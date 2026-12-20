@@ -14,10 +14,13 @@ import scala.io.Source
   *
   * The golden directory is kept outside the repository. Its location is taken from the system
   * property `sh.golden` or the environment variable `SH_GOLDEN`; when neither is set, the suite
-  * is skipped. Domains and problems are read from `src/main/resources/repository` on the classpath; a
-  * path that starts with `golden:` is read from the golden directory instead (benchmark files that are
-  * not part of the repository). A fourth column may set the loop detection (`--loops left`). With the
-  * system property `sh.golden.cases` (a regular expression), only the cases whose names match are run.
+  * is skipped. Domains and problems are read from three places, chosen by the start of the path in
+  * `cases.tsv`: a path without a prefix is read from `src/test/resources/repository` on the
+  * classpath, `golden:` from the golden directory, and `domains:` from a checkout of the
+  * htn-domains repository, whose location is taken from the system property `sh.domains` or the
+  * environment variable `SH_DOMAINS` (cases that use it need it). A fourth column may set the loop
+  * detection (`--loops left`). With the system property `sh.golden.cases` (a regular expression),
+  * only the cases whose names match are run.
   *
   * Each case runs in its own thread with a large stack (the search is recursive) and a time
   * limit, so a regression that loops shows up as a failure rather than hanging the build.
@@ -31,13 +34,21 @@ class GoldenPlanSuite {
     Option(System.getProperty("sh.golden")).orElse(sys.env.get("SH_GOLDEN"))
       .filter(_.nonEmpty).map(new File(_))
 
+  private def domainsDir: Option[File] =
+    Option(System.getProperty("sh.domains")).orElse(sys.env.get("SH_DOMAINS"))
+      .filter(_.nonEmpty).map(new File(_))
+
   private def read(file: File): String = {
     val src = Source.fromFile(file, "UTF-8")
     try src.mkString finally src.close()
   }
 
   private def caseFile(path: String): File =
-    if (path.startsWith("golden:")) new File(goldenDir.get, path.stripPrefix("golden:")) else repositoryFile(path)
+    if (path.startsWith("golden:")) new File(goldenDir.get, path.stripPrefix("golden:"))
+    else if (path.startsWith("domains:")) {
+      if (domainsDir.isEmpty) fail("the case needs the htn-domains checkout (-Dsh.domains or SH_DOMAINS)")
+      new File(domainsDir.get, path.stripPrefix("domains:"))
+    } else repositoryFile(path)
 
   private def repositoryFile(relative: String): File = {
     val url = getClass.getResource("/repository/" + relative)

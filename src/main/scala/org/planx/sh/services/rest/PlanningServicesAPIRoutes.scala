@@ -15,7 +15,7 @@ class PlanningServicesAPIRoutes extends HttpApp {
             ctx.complete("The planning system is up and running...")
         }
       } ~
-        pathPrefix("storing") {
+        pathPrefix("plan-generation") {
           path("domain-and-problem") {
             post {
               entity(as[String]) { in => {
@@ -23,7 +23,7 @@ class PlanningServicesAPIRoutes extends HttpApp {
                   val input_list = in.split("EOD")
                   val domain = input_list(0)
                   val problem = input_list(1)
-                  val result = PlanningServices.storeProvidedDomainAndProblemInString(domain, problem)
+                  val result = PlanningServices.planWithProvidedDomainAndProblemInString(domain, problem, 1)
                   println("Printing results")
                   println(result)
                   complete(result)
@@ -34,54 +34,6 @@ class PlanningServicesAPIRoutes extends HttpApp {
               }
             }
           }
-        }~
-        pathPrefix("plan-generation") {
-          path("problem-in-string") {
-            post {
-              entity(as[String]) { in => {
-                try {
-                  val result = PlanningServices.planWithProvidedProblemInString(in, 1)
-                  println("Printing results")
-                  println(result)
-                  complete(result)
-                } catch {
-                  case e: Exception => complete(e.getMessage)
-                }
-              }
-              }
-            }
-          } ~
-            path("domain-and-problem") {
-              post {
-                entity(as[String]) { in => {
-                  try {
-                    val input_list = in.split("EOD")
-                    val domain = input_list(0)
-                    val problem = input_list(1)
-                    val result = PlanningServices.planWithProvidedDomainAndProblemInString(domain,problem, 1)
-                    println("Printing results")
-                    println(result)
-                    complete(result)
-                  } catch {
-                    case e: Exception => complete(e.getMessage)
-                  }
-                }
-                }
-              }
-            } ~
-            path(Segment / Segment) { (domain, problem) =>
-              get {
-                entity(as[String]) { in => {
-                  try {
-                    val result = PlanningServices.planWithGivenDomainAndProblemNameReturnString(domain, problem, 1)
-                    complete(result)
-                  } catch {
-                    case e: Exception => complete(e.getMessage)
-                  }
-                }
-                }
-              }
-            }
         } ~
         pathPrefix("syntax-verification") {
           path("problem") {

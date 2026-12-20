@@ -18,6 +18,16 @@ Clone the repository and build the project using `sbt` to prepare the codebase f
 
 Build a standalone jar with `sbt assembly`; it is written to `target/scala-2.13/sh-mb.jar`.
 
+### Domains and problems
+
+SH does not ship with domains. The HTN domains and problems that were used with SH, and further
+ones, are in the repository [htn-domains](https://github.com/PlanX-Universe/htn-domains), organised
+as `<group>/<domain>/<hpdl|hddl>/domain.<ext>` with the problems in `problems/`. Clone it next to SH
+and give the files to SH on the command line. The IPC domains in HDDL are not part of it; see the
+IPC repositories, for example https://github.com/panda-planner-dev/ipc2020-domains.
+
+A few small domains for the unit tests are in `src/test/resources/repository`.
+
 ### Usage
 
 SH is run from the command line with a domain and a problem in HPDL or HDDL (total order):
@@ -102,8 +112,8 @@ across domains, use the same setting for all domains.
 
 ```
 java -Xss64m -jar target/scala-2.13/sh-mb.jar --format simple \
-  src/main/resources/repository/deployment/deployment.hpdl \
-  src/main/resources/repository/deployment/p-dashboard.hpdl
+  ../htn-domains/realistic/deployment/hpdl/domain.hpdl \
+  ../htn-domains/realistic/deployment/hpdl/problems/p-dashboard.hpdl
 ```
 
 Output (log lines omitted; times depend on the machine):
@@ -167,10 +177,6 @@ With `-Dsh.profile=true`, the file also contains `lookups_by_predicate`: for eac
 number of fact lookups, the candidate facts scanned and the facts that matched. Profiling costs a
 little time per lookup and is off by default.
 
-The method `PlanningServices.planWithGivenDomainAndProblemNamePrintPlans(domainName, problemName, numberOfPlans)`
-still plans a domain and problem from `src/main/resources/repository/<domainName>` and prints the
-plans and statistics.
-
 ## Testing
 
 `sbt test` runs the JUnit test suites. The suites run one after another, because the run statistics
@@ -178,16 +184,18 @@ are kept in one global object.
 
 The golden plan test re-plans a fixed set of problems and compares the plans, byte for byte, with
 plans recorded earlier. It detects any change to the plans SH finds. The golden directory holds a
-`cases.tsv` (case name, domain and problem relative to `src/main/resources/repository`) and a
-`plans/` folder with the expected IPC output. It is kept outside the repository and passed to the
-test; without it, the test is skipped:
+`cases.tsv` (case name, domain and problem, and optional options) and a `plans/` folder with the
+expected IPC output. It is kept outside the repository and passed to the test; without it, the test
+is skipped. A domain or problem path in `cases.tsv` is read from `src/test/resources/repository`
+when it has no prefix, from the golden directory when it starts with `golden:`, and from a checkout
+of htn-domains when it starts with `domains:`. The checkout is passed with `SH_DOMAINS`:
 
 ```
-SH_GOLDEN=../sh-golden sbt "testOnly org.planx.sh.GoldenPlanSuite"
+SH_GOLDEN=../sh-golden SH_DOMAINS=../htn-domains sbt "testOnly org.planx.sh.GoldenPlanSuite"
 ```
 
-The cases cover HPDL and HDDL (including problems of the IPC 2020 total-order track, whose files are kept
-in the golden directory). `-Dsh.golden.cases=<regular expression>` runs only the cases whose names match.
+The cases cover HPDL and HDDL (including HDDL versions of the IPC problems and problems of the IPC
+2020 total-order track, whose files are kept in the golden directory). `-Dsh.golden.cases=<regular expression>` runs only the cases whose names match.
 
 When a change alters plans on purpose, regenerate the golden plans instead of editing them.
 
@@ -197,14 +205,11 @@ When a change alters plans on purpose, regenerate the golden plans instead of ed
 
 Create and import a jar of the SH Planner System. Once imported, the following methods from the `PlanningServices` object are available for use:
 
-- `planWithProvidedProblemInString(problemToBeSolved: String, numberOfPlans: Int = 1)`
-- `storeProvidedDomainAndProblemInString(domainToBeSolved: String, problemToBeSolved: String)`
-- `planWithProvidedDomainAndProblemInString( domainToBeSolved: String,problemToBeSolved: String, numberOfPlans: Int = 1)`
+- `planWithProvidedDomainAndProblemInString(domainToBeSolved: String, problemToBeSolved: String, numberOfPlans: Int = 1)`
 - `checkProvidedProblemInString(problemToBeChecked: String)`
 - `checkProvidedDomainInString(domainToBeChecked: String)`
-- `planWithGivenDomainAndProblemNameReturnString(domainName: String, problemName: String, numberOfPlans: Int = 1)` 
 
-Note: The domain and problem files need to be present in the `resources/repository/<domainName>` directory.
+The domain and the problem are always passed in; SH does not keep a repository of domains.
 
 
 ### As Web Services
@@ -219,12 +224,6 @@ The SH Planning System can be deployed as a Web service. Start the Web server by
 | `services/syntax-verification/domain`         | POST         | Verify a domain definition                                |
 | `services/syntax-verification/problem`        | POST         | Verify a problem definition                               |
 | `services/plan-generation/domain-and-problem` | POST         | Plan with domain and problem definitions in string format |
-| `services/plan-generation/problem-in-string`  | POST         | Plan with a problem definition in string format           |
-| `services/storing/domain-and-problem`         | POST         | Store HPDL domain and problem definitions                 |
-
-Note:
-
-- For `services/plan-generation/problem-in-string`, the domain must be already available in the repository.
 
 
 ## Changes
