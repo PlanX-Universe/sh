@@ -1,0 +1,69 @@
+==>
+11 make_sandwich_no_gluten sandw15 bread10 content11
+12 put_on_tray sandw15 tray3
+13 move_tray tray3 kitchen table2
+14 serve_sandwich_no_gluten sandw15 child1 tray3 table2
+15 move_tray tray3 table2 kitchen
+16 make_sandwich sandw14 bread11 content10
+17 put_on_tray sandw14 tray3
+18 move_tray tray3 kitchen table1
+19 serve_sandwich sandw14 child2 tray3 table1
+20 move_tray tray3 table1 kitchen
+21 make_sandwich_no_gluten sandw13 bread9 content9
+22 put_on_tray sandw13 tray3
+23 move_tray tray3 kitchen table1
+24 serve_sandwich_no_gluten sandw13 child3 tray3 table1
+25 move_tray tray3 table1 kitchen
+26 make_sandwich sandw12 bread8 content8
+27 put_on_tray sandw12 tray3
+28 move_tray tray3 kitchen table2
+29 serve_sandwich sandw12 child4 tray3 table2
+30 move_tray tray3 table2 kitchen
+31 make_sandwich_no_gluten sandw11 bread4 content5
+32 put_on_tray sandw11 tray3
+33 move_tray tray3 kitchen table3
+34 serve_sandwich_no_gluten sandw11 child5 tray3 table3
+35 move_tray tray3 table3 kitchen
+36 make_sandwich sandw10 bread7 content7
+37 put_on_tray sandw10 tray3
+38 move_tray tray3 kitchen table3
+39 serve_sandwich sandw10 child6 tray3 table3
+40 move_tray tray3 table3 kitchen
+41 make_sandwich sandw9 bread6 content6
+42 put_on_tray sandw9 tray3
+43 move_tray tray3 kitchen table3
+44 serve_sandwich sandw9 child7 tray3 table3
+45 move_tray tray3 table3 kitchen
+46 make_sandwich sandw8 bread5 content4
+47 put_on_tray sandw8 tray3
+48 move_tray tray3 kitchen table2
+49 serve_sandwich sandw8 child8 tray3 table2
+50 move_tray tray3 table2 kitchen
+51 make_sandwich sandw7 bread2 content3
+52 put_on_tray sandw7 tray3
+53 move_tray tray3 kitchen table1
+54 serve_sandwich sandw7 child9 tray3 table1
+55 move_tray tray3 table1 kitchen
+56 make_sandwich sandw6 bread1 content1
+57 put_on_tray sandw6 tray3
+58 move_tray tray3 kitchen table3
+59 serve_sandwich sandw6 child10 tray3 table3
+60 move_tray tray3 table3 kitchen
+61 make_sandwich_no_gluten sandw5 bread3 content2
+62 put_on_tray sandw5 tray3
+63 move_tray tray3 kitchen table1
+64 serve_sandwich_no_gluten sandw5 child11 tray3 table1
+65 move_tray tray3 table1 kitchen
+root 0 1 2 3 4 5 6 7 8 9 10
+0 serve child1 -> m0_serve 11 12 13 14 15
+1 serve child2 -> m1_serve 16 17 18 19 20
+2 serve child3 -> m0_serve 21 22 23 24 25
+3 serve child4 -> m1_serve 26 27 28 29 30
+4 serve child5 -> m0_serve 31 32 33 34 35
+5 serve child6 -> m1_serve 36 37 38 39 40
+6 serve child7 -> m1_serve 41 42 43 44 45
+7 serve child8 -> m1_serve 46 47 48 49 50
+8 serve child9 -> m1_serve 51 52 53 54 55
+9 serve child10 -> m1_serve 56 57 58 59 60
+10 serve child11 -> m0_serve 61 62 63 64 65
+<==

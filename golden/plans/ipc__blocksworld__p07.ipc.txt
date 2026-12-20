@@ -1,0 +1,209 @@
+==>
+18 nop
+29 nop
+27 unstack b17 b5
+28 put-down b17
+24 unstack b5 b15
+25 put-down b5
+36 nop
+34 unstack b1 b13
+35 put-down b1
+31 unstack b13 b8
+32 put-down b13
+37 unstack b8 b9
+38 put-down b8
+39 unstack b15 b7
+40 stack b15 b8
+45 nop
+46 nop
+47 unstack b15 b8
+48 put-down b15
+49 pick-up b13
+50 stack b13 b15
+55 nop
+56 nop
+57 unstack b13 b15
+58 put-down b13
+59 pick-up b1
+60 stack b1 b13
+65 nop
+66 nop
+67 unstack b1 b13
+68 put-down b1
+69 unstack b11 b6
+70 stack b11 b1
+84 nop
+82 unstack b7 b12
+83 put-down b7
+79 unstack b12 b4
+80 put-down b12
+76 unstack b4 b3
+77 put-down b4
+91 nop
+89 unstack b16 b2
+90 put-down b16
+86 unstack b2 b10
+87 put-down b2
+92 nop
+93 pick-up b3
+94 stack b3 b10
+99 nop
+100 nop
+101 nop
+102 pick-up b4
+103 stack b4 b3
+108 nop
+109 nop
+110 nop
+111 pick-up b12
+112 stack b12 b4
+117 nop
+118 nop
+119 nop
+120 pick-up b2
+121 stack b2 b12
+126 nop
+127 nop
+128 nop
+129 pick-up b8
+130 stack b8 b9
+135 nop
+136 nop
+137 nop
+138 pick-up b15
+139 stack b15 b8
+144 nop
+145 nop
+146 nop
+147 pick-up b13
+148 stack b13 b15
+156 nop
+154 unstack b11 b1
+155 put-down b11
+157 nop
+158 nop
+159 pick-up b1
+160 stack b1 b13
+165 nop
+166 nop
+167 nop
+168 pick-up b11
+169 stack b11 b1
+174 nop
+175 nop
+176 nop
+177 pick-up b5
+178 stack b5 b11
+183 nop
+184 nop
+185 nop
+186 unstack b6 b14
+187 stack b6 b16
+192 nop
+193 nop
+194 nop
+195 pick-up b7
+196 stack b7 b14
+201 nop
+202 nop
+203 nop
+204 pick-up b17
+205 stack b17 b7
+root 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+0 do_put_on b8 b9 -> m0_do_put_on 18
+1 do_put_on b15 b8 -> m1_do_put_on 19 20 21 22
+19 do_clear b15 -> m7_do_clear 23 24 25
+23 do_clear b5 -> m7_do_clear 26 27 28
+26 do_clear b17 -> m6_do_clear 29
+20 do_clear b8 -> m7_do_clear 30 31 32
+30 do_clear b13 -> m7_do_clear 33 34 35
+33 do_clear b1 -> m6_do_clear 36
+21 do_on_table b8 -> m2_do_on_table 37 38
+22 do_move b15 b8 -> m5_do_move 39 40
+2 do_put_on b13 b15 -> m1_do_put_on 41 42 43 44
+41 do_clear b13 -> m6_do_clear 45
+42 do_clear b15 -> m6_do_clear 46
+43 do_on_table b15 -> m2_do_on_table 47 48
+44 do_move b13 b15 -> m4_do_move 49 50
+3 do_put_on b1 b13 -> m1_do_put_on 51 52 53 54
+51 do_clear b1 -> m6_do_clear 55
+52 do_clear b13 -> m6_do_clear 56
+53 do_on_table b13 -> m2_do_on_table 57 58
+54 do_move b1 b13 -> m4_do_move 59 60
+4 do_put_on b11 b1 -> m1_do_put_on 61 62 63 64
+61 do_clear b11 -> m6_do_clear 65
+62 do_clear b1 -> m6_do_clear 66
+63 do_on_table b1 -> m2_do_on_table 67 68
+64 do_move b11 b1 -> m5_do_move 69 70
+5 do_put_on b3 b10 -> m1_do_put_on 71 72 73 74
+71 do_clear b3 -> m7_do_clear 75 76 77
+75 do_clear b4 -> m7_do_clear 78 79 80
+78 do_clear b12 -> m7_do_clear 81 82 83
+81 do_clear b7 -> m6_do_clear 84
+72 do_clear b10 -> m7_do_clear 85 86 87
+85 do_clear b2 -> m7_do_clear 88 89 90
+88 do_clear b16 -> m6_do_clear 91
+73 do_on_table b10 -> m3_do_on_table 92
+74 do_move b3 b10 -> m4_do_move 93 94
+6 do_put_on b4 b3 -> m1_do_put_on 95 96 97 98
+95 do_clear b4 -> m6_do_clear 99
+96 do_clear b3 -> m6_do_clear 100
+97 do_on_table b3 -> m3_do_on_table 101
+98 do_move b4 b3 -> m4_do_move 102 103
+7 do_put_on b12 b4 -> m1_do_put_on 104 105 106 107
+104 do_clear b12 -> m6_do_clear 108
+105 do_clear b4 -> m6_do_clear 109
+106 do_on_table b4 -> m3_do_on_table 110
+107 do_move b12 b4 -> m4_do_move 111 112
+8 do_put_on b2 b12 -> m1_do_put_on 113 114 115 116
+113 do_clear b2 -> m6_do_clear 117
+114 do_clear b12 -> m6_do_clear 118
+115 do_on_table b12 -> m3_do_on_table 119
+116 do_move b2 b12 -> m4_do_move 120 121
+9 do_put_on b8 b9 -> m1_do_put_on 122 123 124 125
+122 do_clear b8 -> m6_do_clear 126
+123 do_clear b9 -> m6_do_clear 127
+124 do_on_table b9 -> m3_do_on_table 128
+125 do_move b8 b9 -> m4_do_move 129 130
+10 do_put_on b15 b8 -> m1_do_put_on 131 132 133 134
+131 do_clear b15 -> m6_do_clear 135
+132 do_clear b8 -> m6_do_clear 136
+133 do_on_table b8 -> m3_do_on_table 137
+134 do_move b15 b8 -> m4_do_move 138 139
+11 do_put_on b13 b15 -> m1_do_put_on 140 141 142 143
+140 do_clear b13 -> m6_do_clear 144
+141 do_clear b15 -> m6_do_clear 145
+142 do_on_table b15 -> m3_do_on_table 146
+143 do_move b13 b15 -> m4_do_move 147 148
+12 do_put_on b1 b13 -> m1_do_put_on 149 150 151 152
+149 do_clear b1 -> m7_do_clear 153 154 155
+153 do_clear b11 -> m6_do_clear 156
+150 do_clear b13 -> m6_do_clear 157
+151 do_on_table b13 -> m3_do_on_table 158
+152 do_move b1 b13 -> m4_do_move 159 160
+13 do_put_on b11 b1 -> m1_do_put_on 161 162 163 164
+161 do_clear b11 -> m6_do_clear 165
+162 do_clear b1 -> m6_do_clear 166
+163 do_on_table b1 -> m3_do_on_table 167
+164 do_move b11 b1 -> m4_do_move 168 169
+14 do_put_on b5 b11 -> m1_do_put_on 170 171 172 173
+170 do_clear b5 -> m6_do_clear 174
+171 do_clear b11 -> m6_do_clear 175
+172 do_on_table b11 -> m3_do_on_table 176
+173 do_move b5 b11 -> m4_do_move 177 178
+15 do_put_on b6 b16 -> m1_do_put_on 179 180 181 182
+179 do_clear b6 -> m6_do_clear 183
+180 do_clear b16 -> m6_do_clear 184
+181 do_on_table b16 -> m3_do_on_table 185
+182 do_move b6 b16 -> m5_do_move 186 187
+16 do_put_on b7 b14 -> m1_do_put_on 188 189 190 191
+188 do_clear b7 -> m6_do_clear 192
+189 do_clear b14 -> m6_do_clear 193
+190 do_on_table b14 -> m3_do_on_table 194
+191 do_move b7 b14 -> m4_do_move 195 196
+17 do_put_on b17 b7 -> m1_do_put_on 197 198 199 200
+197 do_clear b17 -> m6_do_clear 201
+198 do_clear b7 -> m6_do_clear 202
+199 do_on_table b7 -> m3_do_on_table 203
+200 do_move b17 b7 -> m4_do_move 204 205
+<==

@@ -12,7 +12,7 @@ import scala.io.Source
 /** Regression test against golden plans: every case listed in `cases.tsv` of the golden
   * directory is planned again and its IPC output must equal the stored plan byte for byte.
   *
-  * The golden directory is kept outside the repository. Its location is taken from the system
+  * The golden directory is `golden` in the repository. Its location is taken from the system
   * property `sh.golden` or the environment variable `SH_GOLDEN`; when neither is set, the suite
   * is skipped. Domains and problems are read from three places, chosen by the start of the path in
   * `cases.tsv`: a path without a prefix is read from `src/test/resources/repository` on the

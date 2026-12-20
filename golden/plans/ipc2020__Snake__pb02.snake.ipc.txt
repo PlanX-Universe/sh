@@ -1,0 +1,13 @@
+==>
+4 move-long viper px1y2 px2y2 px2y2 px2y1
+6 move-long viper px0y2 px1y2 px1y2 px2y2
+8 move-long viper px0y1 px0y2 px0y2 px1y2
+2 strike viper px0y1 px0y0
+root 0
+0 hunt -> hunt_all 1 2 3
+1 move viper px2y2 px0y1 -> move-long-snake 4 5
+5 move viper px1y2 px0y1 -> move-long-snake 6 7
+7 move viper px0y2 px0y1 -> move-long-snake 8 9
+9 move viper px0y1 px0y1 -> move-base
+3 hunt -> hunt_done
+<==

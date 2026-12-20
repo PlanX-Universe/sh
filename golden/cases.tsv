@@ -1,0 +1,167 @@
+# name	domain	problem	[options]   (no prefix: src/test/resources/repository; golden: golden directory; domains: htn-domains checkout)
+repo__basic__problem	basic/basic.hpdl	basic/problem.hpdl
+repo__blocksworld__problem	blocksworld/blocksworld.hpdl	blocksworld/problem.hpdl
+repo__cafeteria__p10	domains:realistic/cafeteria/hpdl/domain.hpdl	domains:realistic/cafeteria/hpdl/problems/p10.hpdl
+repo__cafeteria__problem	domains:realistic/cafeteria/hpdl/domain.hpdl	domains:realistic/cafeteria/hpdl/problems/problem.hpdl
+repo__deployment__p-dashboard	domains:realistic/deployment/hpdl/domain.hpdl	domains:realistic/deployment/hpdl/problems/p-dashboard.hpdl
+repo__deployment__p-withduplication	domains:realistic/deployment/hpdl/domain.hpdl	domains:realistic/deployment/hpdl/problems/p-withduplication.hpdl
+repo__deployment__p-withoutDuplication	domains:realistic/deployment/hpdl/domain.hpdl	domains:realistic/deployment/hpdl/problems/p-withoutDuplication.hpdl
+repo__deployment__problem	domains:realistic/deployment/hpdl/domain.hpdl	domains:realistic/deployment/hpdl/problems/problem.hpdl
+ipc__blocksworld__p01	domains:ipc/blocksworld/hpdl/domain.hpdl	domains:ipc/blocksworld/hpdl/problems/p01.hpdl
+ipc__blocksworld__p02	domains:ipc/blocksworld/hpdl/domain.hpdl	domains:ipc/blocksworld/hpdl/problems/p02.hpdl
+ipc__blocksworld__p03	domains:ipc/blocksworld/hpdl/domain.hpdl	domains:ipc/blocksworld/hpdl/problems/p03.hpdl
+ipc__blocksworld__p04	domains:ipc/blocksworld/hpdl/domain.hpdl	domains:ipc/blocksworld/hpdl/problems/p04.hpdl
+ipc__blocksworld__p05	domains:ipc/blocksworld/hpdl/domain.hpdl	domains:ipc/blocksworld/hpdl/problems/p05.hpdl
+ipc__blocksworld__p06	domains:ipc/blocksworld/hpdl/domain.hpdl	domains:ipc/blocksworld/hpdl/problems/p06.hpdl
+ipc__blocksworld__p07	domains:ipc/blocksworld/hpdl/domain.hpdl	domains:ipc/blocksworld/hpdl/problems/p07.hpdl
+ipc__blocksworld__p08	domains:ipc/blocksworld/hpdl/domain.hpdl	domains:ipc/blocksworld/hpdl/problems/p08.hpdl
+ipc__blocksworld__p09	domains:ipc/blocksworld/hpdl/domain.hpdl	domains:ipc/blocksworld/hpdl/problems/p09.hpdl
+ipc__blocksworld-ext__p01	domains:ipc-extended/blocksworld/hpdl/domain.hpdl	domains:ipc-extended/blocksworld/hpdl/problems/p01.hpdl
+ipc__blocksworld-ext__p02	domains:ipc-extended/blocksworld/hpdl/domain.hpdl	domains:ipc-extended/blocksworld/hpdl/problems/p02.hpdl
+ipc__blocksworld-ext__p03	domains:ipc-extended/blocksworld/hpdl/domain.hpdl	domains:ipc-extended/blocksworld/hpdl/problems/p03.hpdl
+ipc__blocksworld-ext__p04	domains:ipc-extended/blocksworld/hpdl/domain.hpdl	domains:ipc-extended/blocksworld/hpdl/problems/p04.hpdl
+ipc__rover__p01	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p01.hpdl
+ipc__rover__p02	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p02.hpdl
+ipc__rover__p03	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p03.hpdl
+ipc__rover__p04	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p04.hpdl
+ipc__rover__p05	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p05.hpdl
+ipc__rover__p06	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p06.hpdl
+ipc__rover__p08	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p08.hpdl
+ipc__rover__p09	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p09.hpdl
+ipc__rover__p10	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p10.hpdl
+ipc__rover__p11	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p11.hpdl
+ipc__rover__p12	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p12.hpdl
+ipc__rover__p16	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p16.hpdl
+ipc__rover__p17	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p17.hpdl
+ipc__rover__p20	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p20.hpdl
+ipc__rover__p21	domains:ipc/rover/hpdl/domain.hpdl	domains:ipc/rover/hpdl/problems/p21.hpdl
+ipc__rover-ext__p01	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p01.hpdl
+ipc__rover-ext__p02	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p02.hpdl
+ipc__rover-ext__p03	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p03.hpdl
+ipc__rover-ext__p04	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p04.hpdl
+ipc__rover-ext__p05	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p05.hpdl
+ipc__rover-ext__p06	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p06.hpdl
+ipc__rover-ext__p08	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p08.hpdl
+ipc__rover-ext__p09	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p09.hpdl
+ipc__rover-ext__p10	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p10.hpdl
+ipc__rover-ext__p11	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p11.hpdl
+ipc__rover-ext__p12	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p12.hpdl
+ipc__rover-ext__p16	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p16.hpdl
+ipc__rover-ext__p17	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p17.hpdl
+ipc__rover-ext__p20	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p20.hpdl
+ipc__rover-ext__p21	domains:ipc-extended/rover/hpdl/domain.hpdl	domains:ipc-extended/rover/hpdl/problems/p21.hpdl
+ipc__transport__pfile01	domains:ipc/transport/hpdl/domain.hpdl	domains:ipc/transport/hpdl/problems/pfile01.hpdl
+ipc__transport__pfile02	domains:ipc/transport/hpdl/domain.hpdl	domains:ipc/transport/hpdl/problems/pfile02.hpdl
+ipc__transport__pfile03	domains:ipc/transport/hpdl/domain.hpdl	domains:ipc/transport/hpdl/problems/pfile03.hpdl
+ipc__transport__pfile04	domains:ipc/transport/hpdl/domain.hpdl	domains:ipc/transport/hpdl/problems/pfile04.hpdl
+ipc__transport__pfile05	domains:ipc/transport/hpdl/domain.hpdl	domains:ipc/transport/hpdl/problems/pfile05.hpdl
+ipc__transport__pfile09	domains:ipc/transport/hpdl/domain.hpdl	domains:ipc/transport/hpdl/problems/pfile09.hpdl
+ipc__transport__pfile10	domains:ipc/transport/hpdl/domain.hpdl	domains:ipc/transport/hpdl/problems/pfile10.hpdl
+ipc__transport__pfile12	domains:ipc/transport/hpdl/domain.hpdl	domains:ipc/transport/hpdl/problems/pfile12.hpdl
+ipc__transport-ext__pfile01	domains:ipc-extended/transport/hpdl/domain.hpdl	domains:ipc-extended/transport/hpdl/problems/pfile01.hpdl
+ipc__transport-ext__pfile02	domains:ipc-extended/transport/hpdl/domain.hpdl	domains:ipc-extended/transport/hpdl/problems/pfile02.hpdl
+ipc__transport-ext__pfile03	domains:ipc-extended/transport/hpdl/domain.hpdl	domains:ipc-extended/transport/hpdl/problems/pfile03.hpdl
+ipc__transport-ext__pfile04	domains:ipc-extended/transport/hpdl/domain.hpdl	domains:ipc-extended/transport/hpdl/problems/pfile04.hpdl
+ipc__transport-ext__pfile05	domains:ipc-extended/transport/hpdl/domain.hpdl	domains:ipc-extended/transport/hpdl/problems/pfile05.hpdl
+ipc__transport-ext__pfile09	domains:ipc-extended/transport/hpdl/domain.hpdl	domains:ipc-extended/transport/hpdl/problems/pfile09.hpdl
+ipc__transport-ext__pfile10	domains:ipc-extended/transport/hpdl/domain.hpdl	domains:ipc-extended/transport/hpdl/problems/pfile10.hpdl
+ipc__transport-ext__pfile12	domains:ipc-extended/transport/hpdl/domain.hpdl	domains:ipc-extended/transport/hpdl/problems/pfile12.hpdl
+repo__dwr__problem	dwr/dwr.hpdl	dwr/problem.hpdl
+repo__rover__problem	rover/rover.hpdl	rover/problem.hpdl
+repo__forall__problem	forall/forall.hpdl	forall/problem.hpdl
+# HDDL versions of the IPC problems above, read through the HDDL front end (version 2.2.0); Transport needs --loops left
+ipc-hddl__blocksworld__p01	golden:ipc-hddl/ipc/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc/blocksworld/hddl/problems/p01.hddl
+ipc-hddl__blocksworld__p02	golden:ipc-hddl/ipc/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc/blocksworld/hddl/problems/p02.hddl
+ipc-hddl__blocksworld__p03	golden:ipc-hddl/ipc/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc/blocksworld/hddl/problems/p03.hddl
+ipc-hddl__blocksworld__p04	golden:ipc-hddl/ipc/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc/blocksworld/hddl/problems/p04.hddl
+ipc-hddl__blocksworld__p05	golden:ipc-hddl/ipc/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc/blocksworld/hddl/problems/p05.hddl
+ipc-hddl__blocksworld__p06	golden:ipc-hddl/ipc/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc/blocksworld/hddl/problems/p06.hddl
+ipc-hddl__blocksworld__p07	golden:ipc-hddl/ipc/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc/blocksworld/hddl/problems/p07.hddl
+ipc-hddl__blocksworld__p08	golden:ipc-hddl/ipc/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc/blocksworld/hddl/problems/p08.hddl
+ipc-hddl__blocksworld__p09	golden:ipc-hddl/ipc/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc/blocksworld/hddl/problems/p09.hddl
+ipc-hddl__blocksworld-ext__p01	golden:ipc-hddl/ipc-extended/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/blocksworld/hddl/problems/p01.hddl
+ipc-hddl__blocksworld-ext__p02	golden:ipc-hddl/ipc-extended/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/blocksworld/hddl/problems/p02.hddl
+ipc-hddl__blocksworld-ext__p03	golden:ipc-hddl/ipc-extended/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/blocksworld/hddl/problems/p03.hddl
+ipc-hddl__blocksworld-ext__p04	golden:ipc-hddl/ipc-extended/blocksworld/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/blocksworld/hddl/problems/p04.hddl
+ipc-hddl__rover__p01	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p01.hddl
+ipc-hddl__rover__p02	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p02.hddl
+ipc-hddl__rover__p03	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p03.hddl
+ipc-hddl__rover__p04	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p04.hddl
+ipc-hddl__rover__p05	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p05.hddl
+ipc-hddl__rover__p06	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p06.hddl
+ipc-hddl__rover__p08	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p08.hddl
+ipc-hddl__rover__p09	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p09.hddl
+ipc-hddl__rover__p10	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p10.hddl
+ipc-hddl__rover__p11	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p11.hddl
+ipc-hddl__rover__p12	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p12.hddl
+ipc-hddl__rover__p16	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p16.hddl
+ipc-hddl__rover__p17	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p17.hddl
+ipc-hddl__rover__p20	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p20.hddl
+ipc-hddl__rover__p21	golden:ipc-hddl/ipc/rover/hddl/domain.hddl	golden:ipc-hddl/ipc/rover/hddl/problems/p21.hddl
+ipc-hddl__rover-ext__p01	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p01.hddl
+ipc-hddl__rover-ext__p02	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p02.hddl
+ipc-hddl__rover-ext__p03	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p03.hddl
+ipc-hddl__rover-ext__p04	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p04.hddl
+ipc-hddl__rover-ext__p05	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p05.hddl
+ipc-hddl__rover-ext__p06	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p06.hddl
+ipc-hddl__rover-ext__p08	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p08.hddl
+ipc-hddl__rover-ext__p09	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p09.hddl
+ipc-hddl__rover-ext__p10	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p10.hddl
+ipc-hddl__rover-ext__p11	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p11.hddl
+ipc-hddl__rover-ext__p12	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p12.hddl
+ipc-hddl__rover-ext__p16	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p16.hddl
+ipc-hddl__rover-ext__p17	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p17.hddl
+ipc-hddl__rover-ext__p20	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p20.hddl
+ipc-hddl__rover-ext__p21	golden:ipc-hddl/ipc-extended/rover/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/rover/hddl/problems/p21.hddl
+ipc-hddl__transport__pfile01	golden:ipc-hddl/ipc/transport/hddl/domain.hddl	golden:ipc-hddl/ipc/transport/hddl/problems/pfile01.hddl	--loops left
+ipc-hddl__transport__pfile02	golden:ipc-hddl/ipc/transport/hddl/domain.hddl	golden:ipc-hddl/ipc/transport/hddl/problems/pfile02.hddl	--loops left
+ipc-hddl__transport__pfile03	golden:ipc-hddl/ipc/transport/hddl/domain.hddl	golden:ipc-hddl/ipc/transport/hddl/problems/pfile03.hddl	--loops left
+ipc-hddl__transport__pfile04	golden:ipc-hddl/ipc/transport/hddl/domain.hddl	golden:ipc-hddl/ipc/transport/hddl/problems/pfile04.hddl	--loops left
+ipc-hddl__transport__pfile05	golden:ipc-hddl/ipc/transport/hddl/domain.hddl	golden:ipc-hddl/ipc/transport/hddl/problems/pfile05.hddl	--loops left
+ipc-hddl__transport__pfile09	golden:ipc-hddl/ipc/transport/hddl/domain.hddl	golden:ipc-hddl/ipc/transport/hddl/problems/pfile09.hddl	--loops left
+ipc-hddl__transport__pfile10	golden:ipc-hddl/ipc/transport/hddl/domain.hddl	golden:ipc-hddl/ipc/transport/hddl/problems/pfile10.hddl	--loops left
+ipc-hddl__transport__pfile12	golden:ipc-hddl/ipc/transport/hddl/domain.hddl	golden:ipc-hddl/ipc/transport/hddl/problems/pfile12.hddl	--loops left
+ipc-hddl__transport-ext__pfile01	golden:ipc-hddl/ipc-extended/transport/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/transport/hddl/problems/pfile01.hddl	--loops left
+ipc-hddl__transport-ext__pfile02	golden:ipc-hddl/ipc-extended/transport/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/transport/hddl/problems/pfile02.hddl	--loops left
+ipc-hddl__transport-ext__pfile03	golden:ipc-hddl/ipc-extended/transport/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/transport/hddl/problems/pfile03.hddl	--loops left
+ipc-hddl__transport-ext__pfile04	golden:ipc-hddl/ipc-extended/transport/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/transport/hddl/problems/pfile04.hddl	--loops left
+ipc-hddl__transport-ext__pfile05	golden:ipc-hddl/ipc-extended/transport/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/transport/hddl/problems/pfile05.hddl	--loops left
+ipc-hddl__transport-ext__pfile09	golden:ipc-hddl/ipc-extended/transport/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/transport/hddl/problems/pfile09.hddl	--loops left
+ipc-hddl__transport-ext__pfile10	golden:ipc-hddl/ipc-extended/transport/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/transport/hddl/problems/pfile10.hddl	--loops left
+ipc-hddl__transport-ext__pfile12	golden:ipc-hddl/ipc-extended/transport/hddl/domain.hddl	golden:ipc-hddl/ipc-extended/transport/hddl/problems/pfile12.hddl	--loops left
+# IPC 2020 total-order problems (HDDL, files in ipc2020/), plans checked with the IPC verifier
+ipc2020__Barman-BDI__pfile01	golden:ipc2020/Barman-BDI/domain.hddl	golden:ipc2020/Barman-BDI/pfile01.hddl
+ipc2020__Barman-BDI__pfile02	golden:ipc2020/Barman-BDI/domain.hddl	golden:ipc2020/Barman-BDI/pfile02.hddl
+ipc2020__Barman-BDI__pfile03	golden:ipc2020/Barman-BDI/domain.hddl	golden:ipc2020/Barman-BDI/pfile03.hddl
+ipc2020__Blocksworld-GTOHP__p01	golden:ipc2020/Blocksworld-GTOHP/domain.hddl	golden:ipc2020/Blocksworld-GTOHP/p01.hddl
+ipc2020__Blocksworld-GTOHP__p02	golden:ipc2020/Blocksworld-GTOHP/domain.hddl	golden:ipc2020/Blocksworld-GTOHP/p02.hddl
+ipc2020__Blocksworld-GTOHP__p03	golden:ipc2020/Blocksworld-GTOHP/domain.hddl	golden:ipc2020/Blocksworld-GTOHP/p03.hddl
+ipc2020__Childsnack__p01	golden:ipc2020/Childsnack/domain.hddl	golden:ipc2020/Childsnack/p01.hddl
+ipc2020__Childsnack__p02	golden:ipc2020/Childsnack/domain.hddl	golden:ipc2020/Childsnack/p02.hddl
+ipc2020__Childsnack__p03	golden:ipc2020/Childsnack/domain.hddl	golden:ipc2020/Childsnack/p03.hddl
+ipc2020__Depots__p01	golden:ipc2020/Depots/domain.hddl	golden:ipc2020/Depots/p01.hddl
+ipc2020__Depots__p02	golden:ipc2020/Depots/domain.hddl	golden:ipc2020/Depots/p02.hddl
+ipc2020__Depots__p03	golden:ipc2020/Depots/domain.hddl	golden:ipc2020/Depots/p03.hddl
+ipc2020__Elevator-Learned-ECAI-16__s01-0	golden:ipc2020/Elevator-Learned-ECAI-16/domain.hddl	golden:ipc2020/Elevator-Learned-ECAI-16/s01-0.hddl
+ipc2020__Elevator-Learned-ECAI-16__s01-1	golden:ipc2020/Elevator-Learned-ECAI-16/domain.hddl	golden:ipc2020/Elevator-Learned-ECAI-16/s01-1.hddl
+ipc2020__Minecraft-Player__p-003-003-003-003	golden:ipc2020/Minecraft-Player/domain.hddl	golden:ipc2020/Minecraft-Player/p-003-003-003-003.hddl
+ipc2020__Minecraft-Player__p-003-004-003-004	golden:ipc2020/Minecraft-Player/domain.hddl	golden:ipc2020/Minecraft-Player/p-003-004-003-004.hddl
+ipc2020__Minecraft-Regular__p-003-003-003-003	golden:ipc2020/Minecraft-Regular/domain.hddl	golden:ipc2020/Minecraft-Regular/p-003-003-003-003.hddl
+ipc2020__Minecraft-Regular__p-003-004-003-004	golden:ipc2020/Minecraft-Regular/domain.hddl	golden:ipc2020/Minecraft-Regular/p-003-004-003-004.hddl
+ipc2020__Minecraft-Regular__p-003-004-004-004	golden:ipc2020/Minecraft-Regular/domain.hddl	golden:ipc2020/Minecraft-Regular/p-003-004-004-004.hddl
+ipc2020__Monroe-Fully-Observable__pfile01-p-0092-set-up-shelter-no-pref-tlt	golden:ipc2020/Monroe-Fully-Observable/pfile01-p-0092-set-up-shelter-no-pref-tlt-domain.hddl	golden:ipc2020/Monroe-Fully-Observable/pfile01-p-0092-set-up-shelter-no-pref-tlt.hddl
+ipc2020__Rover-GTOHP__p01	golden:ipc2020/Rover-GTOHP/domain.hddl	golden:ipc2020/Rover-GTOHP/p01.hddl
+ipc2020__Rover-GTOHP__p02	golden:ipc2020/Rover-GTOHP/domain.hddl	golden:ipc2020/Rover-GTOHP/p02.hddl
+ipc2020__Rover-GTOHP__p03	golden:ipc2020/Rover-GTOHP/domain.hddl	golden:ipc2020/Rover-GTOHP/p03.hddl
+ipc2020__Snake__pb02.snake	golden:ipc2020/Snake/domain.hddl	golden:ipc2020/Snake/pb02.snake.hddl
+ipc2020__Towers__pfile_01	golden:ipc2020/Towers/domain.hddl	golden:ipc2020/Towers/pfile_01.hddl
+ipc2020__Towers__pfile_02	golden:ipc2020/Towers/domain.hddl	golden:ipc2020/Towers/pfile_02.hddl
+ipc2020__Towers__pfile_03	golden:ipc2020/Towers/domain.hddl	golden:ipc2020/Towers/pfile_03.hddl
+ipc2020__Woodworking__01--p01-complete	golden:ipc2020/Woodworking/domain.hddl	golden:ipc2020/Woodworking/01--p01-complete.hddl
+ipc2020__Woodworking__02--p02-part1	golden:ipc2020/Woodworking/domain.hddl	golden:ipc2020/Woodworking/02--p02-part1.hddl
+ipc2020__Hiking__p01	golden:ipc2020/Hiking/domain.hddl	golden:ipc2020/Hiking/p01.hddl	--loops left
+ipc2020__Hiking__p02	golden:ipc2020/Hiking/domain.hddl	golden:ipc2020/Hiking/p02.hddl	--loops left
+ipc2020__Hiking__p03	golden:ipc2020/Hiking/domain.hddl	golden:ipc2020/Hiking/p03.hddl	--loops left
+ipc2020__Transport__pfile01	golden:ipc2020/Transport/domain.hddl	golden:ipc2020/Transport/pfile01.hddl	--loops left
+ipc2020__Transport__pfile02	golden:ipc2020/Transport/domain.hddl	golden:ipc2020/Transport/pfile02.hddl	--loops left
+ipc2020__Transport__pfile03	golden:ipc2020/Transport/domain.hddl	golden:ipc2020/Transport/pfile03.hddl	--loops left

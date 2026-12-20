@@ -1,0 +1,9 @@
+==>
+5 move r1 t1 t1 t3 t3
+root 0
+0 shiftTower t1 t2 t3 -> m-shiftTower 1
+1 selectDirection r1 t1 t2 t3 -> selectedDirection 2
+2 rotateTower t1 t3 t2 -> m-rotateTower 3 4
+3 move_abstract t1 t3 -> newMethod21 5
+4 exchange t1 t3 t2 -> exchangeClear
+<==

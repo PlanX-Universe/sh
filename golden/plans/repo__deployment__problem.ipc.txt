@@ -1,0 +1,49 @@
+==>
+1 createinstance c1
+9 createinstance c2
+13 start 1.0
+14 bind p21 0.0 1.0
+16 start 0.0
+20 createinstance c0
+24 bind p11 2.0 0.0
+26 start 2.0
+27 bind p02 0.0 2.0
+31 createinstance c1
+36 bind p21 3.0 1.0
+38 start 3.0
+39 bind p02 3.0 2.0
+42 run 3.0
+44 unbind p21 3.0 1.0
+root 0
+0 run-configuration c1 -> no-free-instance 1 2
+2 run-configuration c1 -> there-is-free-component-instance 3 4
+3 install 0.0 -> component-instance-is-not-installed 5
+5 activate 0.0 -> require-port-inactive 6 7
+6 activateport c1 p21 -> port-is-inactive-and-there-is-provide-port-in-active-state-of-some-component 8
+8 install-configuration c2 -> no-free-instance 9 10
+10 install-configuration c2 -> there-is-free-component-instance 11
+11 install 1.0 -> component-instance-is-not-installed 12
+12 activate 1.0 -> no-require-ports 13
+7 activate 0.0 -> port-is-active-and-unbound 14 15
+15 activate 0.0 -> no-require-ports 16
+4 makerun 0.0 -> require-port-inactive 17 18
+17 activateport c1 p02 -> port-is-inactive-and-there-is-provide-port-in-active-state-of-some-component 19
+19 install-configuration c0 -> no-free-instance 20 21
+21 install-configuration c0 -> there-is-free-component-instance 22
+22 install 2.0 -> component-instance-is-not-installed 23
+23 activate 2.0 -> port-is-active-and-unbound 24 25
+25 activate 2.0 -> no-require-ports 26
+18 makerun 0.0 -> port-is-active-and-unbound 27 28
+28 makerun 0.0 -> there-are-no-require-ports 29
+29 deactivateport c1 0.0 -> installed-provide-port-is-bound 30
+30 run-configuration c1 -> no-free-instance 31 32
+32 run-configuration c1 -> there-is-free-component-instance 33 34
+33 install 3.0 -> component-instance-is-not-installed 35
+35 activate 3.0 -> port-is-active-and-unbound 36 37
+37 activate 3.0 -> no-require-ports 38
+34 makerun 3.0 -> port-is-active-and-unbound 39 40
+40 makerun 3.0 -> there-are-no-require-ports 41
+41 deactivateport c1 3.0 -> installed-provide-port-is-free 42 43
+43 unbindports 3.0 -> there-is-bound-port 44 45
+45 unbindports 3.0 -> do-nothing
+<==

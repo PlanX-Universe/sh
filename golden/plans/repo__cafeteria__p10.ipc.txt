@@ -1,0 +1,42 @@
+==>
+7 turn-off-lamp c38fcb
+9 turn-off-lamp c39237
+14 turn-off-lamp c3964a
+16 turn-off-lamp c39643
+21 turn-off-lamp c3a9e7
+23 turn-off-lamp c3ace5
+25 turn-off-lamp c39631
+30 turn-off-lamp c39369
+35 turn-off-lamp c38ed6
+37 turn-off-lamp c3ad90
+root 0
+0 adjust s1 -> adjust-area-for-absence 1 2
+1 adjust-for-absence s1gh712 -> turn-off-all-lamps 3
+3 turn-off-lamps s1gh712 -> no-more-lamps
+2 adjust s1 -> adjust-area-for-absence 4 5
+4 adjust-for-absence s1ef512 -> turn-off-all-lamps 6
+6 turn-off-lamps s1ef512 -> lamp-to-turn-off 7 8
+8 turn-off-lamps s1ef512 -> lamp-to-turn-off 9 10
+10 turn-off-lamps s1ef512 -> no-more-lamps
+5 adjust s1 -> adjust-area-for-absence 11 12
+11 adjust-for-absence s1gh16 -> turn-off-all-lamps 13
+13 turn-off-lamps s1gh16 -> lamp-to-turn-off 14 15
+15 turn-off-lamps s1gh16 -> lamp-to-turn-off 16 17
+17 turn-off-lamps s1gh16 -> no-more-lamps
+12 adjust s1 -> adjust-area-for-absence 18 19
+18 adjust-for-absence s1af14 -> turn-off-all-lamps 20
+20 turn-off-lamps s1af14 -> lamp-to-turn-off 21 22
+22 turn-off-lamps s1af14 -> lamp-to-turn-off 23 24
+24 turn-off-lamps s1af14 -> lamp-to-turn-off 25 26
+26 turn-off-lamps s1af14 -> no-more-lamps
+19 adjust s1 -> adjust-area-for-absence 27 28
+27 adjust-for-absence s1ab512 -> turn-off-all-lamps 29
+29 turn-off-lamps s1ab512 -> lamp-to-turn-off 30 31
+31 turn-off-lamps s1ab512 -> no-more-lamps
+28 adjust s1 -> adjust-area-for-absence 32 33
+32 adjust-for-absence s1cd512 -> turn-off-all-lamps 34
+34 turn-off-lamps s1cd512 -> lamp-to-turn-off 35 36
+36 turn-off-lamps s1cd512 -> lamp-to-turn-off 37 38
+38 turn-off-lamps s1cd512 -> no-more-lamps
+33 adjust s1 -> all-areas-checked
+<==

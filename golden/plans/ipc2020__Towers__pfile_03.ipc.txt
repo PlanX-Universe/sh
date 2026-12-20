@@ -1,0 +1,29 @@
+==>
+7 move r1 r2 t1 t3 t3
+10 move r2 r3 t1 t2 t2
+13 move r1 t3 t3 r2 t2
+16 move r3 t1 t1 t3 t3
+19 move r1 r2 t2 t1 t1
+22 move r2 t2 t2 r3 t3
+25 move r1 t1 t1 r2 t3
+root 0
+0 shiftTower t1 t2 t3 -> m-shiftTower 1
+1 selectDirection r1 t1 t2 t3 -> m-selectDirection 2
+2 selectDirection r2 t1 t3 t2 -> m-selectDirection 3
+3 selectDirection r3 t1 t2 t3 -> selectedDirection 4
+4 rotateTower t1 t3 t2 -> m-rotateTower 5 6
+5 move_abstract t1 t3 -> newMethod21 7
+6 exchange t1 t3 t2 -> exchangeLR 8 9
+8 move_abstract t1 t2 -> newMethod21 10
+9 rotateTower t3 t2 t1 -> m-rotateTower 11 12
+11 move_abstract t3 t2 -> newMethod21 13
+12 exchange t3 t2 t1 -> exchangeRL 14 15
+14 move_abstract t1 t3 -> newMethod21 16
+15 rotateTower t2 t1 t3 -> m-rotateTower 17 18
+17 move_abstract t2 t1 -> newMethod21 19
+18 exchange t2 t1 t3 -> exchangeLR 20 21
+20 move_abstract t2 t3 -> newMethod21 22
+21 rotateTower t1 t3 t2 -> m-rotateTower 23 24
+23 move_abstract t1 t3 -> newMethod21 25
+24 exchange t1 t3 t2 -> exchangeClear
+<==

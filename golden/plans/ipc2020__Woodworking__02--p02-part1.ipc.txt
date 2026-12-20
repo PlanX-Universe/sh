@@ -1,0 +1,15 @@
+==>
+7 do_plane p0 smooth red varnished smooth untreated natural
+8 do_saw_medium b0 p1 pine rough s3 s2 s1 medium natural untreated
+9 do_plane p2 verysmooth natural varnished smooth untreated natural
+10 do_glaze p1 glazer0 red untreated untreated glazed natural
+11 do_plane p1 rough red glazed smooth untreated natural
+12 do_glaze p2 glazer0 red untreated untreated glazed natural
+root 0 1 2 3 4 5
+0 grindNplane p0 smooth red varnished smooth natural untreated -> method7 7
+1 do_saw b0 p1 pine rough -> method8 8
+2 grindNplane p2 verysmooth natural varnished smooth natural untreated -> method7 9
+3 do_colour p1 red glazer0 untreated -> method2 10
+4 grindNplane p1 rough red glazed smooth natural untreated -> method7 11
+5 do_colour p2 red glazer0 untreated -> method2 12
+<==

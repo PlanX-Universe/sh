@@ -27,3 +27,25 @@ jobs:
         run: sbt -J-Xss64m -J-Xmx2g test
       - name: Package
         run: sbt -J-Xss64m assembly
+
+  golden:
+    name: golden plans
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: PlanX-Universe/htn-domains
+          ref: 05d171753f5122808ab04cff7eb2d6f0f09865a0
+          path: htn-domains
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: sbt
+      - uses: sbt/setup-sbt@v1
+      - name: Compare plans with the golden plans
+        env:
+          SH_GOLDEN: ${{ github.workspace }}/golden
+          SH_DOMAINS: ${{ github.workspace }}/htn-domains
+        run: sbt -J-Xss64m -J-Xmx3g "testOnly org.planx.sh.GoldenPlanSuite"

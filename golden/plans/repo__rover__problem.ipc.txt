@@ -1,0 +1,59 @@
+==>
+7 visit waypoint1
+10 navigate rover0 waypoint1 waypoint0
+9 unvisit waypoint1
+5 sample-soil rover0 rover0store waypoint0
+13 visit waypoint0
+16 navigate rover0 waypoint0 waypoint3
+15 unvisit waypoint0
+12 communicate-soil-data rover0 general waypoint0 waypoint3 waypoint1
+21 visit waypoint3
+24 navigate rover0 waypoint3 waypoint0
+23 unvisit waypoint3
+25 drop rover0 rover0store
+19 sample-rock rover0 rover0store waypoint0
+28 visit waypoint0
+31 navigate rover0 waypoint0 waypoint3
+30 unvisit waypoint0
+27 communicate-rock-data rover0 general waypoint0 waypoint3 waypoint1
+38 visit waypoint3
+41 navigate rover0 waypoint3 waypoint0
+40 unvisit waypoint3
+37 calibrate rover0 camera0 objective0 waypoint0
+42 visit waypoint0
+45 navigate rover0 waypoint0 waypoint2
+44 unvisit waypoint0
+34 take-image rover0 waypoint2 objective1 camera0 low_res
+48 visit waypoint2
+51 navigate rover0 waypoint2 waypoint0
+52 visit waypoint0
+55 navigate rover0 waypoint0 waypoint3
+54 unvisit waypoint0
+50 unvisit waypoint2
+47 communicate-image-data rover0 general objective1 low_res waypoint3 waypoint1
+root 0 1 2
+0 get-soil-data waypoint0 -> one-way-to-get-soil 3 4 5 6
+3 navigate-m rover0 waypoint0 -> navigate-with-mm 7 8 9
+8 navigate-mm rover0 waypoint1 waypoint0 -> navigate-only-once 10
+4 empty-store rover0store rover0 -> store-already-empty
+6 send-soil-data rover0 waypoint0 -> one-way-to-send-soil 11 12
+11 navigate-m rover0 waypoint3 -> navigate-with-mm 13 14 15
+14 navigate-mm rover0 waypoint0 waypoint3 -> navigate-only-once 16
+1 get-rock-data waypoint0 -> one-way-to-get-rock 17 18 19 20
+17 navigate-m rover0 waypoint0 -> navigate-with-mm 21 22 23
+22 navigate-mm rover0 waypoint3 waypoint0 -> navigate-only-once 24
+18 empty-store rover0store rover0 -> one-way-to-empty 25
+20 send-rock-data rover0 waypoint0 -> one-way-to-send-rock 26 27
+26 navigate-m rover0 waypoint3 -> navigate-with-mm 28 29 30
+29 navigate-mm rover0 waypoint0 waypoint3 -> navigate-only-once 31
+2 get-image-data objective1 low_res -> one-way-to-get-image 32 33 34 35
+32 calibrate-m rover0 camera0 -> one-way-to-calibrate 36 37
+36 navigate-m rover0 waypoint0 -> navigate-with-mm 38 39 40
+39 navigate-mm rover0 waypoint3 waypoint0 -> navigate-only-once 41
+33 navigate-m rover0 waypoint2 -> navigate-with-mm 42 43 44
+43 navigate-mm rover0 waypoint0 waypoint2 -> navigate-only-once 45
+35 send-image-data rover0 objective1 low_res -> one-way-to-send-image 46 47
+46 navigate-m rover0 waypoint3 -> navigate-with-mm 48 49 50
+49 navigate-mm rover0 waypoint2 waypoint3 -> navigate-recursively 51 52 53 54
+53 navigate-mm rover0 waypoint0 waypoint3 -> navigate-only-once 55
+<==

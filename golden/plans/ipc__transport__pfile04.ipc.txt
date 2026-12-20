@@ -1,0 +1,51 @@
+==>
+12 drive truck_0 city_loc_0 city_loc_3
+11 drive truck_0 city_loc_3 city_loc_2
+9 drive truck_0 city_loc_2 city_loc_1
+13 pick_up truck_0 city_loc_1 package_1 capacity_2 capacity_3
+18 drive truck_0 city_loc_1 city_loc_2
+17 drive truck_0 city_loc_2 city_loc_3
+15 drive truck_0 city_loc_3 city_loc_0
+19 drop truck_0 city_loc_0 package_1 capacity_2 capacity_3
+24 noop truck_0 city_loc_0
+25 pick_up truck_0 city_loc_0 package_0 capacity_2 capacity_3
+26 drive truck_0 city_loc_0 city_loc_3
+27 drop truck_0 city_loc_3 package_0 capacity_2 capacity_3
+32 drive truck_0 city_loc_3 city_loc_2
+33 pick_up truck_0 city_loc_2 package_3 capacity_2 capacity_3
+36 drive truck_0 city_loc_2 city_loc_3
+35 drive truck_0 city_loc_3 city_loc_0
+37 drop truck_0 city_loc_0 package_3 capacity_2 capacity_3
+42 drive truck_0 city_loc_0 city_loc_3
+43 pick_up truck_0 city_loc_3 package_2 capacity_2 capacity_3
+46 drive truck_0 city_loc_3 city_loc_2
+45 drive truck_0 city_loc_2 city_loc_1
+47 drop truck_0 city_loc_1 package_2 capacity_2 capacity_3
+root 0 1 2 3
+0 deliver package_1 city_loc_0 -> m_deliver_ordering_0 4 5 6 7
+4 get_to truck_0 city_loc_1 -> m_drive_to_via_ordering_0 8 9
+8 get_to truck_0 city_loc_2 -> m_drive_to_via_ordering_0 10 11
+10 get_to truck_0 city_loc_3 -> m_drive_to_ordering_0 12
+5 load truck_0 city_loc_1 package_1 -> m_load_ordering_0 13
+6 get_to truck_0 city_loc_0 -> m_drive_to_via_ordering_0 14 15
+14 get_to truck_0 city_loc_3 -> m_drive_to_via_ordering_0 16 17
+16 get_to truck_0 city_loc_2 -> m_drive_to_ordering_0 18
+7 unload truck_0 city_loc_0 package_1 -> m_unload_ordering_0 19
+1 deliver package_0 city_loc_3 -> m_deliver_ordering_0 20 21 22 23
+20 get_to truck_0 city_loc_0 -> m_i_am_there_ordering_0 24
+21 load truck_0 city_loc_0 package_0 -> m_load_ordering_0 25
+22 get_to truck_0 city_loc_3 -> m_drive_to_ordering_0 26
+23 unload truck_0 city_loc_3 package_0 -> m_unload_ordering_0 27
+2 deliver package_3 city_loc_0 -> m_deliver_ordering_0 28 29 30 31
+28 get_to truck_0 city_loc_2 -> m_drive_to_ordering_0 32
+29 load truck_0 city_loc_2 package_3 -> m_load_ordering_0 33
+30 get_to truck_0 city_loc_0 -> m_drive_to_via_ordering_0 34 35
+34 get_to truck_0 city_loc_3 -> m_drive_to_ordering_0 36
+31 unload truck_0 city_loc_0 package_3 -> m_unload_ordering_0 37
+3 deliver package_2 city_loc_1 -> m_deliver_ordering_0 38 39 40 41
+38 get_to truck_0 city_loc_3 -> m_drive_to_ordering_0 42
+39 load truck_0 city_loc_3 package_2 -> m_load_ordering_0 43
+40 get_to truck_0 city_loc_1 -> m_drive_to_via_ordering_0 44 45
+44 get_to truck_0 city_loc_2 -> m_drive_to_ordering_0 46
+41 unload truck_0 city_loc_1 package_2 -> m_unload_ordering_0 47
+<==

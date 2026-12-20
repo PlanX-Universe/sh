@@ -1,0 +1,24 @@
+==>
+6 take k1 l1 ca pallet p1
+7 load k1 l1 ca r1
+8 move r1 l1 l2
+9 unload k2 l2 ca q2 r1
+10 put k2 l2 ca pallet q2
+15 move r1 l2 l1
+16 take k1 l1 cb pallet q1
+17 load k1 l1 cb r1
+18 move r1 l1 l2
+19 unload k2 l2 cb q2 r1
+20 put k2 l2 cb ca q2
+root 0
+0 transfer-two-containers ca cb l1 l2 r1 -> only-one-case 1 2
+1 transfer-one-container ca l1 l2 r1 -> robot-at-second-loc 3 4 5
+3 setup ca r1 -> one-way-to-setup 6 7
+4 move-robot r1 l1 l2 -> not-there 8
+5 finish ca r1 l2 -> one-way-to-finish 9 10
+2 transfer-one-container cb l1 l2 r1 -> robot-at-first-loc 11 12 13 14
+11 move-robot r1 l2 l1 -> not-there 15
+12 setup cb r1 -> one-way-to-setup 16 17
+13 move-robot r1 l1 l2 -> not-there 18
+14 finish cb r1 l2 -> one-way-to-finish 19 20
+<==

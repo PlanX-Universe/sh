@@ -1,0 +1,61 @@
+==>
+20 grasp left shot2
+17 fill-shot shot2 ingredient2 left right dispenser2
+24 drop left shot2
+23 grasp right shot2
+13 pour-shot-to-clean-shaker shot2 ingredient2 shaker1 right level1 level1
+38 drop right shot2
+37 grasp left shot2
+34 clean-shot shot2 ingredient2 left right
+31 fill-shot shot2 ingredient1 left right dispenser1
+42 drop left shot2
+41 grasp right shot2
+27 pour-shot-to-used-shaker shot2 ingredient1 shaker1 right level1 level1
+45 grasp left shaker1
+46 drop right shot2
+10 shake cocktail1 ingredient2 ingredient1 shaker1 left right
+53 drop left shaker1
+52 grasp left shot2
+49 clean-shot shot2 ingredient1 left right
+56 grasp right shaker1
+57 pour-shaker-to-shot cocktail1 shot2 right shaker1 level1 level1
+root 0
+0 AchieveContainsShotCocktail shot2 cocktail1 -> MakeAndPourCocktail 1 2 3 4
+1 AchieveContainsShakerCocktail shaker1 cocktail1 -> MakeCocktail 5 6 7 8 9 10
+5 AchieveCleanShaker shaker1 -> CleanShakerNull
+6 AchieveContainsShakerIngredient shaker1 ingredient2 -> AddIngredientToEmptyShaker 11 12 13
+11 AchieveContainsShotIngredient shot2 ingredient2 -> AddIngredientToShot 14 15 16 17
+14 AchieveCleanShot shot2 -> CleanShotNull
+15 AchieveHolding left shot2 -> PickUp 18 19 20
+18 AchieveHandEmpty left -> HandEmptyNull
+19 AchieveOnTable shot2 -> OnTableNull
+16 AchieveHandEmpty right -> HandEmptyNull
+12 AchieveHolding right shot2 -> PickUp 21 22 23
+21 AchieveHandEmpty right -> HandEmptyNull
+22 AchieveOnTable shot2 -> PutDown 24
+7 AchieveContainsShakerIngredient shaker1 ingredient1 -> AddIngredientToUsedShaker 25 26 27
+25 AchieveContainsShotIngredient shot2 ingredient1 -> AddIngredientToShot 28 29 30 31
+28 AchieveCleanShot shot2 -> CleanEmptyShot 32 33 34
+32 AchieveHolding left shot2 -> PickUp 35 36 37
+35 AchieveHandEmpty left -> HandEmptyNull
+36 AchieveOnTable shot2 -> PutDown 38
+33 AchieveHandEmpty right -> HandEmptyNull
+29 AchieveHolding left shot2 -> HoldingNull
+30 AchieveHandEmpty right -> HandEmptyNull
+26 AchieveHolding right shot2 -> PickUp 39 40 41
+39 AchieveHandEmpty right -> HandEmptyNull
+40 AchieveOnTable shot2 -> PutDown 42
+8 AchieveHolding left shaker1 -> PickUp 43 44 45
+43 AchieveHandEmpty left -> HandEmptyNull
+44 AchieveOnTable shaker1 -> OnTableNull
+9 AchieveHandEmpty right -> EmptyHand 46
+2 AchieveCleanShot shot2 -> CleanEmptyShot 47 48 49
+47 AchieveHolding left shot2 -> PickUp 50 51 52
+50 AchieveHandEmpty left -> EmptyHand 53
+51 AchieveOnTable shot2 -> OnTableNull
+48 AchieveHandEmpty right -> HandEmptyNull
+3 AchieveHolding right shaker1 -> PickUp 54 55 56
+54 AchieveHandEmpty right -> HandEmptyNull
+55 AchieveOnTable shaker1 -> OnTableNull
+4 DoPourShakerToShot shaker1 shot2 cocktail1 -> pour_shaker_to_shot_action 57
+<==

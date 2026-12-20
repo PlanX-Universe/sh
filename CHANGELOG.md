@@ -118,7 +118,8 @@ The unification counters cost about 1% (within the noise) and stay on.
   case can set the loop detection, and `-Dsh.golden.cases` selects cases by name. A path in `cases.tsv`
   is read from the test resources, from the golden directory (`golden:`) or from a checkout of
   htn-domains (`domains:`, passed with `SH_DOMAINS`). The HDDL files of the IPC cases are kept in the
-  golden directory.
+  golden directory. The golden directory is now part of the repository (`golden/`), and a CI job runs
+  the test against a fixed version of htn-domains.
 - `HddlSuite` (8 tests): names, ordering, method heads, head conditions, partial order rejected, `:htn`
   parameters, constraints, method errors.
 - `HpdlIrSuite` (17 tests): positions, method names and variables, requirement checks and warnings,

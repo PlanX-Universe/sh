@@ -1,0 +1,80 @@
+==>
+13 Drive truck1 distributor0 depot0
+14 nop
+11 Lift hoist0 crate1 pallet0 depot0
+12 Load hoist0 crate1 truck1 depot0
+7 Drive truck1 depot0 distributor1
+26 nop
+23 Lift hoist2 crate5 crate2 distributor1
+27 nop
+25 Load hoist2 crate5 truck1 distributor1
+19 Lift hoist2 crate2 pallet2 distributor1
+28 nop
+21 Load hoist2 crate2 truck1 distributor1
+16 Unload hoist2 crate1 truck1 distributor1
+17 Drop hoist2 crate1 pallet2 distributor1
+33 Drive truck1 distributor1 depot0
+34 nop
+31 Unload hoist0 crate2 truck1 depot0
+32 Drop hoist0 crate2 pallet0 depot0
+39 nop
+52 nop
+49 Lift hoist1 crate4 crate3 distributor0
+53 Drive truck1 depot0 distributor0
+51 Load hoist1 crate4 truck1 distributor0
+45 Lift hoist1 crate3 crate0 distributor0
+54 nop
+47 Load hoist1 crate3 truck1 distributor0
+41 Lift hoist1 crate0 pallet1 distributor0
+55 nop
+43 Load hoist1 crate0 truck1 distributor0
+58 nop
+57 Unload hoist1 crate4 truck1 distributor0
+38 Drop hoist1 crate4 pallet1 distributor0
+63 Drive truck1 distributor0 distributor1
+64 nop
+61 Unload hoist2 crate0 truck1 distributor1
+62 Drop hoist2 crate0 crate1 distributor1
+69 Drive truck1 distributor1 depot0
+70 nop
+67 Unload hoist0 crate3 truck1 depot0
+68 Drop hoist0 crate3 crate2 depot0
+75 Drive truck1 depot0 distributor1
+76 nop
+73 Unload hoist2 crate5 truck1 distributor1
+74 Drop hoist2 crate5 crate0 distributor1
+root 0 1 2 3 4 5
+0 do_put_on crate1 pallet2 -> m3_do_put_on 6 7 8
+6 do_load_truck crate1 pallet0 depot0 truck1 -> m10_do_load_truck 9 10 11 12
+9 do_get_truck truck1 depot0 -> m7_do_get_truck 13
+10 do_clear crate1 depot0 -> m4_do_clear 14
+8 do_unload_truck crate1 pallet2 distributor1 truck1 -> m11_do_unload_truck 15 16 17
+15 do_clear pallet2 distributor1 -> m5_do_clear 18 19 20 21
+18 do_clear crate2 distributor1 -> m5_do_clear 22 23 24 25
+22 do_clear crate5 distributor1 -> m4_do_clear 26
+24 do_get_truck truck1 distributor1 -> m6_do_get_truck 27
+20 do_get_truck truck1 distributor1 -> m6_do_get_truck 28
+1 do_put_on crate2 pallet0 -> m2_do_put_on 29 30 31 32
+29 do_get_truck truck1 depot0 -> m7_do_get_truck 33
+30 do_clear pallet0 depot0 -> m4_do_clear 34
+2 do_put_on crate4 pallet1 -> m1_do_put_on 35 36 37 38
+35 do_clear crate4 distributor0 -> m4_do_clear 39
+36 do_clear pallet1 distributor0 -> m5_do_clear 40 41 42 43
+40 do_clear crate0 distributor0 -> m5_do_clear 44 45 46 47
+44 do_clear crate3 distributor0 -> m5_do_clear 48 49 50 51
+48 do_clear crate4 distributor0 -> m4_do_clear 52
+50 do_get_truck truck1 distributor0 -> m7_do_get_truck 53
+46 do_get_truck truck1 distributor0 -> m6_do_get_truck 54
+42 do_get_truck truck1 distributor0 -> m6_do_get_truck 55
+37 do_lift_crate crate4 distributor0 hoist1 -> m8_do_lift_crate 56 57
+56 do_get_truck truck1 distributor0 -> m6_do_get_truck 58
+3 do_put_on crate0 crate1 -> m2_do_put_on 59 60 61 62
+59 do_get_truck truck1 distributor1 -> m7_do_get_truck 63
+60 do_clear crate1 distributor1 -> m4_do_clear 64
+4 do_put_on crate3 crate2 -> m2_do_put_on 65 66 67 68
+65 do_get_truck truck1 depot0 -> m7_do_get_truck 69
+66 do_clear crate2 depot0 -> m4_do_clear 70
+5 do_put_on crate5 crate0 -> m2_do_put_on 71 72 73 74
+71 do_get_truck truck1 distributor1 -> m7_do_get_truck 75
+72 do_clear crate0 distributor1 -> m4_do_clear 76
+<==

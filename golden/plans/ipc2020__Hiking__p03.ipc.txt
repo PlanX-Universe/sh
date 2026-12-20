@@ -1,0 +1,81 @@
+==>
+5 nop
+6 nop
+10 drive_tent guy2 place0 place1 car3 tent2
+11 drive girl2 place0 place1 car2
+12 put_up guy2 place1 tent2
+13 drive_passenger girl2 place1 place0 car2 guy2
+19 walk_together tent2 place1 guy2 place0 girl2 couple2
+21 walk_together tent2 place1 guy1 place0 girl1 couple1
+23 walk_together tent2 place1 guy0 place0 girl0 couple0
+25 nop
+15 put_down girl2 place1 tent2
+16 drive_passenger guy2 place1 place0 car3 girl2
+17 drive guy2 place0 place1 car3
+18 drive girl2 place0 place1 car2
+28 drive_tent guy2 place1 place2 car3 tent2
+29 drive girl2 place1 place2 car2
+30 put_up guy2 place2 tent2
+31 drive_passenger girl2 place2 place1 car2 guy2
+37 walk_together tent2 place2 guy2 place1 girl2 couple2
+39 walk_together tent2 place2 guy1 place1 girl1 couple1
+41 walk_together tent2 place2 guy0 place1 girl0 couple0
+43 nop
+33 put_down girl2 place2 tent2
+34 drive_passenger guy2 place2 place1 car3 girl2
+35 drive guy2 place1 place2 car3
+36 drive girl2 place1 place2 car2
+46 drive_tent guy2 place2 place3 car3 tent2
+47 drive girl2 place2 place3 car2
+48 put_up guy2 place3 tent2
+49 drive_passenger girl2 place3 place2 car2 guy2
+55 walk_together tent2 place3 guy2 place2 girl2 couple2
+57 walk_together tent2 place3 guy1 place2 girl1 couple1
+59 walk_together tent2 place3 guy0 place2 girl0 couple0
+61 nop
+51 put_down girl2 place3 tent2
+52 drive_passenger guy2 place3 place2 car3 girl2
+53 drive guy2 place2 place3 car3
+54 drive girl2 place2 place3 car2
+62 drive_tent guy2 place3 place4 car3 tent2
+63 drive girl2 place3 place4 car2
+64 put_up guy2 place4 tent2
+65 drive_passenger girl2 place4 place3 car2 guy2
+71 walk_together tent2 place4 guy2 place3 girl2 couple2
+73 walk_together tent2 place4 guy1 place3 girl1 couple1
+75 walk_together tent2 place4 guy0 place3 girl0 couple0
+77 nop
+67 put_down girl2 place4 tent2
+68 drive_passenger guy2 place4 place3 car3 girl2
+69 drive guy2 place3 place4 car3
+70 drive girl2 place3 place4 car2
+root 0
+0 everyone_go_hiking place4 -> m14_everyone_go_hiking 1 2
+1 prepare_trip place0 -> m6_prepare_trip 3 4
+3 bring_tent place0 -> m9_bring_tent 5
+4 bring_cars place0 -> m11_bring_cars 6
+2 trip_to1 couple2 place4 -> m0_trip_to1 7
+7 trip_to2 couple2 place0 place4 -> m2_trip_to2 8 9
+8 trip_to2 couple2 place0 place1 -> m3_trip_to2 10 11 12 13 14 15 16 17 18
+14 walk_everyone tent2 place1 place0 -> m5_walk_everyone 19 20
+20 walk_everyone tent2 place1 place0 -> m5_walk_everyone 21 22
+22 walk_everyone tent2 place1 place0 -> m5_walk_everyone 23 24
+24 walk_everyone tent2 place1 place0 -> m4_walk_everyone 25
+9 trip_to2 couple2 place1 place4 -> m2_trip_to2 26 27
+26 trip_to2 couple2 place1 place2 -> m3_trip_to2 28 29 30 31 32 33 34 35 36
+32 walk_everyone tent2 place2 place1 -> m5_walk_everyone 37 38
+38 walk_everyone tent2 place2 place1 -> m5_walk_everyone 39 40
+40 walk_everyone tent2 place2 place1 -> m5_walk_everyone 41 42
+42 walk_everyone tent2 place2 place1 -> m4_walk_everyone 43
+27 trip_to2 couple2 place2 place4 -> m2_trip_to2 44 45
+44 trip_to2 couple2 place2 place3 -> m3_trip_to2 46 47 48 49 50 51 52 53 54
+50 walk_everyone tent2 place3 place2 -> m5_walk_everyone 55 56
+56 walk_everyone tent2 place3 place2 -> m5_walk_everyone 57 58
+58 walk_everyone tent2 place3 place2 -> m5_walk_everyone 59 60
+60 walk_everyone tent2 place3 place2 -> m4_walk_everyone 61
+45 trip_to2 couple2 place3 place4 -> m3_trip_to2 62 63 64 65 66 67 68 69 70
+66 walk_everyone tent2 place4 place3 -> m5_walk_everyone 71 72
+72 walk_everyone tent2 place4 place3 -> m5_walk_everyone 73 74
+74 walk_everyone tent2 place4 place3 -> m5_walk_everyone 75 76
+76 walk_everyone tent2 place4 place3 -> m4_walk_everyone 77
+<==

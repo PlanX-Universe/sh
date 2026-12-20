@@ -1,0 +1,174 @@
+==>
+11 placeblock l-1-0-0 stone
+14 placeblock l-1-0-1 stone
+17 placeblock l-1-0-2 stone
+19 placeblock l-1-0-3 stone
+24 placeblock l-2-0-0 stone
+27 placeblock l-2-0-1 stone
+30 placeblock l-2-0-2 stone
+32 placeblock l-2-0-3 stone
+36 placeblock l-3-0-0 stone
+39 placeblock l-3-0-1 stone
+42 placeblock l-3-0-2 stone
+44 placeblock l-3-0-3 stone
+51 placeblock l-1-1-3 stone
+53 placeblock l-1-2-3 stone
+60 placeblock l-2-1-3 stone
+62 placeblock l-2-2-3 stone
+68 placeblock l-3-1-3 stone
+70 placeblock l-3-2-3 stone
+77 placeblock l-1-2-2 stone
+80 placeblock l-1-2-1 stone
+82 placeblock l-1-2-0 stone
+89 placeblock l-2-2-2 stone
+92 placeblock l-2-2-1 stone
+94 placeblock l-2-2-0 stone
+100 placeblock l-3-2-2 stone
+103 placeblock l-3-2-1 stone
+105 placeblock l-3-2-0 stone
+112 placeblock l-1-1-0 stone
+120 placeblock l-2-1-0 stone
+127 placeblock l-3-1-0 stone
+131 removeblock l-1-1-0 stone
+132 removeblock l-2-1-0 stone
+137 placeblock l-4-0-0 stone
+140 placeblock l-4-0-1 stone
+143 placeblock l-4-0-2 stone
+145 placeblock l-4-0-3 stone
+150 placeblock l-4-1-0 stone
+153 placeblock l-4-1-1 stone
+156 placeblock l-4-1-2 stone
+158 placeblock l-4-1-3 stone
+162 placeblock l-4-2-0 stone
+165 placeblock l-4-2-1 stone
+168 placeblock l-4-2-2 stone
+170 placeblock l-4-2-3 stone
+root 0
+0 buildhouse l-1-0-0 l-1-0-3 l-1-2-3 l-1-2-0 l-1-1-0 l-4-0-0 n4 n3 n3 stone -> build-house-1 1 2 3 4 5 6
+1 buildwall l-1-0-0 n4 n3 e stone -> build-wall-2 7 8
+7 buildrow l-1-0-0 n4 e stone -> build-row-2 9 10
+9 placeblockabstract l-1-0-0 stone -> place-block-abstract-1 11
+10 buildrow l-1-0-1 n3 e stone -> build-row-2 12 13
+12 placeblockabstract l-1-0-1 stone -> place-block-abstract-1 14
+13 buildrow l-1-0-2 n2 e stone -> build-row-2 15 16
+15 placeblockabstract l-1-0-2 stone -> place-block-abstract-1 17
+16 buildrow l-1-0-3 n1 e stone -> build-row-1 18
+18 placeblockabstract l-1-0-3 stone -> place-block-abstract-1 19
+8 buildwall l-2-0-0 n4 n2 e stone -> build-wall-2 20 21
+20 buildrow l-2-0-0 n4 e stone -> build-row-2 22 23
+22 placeblockabstract l-2-0-0 stone -> place-block-abstract-1 24
+23 buildrow l-2-0-1 n3 e stone -> build-row-2 25 26
+25 placeblockabstract l-2-0-1 stone -> place-block-abstract-1 27
+26 buildrow l-2-0-2 n2 e stone -> build-row-2 28 29
+28 placeblockabstract l-2-0-2 stone -> place-block-abstract-1 30
+29 buildrow l-2-0-3 n1 e stone -> build-row-1 31
+31 placeblockabstract l-2-0-3 stone -> place-block-abstract-1 32
+21 buildwall l-3-0-0 n4 n1 e stone -> build-wall-1 33
+33 buildrow l-3-0-0 n4 e stone -> build-row-2 34 35
+34 placeblockabstract l-3-0-0 stone -> place-block-abstract-1 36
+35 buildrow l-3-0-1 n3 e stone -> build-row-2 37 38
+37 placeblockabstract l-3-0-1 stone -> place-block-abstract-1 39
+38 buildrow l-3-0-2 n2 e stone -> build-row-2 40 41
+40 placeblockabstract l-3-0-2 stone -> place-block-abstract-1 42
+41 buildrow l-3-0-3 n1 e stone -> build-row-1 43
+43 placeblockabstract l-3-0-3 stone -> place-block-abstract-1 44
+2 buildwall l-1-0-3 n3 n3 n stone -> build-wall-2 45 46
+45 buildrow l-1-0-3 n3 n stone -> build-row-2 47 48
+47 placeblockabstract l-1-0-3 stone -> place-block-abstract-2
+48 buildrow l-1-1-3 n2 n stone -> build-row-2 49 50
+49 placeblockabstract l-1-1-3 stone -> place-block-abstract-1 51
+50 buildrow l-1-2-3 n1 n stone -> build-row-1 52
+52 placeblockabstract l-1-2-3 stone -> place-block-abstract-1 53
+46 buildwall l-2-0-3 n3 n2 n stone -> build-wall-2 54 55
+54 buildrow l-2-0-3 n3 n stone -> build-row-2 56 57
+56 placeblockabstract l-2-0-3 stone -> place-block-abstract-2
+57 buildrow l-2-1-3 n2 n stone -> build-row-2 58 59
+58 placeblockabstract l-2-1-3 stone -> place-block-abstract-1 60
+59 buildrow l-2-2-3 n1 n stone -> build-row-1 61
+61 placeblockabstract l-2-2-3 stone -> place-block-abstract-1 62
+55 buildwall l-3-0-3 n3 n1 n stone -> build-wall-1 63
+63 buildrow l-3-0-3 n3 n stone -> build-row-2 64 65
+64 placeblockabstract l-3-0-3 stone -> place-block-abstract-2
+65 buildrow l-3-1-3 n2 n stone -> build-row-2 66 67
+66 placeblockabstract l-3-1-3 stone -> place-block-abstract-1 68
+67 buildrow l-3-2-3 n1 n stone -> build-row-1 69
+69 placeblockabstract l-3-2-3 stone -> place-block-abstract-1 70
+3 buildwall l-1-2-3 n4 n3 w stone -> build-wall-2 71 72
+71 buildrow l-1-2-3 n4 w stone -> build-row-2 73 74
+73 placeblockabstract l-1-2-3 stone -> place-block-abstract-2
+74 buildrow l-1-2-2 n3 w stone -> build-row-2 75 76
+75 placeblockabstract l-1-2-2 stone -> place-block-abstract-1 77
+76 buildrow l-1-2-1 n2 w stone -> build-row-2 78 79
+78 placeblockabstract l-1-2-1 stone -> place-block-abstract-1 80
+79 buildrow l-1-2-0 n1 w stone -> build-row-1 81
+81 placeblockabstract l-1-2-0 stone -> place-block-abstract-1 82
+72 buildwall l-2-2-3 n4 n2 w stone -> build-wall-2 83 84
+83 buildrow l-2-2-3 n4 w stone -> build-row-2 85 86
+85 placeblockabstract l-2-2-3 stone -> place-block-abstract-2
+86 buildrow l-2-2-2 n3 w stone -> build-row-2 87 88
+87 placeblockabstract l-2-2-2 stone -> place-block-abstract-1 89
+88 buildrow l-2-2-1 n2 w stone -> build-row-2 90 91
+90 placeblockabstract l-2-2-1 stone -> place-block-abstract-1 92
+91 buildrow l-2-2-0 n1 w stone -> build-row-1 93
+93 placeblockabstract l-2-2-0 stone -> place-block-abstract-1 94
+84 buildwall l-3-2-3 n4 n1 w stone -> build-wall-1 95
+95 buildrow l-3-2-3 n4 w stone -> build-row-2 96 97
+96 placeblockabstract l-3-2-3 stone -> place-block-abstract-2
+97 buildrow l-3-2-2 n3 w stone -> build-row-2 98 99
+98 placeblockabstract l-3-2-2 stone -> place-block-abstract-1 100
+99 buildrow l-3-2-1 n2 w stone -> build-row-2 101 102
+101 placeblockabstract l-3-2-1 stone -> place-block-abstract-1 103
+102 buildrow l-3-2-0 n1 w stone -> build-row-1 104
+104 placeblockabstract l-3-2-0 stone -> place-block-abstract-1 105
+4 buildwall l-1-2-0 n3 n3 s stone -> build-wall-2 106 107
+106 buildrow l-1-2-0 n3 s stone -> build-row-2 108 109
+108 placeblockabstract l-1-2-0 stone -> place-block-abstract-2
+109 buildrow l-1-1-0 n2 s stone -> build-row-2 110 111
+110 placeblockabstract l-1-1-0 stone -> place-block-abstract-1 112
+111 buildrow l-1-0-0 n1 s stone -> build-row-1 113
+113 placeblockabstract l-1-0-0 stone -> place-block-abstract-2
+107 buildwall l-2-2-0 n3 n2 s stone -> build-wall-2 114 115
+114 buildrow l-2-2-0 n3 s stone -> build-row-2 116 117
+116 placeblockabstract l-2-2-0 stone -> place-block-abstract-2
+117 buildrow l-2-1-0 n2 s stone -> build-row-2 118 119
+118 placeblockabstract l-2-1-0 stone -> place-block-abstract-1 120
+119 buildrow l-2-0-0 n1 s stone -> build-row-1 121
+121 placeblockabstract l-2-0-0 stone -> place-block-abstract-2
+115 buildwall l-3-2-0 n3 n1 s stone -> build-wall-1 122
+122 buildrow l-3-2-0 n3 s stone -> build-row-2 123 124
+123 placeblockabstract l-3-2-0 stone -> place-block-abstract-2
+124 buildrow l-3-1-0 n2 s stone -> build-row-2 125 126
+125 placeblockabstract l-3-1-0 stone -> place-block-abstract-1 127
+126 buildrow l-3-0-0 n1 s stone -> build-row-1 128
+128 placeblockabstract l-3-0-0 stone -> place-block-abstract-2
+5 builddoor l-1-1-0 -> build-door-1 129 130
+129 removeblockabstract l-1-1-0 -> remove-block-abstract-2 131
+130 removeblockabstract l-2-1-0 -> remove-block-abstract-2 132
+6 buildroof l-4-0-0 n4 n3 e n stone -> build-roof-2 133 134
+133 buildrow l-4-0-0 n4 e stone -> build-row-2 135 136
+135 placeblockabstract l-4-0-0 stone -> place-block-abstract-1 137
+136 buildrow l-4-0-1 n3 e stone -> build-row-2 138 139
+138 placeblockabstract l-4-0-1 stone -> place-block-abstract-1 140
+139 buildrow l-4-0-2 n2 e stone -> build-row-2 141 142
+141 placeblockabstract l-4-0-2 stone -> place-block-abstract-1 143
+142 buildrow l-4-0-3 n1 e stone -> build-row-1 144
+144 placeblockabstract l-4-0-3 stone -> place-block-abstract-1 145
+134 buildroof l-4-1-0 n4 n2 e n stone -> build-roof-2 146 147
+146 buildrow l-4-1-0 n4 e stone -> build-row-2 148 149
+148 placeblockabstract l-4-1-0 stone -> place-block-abstract-1 150
+149 buildrow l-4-1-1 n3 e stone -> build-row-2 151 152
+151 placeblockabstract l-4-1-1 stone -> place-block-abstract-1 153
+152 buildrow l-4-1-2 n2 e stone -> build-row-2 154 155
+154 placeblockabstract l-4-1-2 stone -> place-block-abstract-1 156
+155 buildrow l-4-1-3 n1 e stone -> build-row-1 157
+157 placeblockabstract l-4-1-3 stone -> place-block-abstract-1 158
+147 buildroof l-4-2-0 n4 n1 e n stone -> build-roof-1 159
+159 buildrow l-4-2-0 n4 e stone -> build-row-2 160 161
+160 placeblockabstract l-4-2-0 stone -> place-block-abstract-1 162
+161 buildrow l-4-2-1 n3 e stone -> build-row-2 163 164
+163 placeblockabstract l-4-2-1 stone -> place-block-abstract-1 165
+164 buildrow l-4-2-2 n2 e stone -> build-row-2 166 167
+166 placeblockabstract l-4-2-2 stone -> place-block-abstract-1 168
+167 buildrow l-4-2-3 n1 e stone -> build-row-1 169
+169 placeblockabstract l-4-2-3 stone -> place-block-abstract-1 170
+<==

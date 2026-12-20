@@ -1,0 +1,6 @@
+==>
+1 drop kiwi
+2 pickup banjo
+root 0
+0 swap banjo kiwi -> have-y 1 2
+<==

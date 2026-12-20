@@ -1,0 +1,10 @@
+==>
+3 load p4 t2
+5 load p1 t2
+2 drive t2 city2 city1
+root 0
+0 move-packages city2 city1 -> from-one-city-to-another 1 2
+1 load-packages city2 t2 -> load-package-recursively 3 4
+4 load-packages city2 t2 -> load-package-recursively 5 6
+6 load-packages city2 t2 -> all-packages-already-loaded
+<==

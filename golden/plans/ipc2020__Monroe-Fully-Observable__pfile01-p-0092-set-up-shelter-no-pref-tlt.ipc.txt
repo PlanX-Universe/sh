@@ -1,0 +1,26 @@
+==>
+5 SHOP_methodm_get_electricity_noop_precondition park_ridge
+6 SHOP_methodm_get_to_as_cargo_precondition sleader1 park_ridge mendon_pond backhoe1
+11 SHOP_methodm_get_to_vehicle_gets_driven_precondition backhoe1 mendon_pond pittsford_plaza ccrew1
+13 SHOP_methodm_drive_to_precondition backhoe1 pittsford_plaza ccrew1
+14 navegate_vehicle ccrew1 backhoe1 mendon_pond pittsford_plaza
+15 SHOP_methodm_get_in_ambulatory_person_precondition sleader1 mendon_pond backhoe1
+16 climb_in sleader1 backhoe1 mendon_pond
+17 SHOP_methodm_get_to_vehicle_gets_driven_precondition backhoe1 park_ridge mendon_pond ccrew1
+19 SHOP_methodm_drive_to_precondition backhoe1 mendon_pond ccrew1
+20 navegate_vehicle ccrew1 backhoe1 park_ridge mendon_pond
+21 climb_out sleader1 backhoe1 park_ridge
+22 SHOP_methodm_get_to_already_there_precondition food3 park_ridge
+root 0
+0 tlt -> m_tlt_set_up_shelter 1
+1 set_up_shelter park_ridge -> m_set_up_shelter 2 3 4
+2 get_electricity park_ridge -> m_get_electricity_noop 5
+3 get_to sleader1 park_ridge -> m_get_to_as_cargo 6 7 8 9 10
+7 get_to backhoe1 mendon_pond -> m_get_to_vehicle_gets_driven 11 12
+12 drive_to ccrew1 backhoe1 mendon_pond -> m_drive_to 13 14
+8 get_in sleader1 backhoe1 -> m_get_in_ambulatory_person 15 16
+9 get_to backhoe1 park_ridge -> m_get_to_vehicle_gets_driven 17 18
+18 drive_to ccrew1 backhoe1 park_ridge -> m_drive_to 19 20
+10 get_out sleader1 backhoe1 -> m_get_out_ambulatory_person 21
+4 get_to food3 park_ridge -> m_get_to_already_there 22
+<==

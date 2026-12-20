@@ -1,0 +1,116 @@
+==>
+11 visit waypoint0
+14 navigate rover1 waypoint0 waypoint1
+13 unvisit waypoint0
+15 nop
+9 sample_soil rover1 rover1store waypoint1
+18 visit waypoint1
+21 navigate rover1 waypoint1 waypoint2
+20 unvisit waypoint1
+17 communicate_soil_data1 rover1 general waypoint1 waypoint2 waypoint3
+26 nop
+27 drop rover1 rover1store
+24 sample_soil rover1 rover1store waypoint2
+30 nop
+29 communicate_soil_data1 rover1 general waypoint2 waypoint2 waypoint3
+35 nop
+36 nop
+33 sample_rock rover0 rover0store waypoint0
+39 visit waypoint0
+42 navigate rover0 waypoint0 waypoint1
+41 unvisit waypoint0
+38 communicate_rock_data1 rover0 general waypoint0 waypoint1 waypoint3
+47 nop
+48 drop rover0 rover0store
+45 sample_rock rover0 rover0store waypoint1
+51 nop
+50 communicate_rock_data1 rover0 general waypoint1 waypoint1 waypoint3
+58 nop
+57 calibrate rover1 camera1 objective1 waypoint2
+59 visit waypoint2
+62 navigate rover1 waypoint2 waypoint1
+63 visit waypoint1
+66 navigate rover1 waypoint1 waypoint3
+65 unvisit waypoint1
+61 unvisit waypoint2
+54 take_image rover1 waypoint3 objective0 camera1 high_res
+69 visit waypoint3
+72 navigate rover1 waypoint3 waypoint1
+73 visit waypoint1
+76 navigate rover1 waypoint1 waypoint2
+75 unvisit waypoint1
+71 unvisit waypoint3
+68 communicate_image_data rover1 general objective0 high_res waypoint2 waypoint3
+83 nop
+82 calibrate rover1 camera1 objective1 waypoint2
+84 nop
+79 take_image rover1 waypoint2 objective2 camera1 high_res
+87 nop
+86 communicate_image_data rover1 general objective2 high_res waypoint2 waypoint3
+94 nop
+93 calibrate rover1 camera1 objective1 waypoint2
+95 visit waypoint2
+98 navigate rover1 waypoint2 waypoint1
+99 visit waypoint1
+102 navigate rover1 waypoint1 waypoint3
+101 unvisit waypoint1
+97 unvisit waypoint2
+90 take_image rover1 waypoint3 objective0 camera1 colour
+105 visit waypoint3
+108 navigate rover1 waypoint3 waypoint1
+109 visit waypoint1
+112 navigate rover1 waypoint1 waypoint2
+111 unvisit waypoint1
+107 unvisit waypoint3
+104 communicate_image_data rover1 general objective0 colour waypoint2 waypoint3
+root 0 1 2 3 4 5 6
+0 get_soil_data waypoint1 -> m7_get_soil_data 7 8 9 10
+7 do_navigate1 rover1 waypoint1 -> m1_do_navigate1 11 12 13
+12 do_navigate2 rover1 waypoint0 waypoint1 -> m3_do_navigate2 14
+8 empty_store rover1store rover1 -> m5_empty_store 15
+10 send_soil_data rover1 waypoint1 -> m8_send_soil_data 16 17
+16 do_navigate1 rover1 waypoint2 -> m1_do_navigate1 18 19 20
+19 do_navigate2 rover1 waypoint1 waypoint2 -> m3_do_navigate2 21
+1 get_soil_data waypoint2 -> m7_get_soil_data 22 23 24 25
+22 do_navigate1 rover1 waypoint2 -> m0_do_navigate1 26
+23 empty_store rover1store rover1 -> m6_empty_store 27
+25 send_soil_data rover1 waypoint2 -> m8_send_soil_data 28 29
+28 do_navigate1 rover1 waypoint2 -> m0_do_navigate1 30
+2 get_rock_data waypoint0 -> m10_get_rock_data 31 32 33 34
+31 do_navigate1 rover0 waypoint0 -> m0_do_navigate1 35
+32 empty_store rover0store rover0 -> m5_empty_store 36
+34 send_rock_data rover0 waypoint0 -> m11_send_rock_data 37 38
+37 do_navigate1 rover0 waypoint1 -> m1_do_navigate1 39 40 41
+40 do_navigate2 rover0 waypoint0 waypoint1 -> m3_do_navigate2 42
+3 get_rock_data waypoint1 -> m10_get_rock_data 43 44 45 46
+43 do_navigate1 rover0 waypoint1 -> m0_do_navigate1 47
+44 empty_store rover0store rover0 -> m6_empty_store 48
+46 send_rock_data rover0 waypoint1 -> m11_send_rock_data 49 50
+49 do_navigate1 rover0 waypoint1 -> m0_do_navigate1 51
+4 get_image_data objective0 high_res -> m13_get_image_data 52 53 54 55
+52 do_calibrate rover1 camera1 -> m15_do_calibrate 56 57
+56 do_navigate1 rover1 waypoint2 -> m0_do_navigate1 58
+53 do_navigate1 rover1 waypoint3 -> m1_do_navigate1 59 60 61
+60 do_navigate2 rover1 waypoint2 waypoint3 -> m4_do_navigate2 62 63 64 65
+64 do_navigate2 rover1 waypoint1 waypoint3 -> m3_do_navigate2 66
+55 send_image_data rover1 objective0 high_res -> m14_send_image_data 67 68
+67 do_navigate1 rover1 waypoint2 -> m1_do_navigate1 69 70 71
+70 do_navigate2 rover1 waypoint3 waypoint2 -> m4_do_navigate2 72 73 74 75
+74 do_navigate2 rover1 waypoint1 waypoint2 -> m3_do_navigate2 76
+5 get_image_data objective2 high_res -> m13_get_image_data 77 78 79 80
+77 do_calibrate rover1 camera1 -> m15_do_calibrate 81 82
+81 do_navigate1 rover1 waypoint2 -> m0_do_navigate1 83
+78 do_navigate1 rover1 waypoint2 -> m0_do_navigate1 84
+80 send_image_data rover1 objective2 high_res -> m14_send_image_data 85 86
+85 do_navigate1 rover1 waypoint2 -> m0_do_navigate1 87
+6 get_image_data objective0 colour -> m13_get_image_data 88 89 90 91
+88 do_calibrate rover1 camera1 -> m15_do_calibrate 92 93
+92 do_navigate1 rover1 waypoint2 -> m0_do_navigate1 94
+89 do_navigate1 rover1 waypoint3 -> m1_do_navigate1 95 96 97
+96 do_navigate2 rover1 waypoint2 waypoint3 -> m4_do_navigate2 98 99 100 101
+100 do_navigate2 rover1 waypoint1 waypoint3 -> m3_do_navigate2 102
+91 send_image_data rover1 objective0 colour -> m14_send_image_data 103 104
+103 do_navigate1 rover1 waypoint2 -> m1_do_navigate1 105 106 107
+106 do_navigate2 rover1 waypoint3 waypoint2 -> m4_do_navigate2 108 109 110 111
+110 do_navigate2 rover1 waypoint1 waypoint2 -> m3_do_navigate2 112
+<==

@@ -1,0 +1,536 @@
+==>
+18 visit waypoint9
+21 navigate rover9 waypoint9 waypoint24
+20 unvisit waypoint9
+22 nop
+16 sample_soil rover9 rover9store waypoint24
+25 visit waypoint24
+28 navigate rover9 waypoint24 waypoint28
+27 unvisit waypoint24
+24 communicate_soil_data1 rover9 general waypoint24 waypoint28 waypoint27
+33 visit waypoint28
+36 navigate rover9 waypoint28 waypoint24
+37 visit waypoint24
+40 navigate rover9 waypoint24 waypoint9
+41 visit waypoint9
+44 navigate rover9 waypoint9 waypoint2
+43 unvisit waypoint9
+39 unvisit waypoint24
+35 unvisit waypoint28
+45 drop rover9 rover9store
+31 sample_soil rover9 rover9store waypoint2
+48 visit waypoint2
+51 navigate rover9 waypoint2 waypoint9
+52 visit waypoint9
+55 navigate rover9 waypoint9 waypoint24
+56 visit waypoint24
+59 navigate rover9 waypoint24 waypoint28
+58 unvisit waypoint24
+54 unvisit waypoint9
+50 unvisit waypoint2
+47 communicate_soil_data1 rover9 general waypoint2 waypoint28 waypoint27
+64 visit waypoint28
+67 navigate rover9 waypoint28 waypoint24
+68 visit waypoint24
+71 navigate rover9 waypoint24 waypoint9
+72 visit waypoint9
+75 navigate rover9 waypoint9 waypoint12
+76 visit waypoint12
+79 navigate rover9 waypoint12 waypoint1
+78 unvisit waypoint12
+74 unvisit waypoint9
+70 unvisit waypoint24
+66 unvisit waypoint28
+80 drop rover9 rover9store
+62 sample_soil rover9 rover9store waypoint1
+83 visit waypoint1
+86 navigate rover9 waypoint1 waypoint12
+87 visit waypoint12
+90 navigate rover9 waypoint12 waypoint9
+91 visit waypoint9
+94 navigate rover9 waypoint9 waypoint24
+95 visit waypoint24
+98 navigate rover9 waypoint24 waypoint28
+97 unvisit waypoint24
+93 unvisit waypoint9
+89 unvisit waypoint12
+85 unvisit waypoint1
+82 communicate_soil_data1 rover9 general waypoint1 waypoint28 waypoint27
+103 visit waypoint28
+106 navigate rover9 waypoint28 waypoint24
+107 visit waypoint24
+110 navigate rover9 waypoint24 waypoint9
+111 visit waypoint9
+114 navigate rover9 waypoint9 waypoint12
+113 unvisit waypoint9
+109 unvisit waypoint24
+105 unvisit waypoint28
+115 drop rover9 rover9store
+101 sample_soil rover9 rover9store waypoint12
+118 visit waypoint12
+121 navigate rover9 waypoint12 waypoint9
+122 visit waypoint9
+125 navigate rover9 waypoint9 waypoint24
+126 visit waypoint24
+129 navigate rover9 waypoint24 waypoint28
+128 unvisit waypoint24
+124 unvisit waypoint9
+120 unvisit waypoint12
+117 communicate_soil_data1 rover9 general waypoint12 waypoint28 waypoint27
+134 visit waypoint28
+137 navigate rover9 waypoint28 waypoint24
+138 visit waypoint24
+141 navigate rover9 waypoint24 waypoint9
+142 visit waypoint9
+145 navigate rover9 waypoint9 waypoint2
+146 visit waypoint2
+149 navigate rover9 waypoint2 waypoint16
+150 visit waypoint16
+153 navigate rover9 waypoint16 waypoint11
+152 unvisit waypoint16
+148 unvisit waypoint2
+144 unvisit waypoint9
+140 unvisit waypoint24
+136 unvisit waypoint28
+154 drop rover9 rover9store
+132 sample_soil rover9 rover9store waypoint11
+157 visit waypoint11
+160 navigate rover9 waypoint11 waypoint16
+161 visit waypoint16
+164 navigate rover9 waypoint16 waypoint2
+165 visit waypoint2
+168 navigate rover9 waypoint2 waypoint9
+169 visit waypoint9
+172 navigate rover9 waypoint9 waypoint24
+173 visit waypoint24
+176 navigate rover9 waypoint24 waypoint28
+175 unvisit waypoint24
+171 unvisit waypoint9
+167 unvisit waypoint2
+163 unvisit waypoint16
+159 unvisit waypoint11
+156 communicate_soil_data1 rover9 general waypoint11 waypoint28 waypoint27
+181 visit waypoint28
+184 navigate rover9 waypoint28 waypoint24
+185 visit waypoint24
+188 navigate rover9 waypoint24 waypoint9
+189 visit waypoint9
+192 navigate rover9 waypoint9 waypoint2
+193 visit waypoint2
+196 navigate rover9 waypoint2 waypoint21
+195 unvisit waypoint2
+191 unvisit waypoint9
+187 unvisit waypoint24
+183 unvisit waypoint28
+197 drop rover9 rover9store
+179 sample_soil rover9 rover9store waypoint21
+200 visit waypoint21
+203 navigate rover9 waypoint21 waypoint2
+204 visit waypoint2
+207 navigate rover9 waypoint2 waypoint9
+208 visit waypoint9
+211 navigate rover9 waypoint9 waypoint24
+212 visit waypoint24
+215 navigate rover9 waypoint24 waypoint28
+214 unvisit waypoint24
+210 unvisit waypoint9
+206 unvisit waypoint2
+202 unvisit waypoint21
+199 communicate_soil_data1 rover9 general waypoint21 waypoint28 waypoint27
+220 visit waypoint28
+223 navigate rover9 waypoint28 waypoint24
+224 visit waypoint24
+227 navigate rover9 waypoint24 waypoint9
+228 visit waypoint9
+231 navigate rover9 waypoint9 waypoint2
+232 visit waypoint2
+235 navigate rover9 waypoint2 waypoint21
+236 visit waypoint21
+239 navigate rover9 waypoint21 waypoint3
+238 unvisit waypoint21
+234 unvisit waypoint2
+230 unvisit waypoint9
+226 unvisit waypoint24
+222 unvisit waypoint28
+240 drop rover9 rover9store
+218 sample_soil rover9 rover9store waypoint3
+243 visit waypoint3
+246 navigate rover9 waypoint3 waypoint21
+247 visit waypoint21
+250 navigate rover9 waypoint21 waypoint2
+251 visit waypoint2
+254 navigate rover9 waypoint2 waypoint9
+255 visit waypoint9
+258 navigate rover9 waypoint9 waypoint24
+259 visit waypoint24
+262 navigate rover9 waypoint24 waypoint28
+261 unvisit waypoint24
+257 unvisit waypoint9
+253 unvisit waypoint2
+249 unvisit waypoint21
+245 unvisit waypoint3
+242 communicate_soil_data1 rover9 general waypoint3 waypoint28 waypoint27
+267 visit waypoint28
+270 navigate rover9 waypoint28 waypoint24
+271 visit waypoint24
+274 navigate rover9 waypoint24 waypoint9
+275 visit waypoint9
+278 navigate rover9 waypoint9 waypoint2
+279 visit waypoint2
+282 navigate rover9 waypoint2 waypoint25
+281 unvisit waypoint2
+277 unvisit waypoint9
+273 unvisit waypoint24
+269 unvisit waypoint28
+283 drop rover9 rover9store
+265 sample_soil rover9 rover9store waypoint25
+286 visit waypoint25
+289 navigate rover9 waypoint25 waypoint2
+290 visit waypoint2
+293 navigate rover9 waypoint2 waypoint9
+294 visit waypoint9
+297 navigate rover9 waypoint9 waypoint24
+298 visit waypoint24
+301 navigate rover9 waypoint24 waypoint28
+300 unvisit waypoint24
+296 unvisit waypoint9
+292 unvisit waypoint2
+288 unvisit waypoint25
+285 communicate_soil_data1 rover9 general waypoint25 waypoint28 waypoint27
+306 visit waypoint3
+309 navigate rover8 waypoint3 waypoint10
+310 visit waypoint10
+313 navigate rover8 waypoint10 waypoint4
+314 visit waypoint4
+317 navigate rover8 waypoint4 waypoint6
+316 unvisit waypoint4
+312 unvisit waypoint10
+308 unvisit waypoint3
+318 nop
+304 sample_rock rover8 rover8store waypoint6
+321 visit waypoint6
+324 navigate rover8 waypoint6 waypoint4
+325 visit waypoint4
+328 navigate rover8 waypoint4 waypoint10
+329 visit waypoint10
+332 navigate rover8 waypoint10 waypoint3
+333 visit waypoint3
+336 navigate rover8 waypoint3 waypoint27
+337 visit waypoint27
+340 navigate rover8 waypoint27 waypoint28
+339 unvisit waypoint27
+335 unvisit waypoint3
+331 unvisit waypoint10
+327 unvisit waypoint4
+323 unvisit waypoint6
+320 communicate_rock_data1 rover8 general waypoint6 waypoint28 waypoint27
+345 nop
+346 drop rover8 rover8store
+343 sample_rock rover8 rover8store waypoint28
+349 nop
+348 communicate_rock_data1 rover8 general waypoint28 waypoint28 waypoint27
+354 visit waypoint28
+357 navigate rover8 waypoint28 waypoint27
+358 visit waypoint27
+361 navigate rover8 waypoint27 waypoint3
+362 visit waypoint3
+365 navigate rover8 waypoint3 waypoint10
+366 visit waypoint10
+369 navigate rover8 waypoint10 waypoint8
+370 visit waypoint8
+373 navigate rover8 waypoint8 waypoint20
+372 unvisit waypoint8
+368 unvisit waypoint10
+364 unvisit waypoint3
+360 unvisit waypoint27
+356 unvisit waypoint28
+374 drop rover8 rover8store
+352 sample_rock rover8 rover8store waypoint20
+377 visit waypoint20
+380 navigate rover8 waypoint20 waypoint8
+381 visit waypoint8
+384 navigate rover8 waypoint8 waypoint10
+385 visit waypoint10
+388 navigate rover8 waypoint10 waypoint3
+389 visit waypoint3
+392 navigate rover8 waypoint3 waypoint27
+393 visit waypoint27
+396 navigate rover8 waypoint27 waypoint28
+395 unvisit waypoint27
+391 unvisit waypoint3
+387 unvisit waypoint10
+383 unvisit waypoint8
+379 unvisit waypoint20
+376 communicate_rock_data1 rover8 general waypoint20 waypoint28 waypoint27
+403 visit waypoint28
+406 navigate rover9 waypoint28 waypoint24
+407 visit waypoint24
+410 navigate rover9 waypoint24 waypoint9
+411 visit waypoint9
+414 navigate rover9 waypoint9 waypoint4
+413 unvisit waypoint9
+409 unvisit waypoint24
+405 unvisit waypoint28
+402 calibrate rover9 camera5 objective4 waypoint4
+415 visit waypoint4
+418 navigate rover9 waypoint4 waypoint9
+419 visit waypoint9
+422 navigate rover9 waypoint9 waypoint26
+421 unvisit waypoint9
+417 unvisit waypoint4
+399 take_image rover9 waypoint26 objective1 camera5 low_res
+425 visit waypoint26
+428 navigate rover9 waypoint26 waypoint9
+429 visit waypoint9
+432 navigate rover9 waypoint9 waypoint24
+433 visit waypoint24
+436 navigate rover9 waypoint24 waypoint28
+435 unvisit waypoint24
+431 unvisit waypoint9
+427 unvisit waypoint26
+424 communicate_image_data rover9 general objective1 low_res waypoint28 waypoint27
+443 visit waypoint28
+446 navigate rover9 waypoint28 waypoint24
+447 visit waypoint24
+450 navigate rover9 waypoint24 waypoint9
+451 visit waypoint9
+454 navigate rover9 waypoint9 waypoint4
+453 unvisit waypoint9
+449 unvisit waypoint24
+445 unvisit waypoint28
+442 calibrate rover9 camera5 objective4 waypoint4
+455 visit waypoint4
+458 navigate rover9 waypoint4 waypoint9
+459 visit waypoint9
+462 navigate rover9 waypoint9 waypoint10
+463 visit waypoint10
+466 navigate rover9 waypoint10 waypoint29
+465 unvisit waypoint10
+461 unvisit waypoint9
+457 unvisit waypoint4
+439 take_image rover9 waypoint29 objective5 camera5 high_res
+469 visit waypoint29
+472 navigate rover9 waypoint29 waypoint10
+473 visit waypoint10
+476 navigate rover9 waypoint10 waypoint9
+477 visit waypoint9
+480 navigate rover9 waypoint9 waypoint24
+481 visit waypoint24
+484 navigate rover9 waypoint24 waypoint28
+483 unvisit waypoint24
+479 unvisit waypoint9
+475 unvisit waypoint10
+471 unvisit waypoint29
+468 communicate_image_data rover9 general objective5 high_res waypoint28 waypoint27
+491 visit waypoint28
+494 navigate rover9 waypoint28 waypoint24
+495 visit waypoint24
+498 navigate rover9 waypoint24 waypoint9
+499 visit waypoint9
+502 navigate rover9 waypoint9 waypoint4
+501 unvisit waypoint9
+497 unvisit waypoint24
+493 unvisit waypoint28
+490 calibrate rover9 camera5 objective4 waypoint4
+503 visit waypoint4
+506 navigate rover9 waypoint4 waypoint9
+507 visit waypoint9
+510 navigate rover9 waypoint9 waypoint2
+511 visit waypoint2
+514 navigate rover9 waypoint2 waypoint16
+513 unvisit waypoint2
+509 unvisit waypoint9
+505 unvisit waypoint4
+487 take_image rover9 waypoint16 objective0 camera5 high_res
+517 visit waypoint16
+520 navigate rover9 waypoint16 waypoint2
+521 visit waypoint2
+524 navigate rover9 waypoint2 waypoint9
+525 visit waypoint9
+528 navigate rover9 waypoint9 waypoint24
+529 visit waypoint24
+532 navigate rover9 waypoint24 waypoint28
+531 unvisit waypoint24
+527 unvisit waypoint9
+523 unvisit waypoint2
+519 unvisit waypoint16
+516 communicate_image_data rover9 general objective0 high_res waypoint28 waypoint27
+root 0 1 2 3 4 5 6 7 8 9 10 11 12 13
+0 get_soil_data waypoint24 -> m7_get_soil_data 14 15 16 17
+14 do_navigate1 rover9 waypoint24 -> m1_do_navigate1 18 19 20
+19 do_navigate2 rover9 waypoint9 waypoint24 -> m3_do_navigate2 21
+15 empty_store rover9store rover9 -> m5_empty_store 22
+17 send_soil_data rover9 waypoint24 -> m8_send_soil_data 23 24
+23 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 25 26 27
+26 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 28
+1 get_soil_data waypoint2 -> m7_get_soil_data 29 30 31 32
+29 do_navigate1 rover9 waypoint2 -> m1_do_navigate1 33 34 35
+34 do_navigate2 rover9 waypoint28 waypoint2 -> m4_do_navigate2 36 37 38 39
+38 do_navigate2 rover9 waypoint24 waypoint2 -> m4_do_navigate2 40 41 42 43
+42 do_navigate2 rover9 waypoint9 waypoint2 -> m3_do_navigate2 44
+30 empty_store rover9store rover9 -> m6_empty_store 45
+32 send_soil_data rover9 waypoint2 -> m8_send_soil_data 46 47
+46 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 48 49 50
+49 do_navigate2 rover9 waypoint2 waypoint28 -> m4_do_navigate2 51 52 53 54
+53 do_navigate2 rover9 waypoint9 waypoint28 -> m4_do_navigate2 55 56 57 58
+57 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 59
+2 get_soil_data waypoint1 -> m7_get_soil_data 60 61 62 63
+60 do_navigate1 rover9 waypoint1 -> m1_do_navigate1 64 65 66
+65 do_navigate2 rover9 waypoint28 waypoint1 -> m4_do_navigate2 67 68 69 70
+69 do_navigate2 rover9 waypoint24 waypoint1 -> m4_do_navigate2 71 72 73 74
+73 do_navigate2 rover9 waypoint9 waypoint1 -> m4_do_navigate2 75 76 77 78
+77 do_navigate2 rover9 waypoint12 waypoint1 -> m3_do_navigate2 79
+61 empty_store rover9store rover9 -> m6_empty_store 80
+63 send_soil_data rover9 waypoint1 -> m8_send_soil_data 81 82
+81 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 83 84 85
+84 do_navigate2 rover9 waypoint1 waypoint28 -> m4_do_navigate2 86 87 88 89
+88 do_navigate2 rover9 waypoint12 waypoint28 -> m4_do_navigate2 90 91 92 93
+92 do_navigate2 rover9 waypoint9 waypoint28 -> m4_do_navigate2 94 95 96 97
+96 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 98
+3 get_soil_data waypoint12 -> m7_get_soil_data 99 100 101 102
+99 do_navigate1 rover9 waypoint12 -> m1_do_navigate1 103 104 105
+104 do_navigate2 rover9 waypoint28 waypoint12 -> m4_do_navigate2 106 107 108 109
+108 do_navigate2 rover9 waypoint24 waypoint12 -> m4_do_navigate2 110 111 112 113
+112 do_navigate2 rover9 waypoint9 waypoint12 -> m3_do_navigate2 114
+100 empty_store rover9store rover9 -> m6_empty_store 115
+102 send_soil_data rover9 waypoint12 -> m8_send_soil_data 116 117
+116 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 118 119 120
+119 do_navigate2 rover9 waypoint12 waypoint28 -> m4_do_navigate2 121 122 123 124
+123 do_navigate2 rover9 waypoint9 waypoint28 -> m4_do_navigate2 125 126 127 128
+127 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 129
+4 get_soil_data waypoint11 -> m7_get_soil_data 130 131 132 133
+130 do_navigate1 rover9 waypoint11 -> m1_do_navigate1 134 135 136
+135 do_navigate2 rover9 waypoint28 waypoint11 -> m4_do_navigate2 137 138 139 140
+139 do_navigate2 rover9 waypoint24 waypoint11 -> m4_do_navigate2 141 142 143 144
+143 do_navigate2 rover9 waypoint9 waypoint11 -> m4_do_navigate2 145 146 147 148
+147 do_navigate2 rover9 waypoint2 waypoint11 -> m4_do_navigate2 149 150 151 152
+151 do_navigate2 rover9 waypoint16 waypoint11 -> m3_do_navigate2 153
+131 empty_store rover9store rover9 -> m6_empty_store 154
+133 send_soil_data rover9 waypoint11 -> m8_send_soil_data 155 156
+155 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 157 158 159
+158 do_navigate2 rover9 waypoint11 waypoint28 -> m4_do_navigate2 160 161 162 163
+162 do_navigate2 rover9 waypoint16 waypoint28 -> m4_do_navigate2 164 165 166 167
+166 do_navigate2 rover9 waypoint2 waypoint28 -> m4_do_navigate2 168 169 170 171
+170 do_navigate2 rover9 waypoint9 waypoint28 -> m4_do_navigate2 172 173 174 175
+174 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 176
+5 get_soil_data waypoint21 -> m7_get_soil_data 177 178 179 180
+177 do_navigate1 rover9 waypoint21 -> m1_do_navigate1 181 182 183
+182 do_navigate2 rover9 waypoint28 waypoint21 -> m4_do_navigate2 184 185 186 187
+186 do_navigate2 rover9 waypoint24 waypoint21 -> m4_do_navigate2 188 189 190 191
+190 do_navigate2 rover9 waypoint9 waypoint21 -> m4_do_navigate2 192 193 194 195
+194 do_navigate2 rover9 waypoint2 waypoint21 -> m3_do_navigate2 196
+178 empty_store rover9store rover9 -> m6_empty_store 197
+180 send_soil_data rover9 waypoint21 -> m8_send_soil_data 198 199
+198 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 200 201 202
+201 do_navigate2 rover9 waypoint21 waypoint28 -> m4_do_navigate2 203 204 205 206
+205 do_navigate2 rover9 waypoint2 waypoint28 -> m4_do_navigate2 207 208 209 210
+209 do_navigate2 rover9 waypoint9 waypoint28 -> m4_do_navigate2 211 212 213 214
+213 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 215
+6 get_soil_data waypoint3 -> m7_get_soil_data 216 217 218 219
+216 do_navigate1 rover9 waypoint3 -> m1_do_navigate1 220 221 222
+221 do_navigate2 rover9 waypoint28 waypoint3 -> m4_do_navigate2 223 224 225 226
+225 do_navigate2 rover9 waypoint24 waypoint3 -> m4_do_navigate2 227 228 229 230
+229 do_navigate2 rover9 waypoint9 waypoint3 -> m4_do_navigate2 231 232 233 234
+233 do_navigate2 rover9 waypoint2 waypoint3 -> m4_do_navigate2 235 236 237 238
+237 do_navigate2 rover9 waypoint21 waypoint3 -> m3_do_navigate2 239
+217 empty_store rover9store rover9 -> m6_empty_store 240
+219 send_soil_data rover9 waypoint3 -> m8_send_soil_data 241 242
+241 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 243 244 245
+244 do_navigate2 rover9 waypoint3 waypoint28 -> m4_do_navigate2 246 247 248 249
+248 do_navigate2 rover9 waypoint21 waypoint28 -> m4_do_navigate2 250 251 252 253
+252 do_navigate2 rover9 waypoint2 waypoint28 -> m4_do_navigate2 254 255 256 257
+256 do_navigate2 rover9 waypoint9 waypoint28 -> m4_do_navigate2 258 259 260 261
+260 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 262
+7 get_soil_data waypoint25 -> m7_get_soil_data 263 264 265 266
+263 do_navigate1 rover9 waypoint25 -> m1_do_navigate1 267 268 269
+268 do_navigate2 rover9 waypoint28 waypoint25 -> m4_do_navigate2 270 271 272 273
+272 do_navigate2 rover9 waypoint24 waypoint25 -> m4_do_navigate2 274 275 276 277
+276 do_navigate2 rover9 waypoint9 waypoint25 -> m4_do_navigate2 278 279 280 281
+280 do_navigate2 rover9 waypoint2 waypoint25 -> m3_do_navigate2 282
+264 empty_store rover9store rover9 -> m6_empty_store 283
+266 send_soil_data rover9 waypoint25 -> m8_send_soil_data 284 285
+284 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 286 287 288
+287 do_navigate2 rover9 waypoint25 waypoint28 -> m4_do_navigate2 289 290 291 292
+291 do_navigate2 rover9 waypoint2 waypoint28 -> m4_do_navigate2 293 294 295 296
+295 do_navigate2 rover9 waypoint9 waypoint28 -> m4_do_navigate2 297 298 299 300
+299 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 301
+8 get_rock_data waypoint6 -> m10_get_rock_data 302 303 304 305
+302 do_navigate1 rover8 waypoint6 -> m1_do_navigate1 306 307 308
+307 do_navigate2 rover8 waypoint3 waypoint6 -> m4_do_navigate2 309 310 311 312
+311 do_navigate2 rover8 waypoint10 waypoint6 -> m4_do_navigate2 313 314 315 316
+315 do_navigate2 rover8 waypoint4 waypoint6 -> m3_do_navigate2 317
+303 empty_store rover8store rover8 -> m5_empty_store 318
+305 send_rock_data rover8 waypoint6 -> m11_send_rock_data 319 320
+319 do_navigate1 rover8 waypoint28 -> m1_do_navigate1 321 322 323
+322 do_navigate2 rover8 waypoint6 waypoint28 -> m4_do_navigate2 324 325 326 327
+326 do_navigate2 rover8 waypoint4 waypoint28 -> m4_do_navigate2 328 329 330 331
+330 do_navigate2 rover8 waypoint10 waypoint28 -> m4_do_navigate2 332 333 334 335
+334 do_navigate2 rover8 waypoint3 waypoint28 -> m4_do_navigate2 336 337 338 339
+338 do_navigate2 rover8 waypoint27 waypoint28 -> m3_do_navigate2 340
+9 get_rock_data waypoint28 -> m10_get_rock_data 341 342 343 344
+341 do_navigate1 rover8 waypoint28 -> m0_do_navigate1 345
+342 empty_store rover8store rover8 -> m6_empty_store 346
+344 send_rock_data rover8 waypoint28 -> m11_send_rock_data 347 348
+347 do_navigate1 rover8 waypoint28 -> m0_do_navigate1 349
+10 get_rock_data waypoint20 -> m10_get_rock_data 350 351 352 353
+350 do_navigate1 rover8 waypoint20 -> m1_do_navigate1 354 355 356
+355 do_navigate2 rover8 waypoint28 waypoint20 -> m4_do_navigate2 357 358 359 360
+359 do_navigate2 rover8 waypoint27 waypoint20 -> m4_do_navigate2 361 362 363 364
+363 do_navigate2 rover8 waypoint3 waypoint20 -> m4_do_navigate2 365 366 367 368
+367 do_navigate2 rover8 waypoint10 waypoint20 -> m4_do_navigate2 369 370 371 372
+371 do_navigate2 rover8 waypoint8 waypoint20 -> m3_do_navigate2 373
+351 empty_store rover8store rover8 -> m6_empty_store 374
+353 send_rock_data rover8 waypoint20 -> m11_send_rock_data 375 376
+375 do_navigate1 rover8 waypoint28 -> m1_do_navigate1 377 378 379
+378 do_navigate2 rover8 waypoint20 waypoint28 -> m4_do_navigate2 380 381 382 383
+382 do_navigate2 rover8 waypoint8 waypoint28 -> m4_do_navigate2 384 385 386 387
+386 do_navigate2 rover8 waypoint10 waypoint28 -> m4_do_navigate2 388 389 390 391
+390 do_navigate2 rover8 waypoint3 waypoint28 -> m4_do_navigate2 392 393 394 395
+394 do_navigate2 rover8 waypoint27 waypoint28 -> m3_do_navigate2 396
+11 get_image_data objective1 low_res -> m13_get_image_data 397 398 399 400
+397 do_calibrate rover9 camera5 -> m15_do_calibrate 401 402
+401 do_navigate1 rover9 waypoint4 -> m1_do_navigate1 403 404 405
+404 do_navigate2 rover9 waypoint28 waypoint4 -> m4_do_navigate2 406 407 408 409
+408 do_navigate2 rover9 waypoint24 waypoint4 -> m4_do_navigate2 410 411 412 413
+412 do_navigate2 rover9 waypoint9 waypoint4 -> m3_do_navigate2 414
+398 do_navigate1 rover9 waypoint26 -> m1_do_navigate1 415 416 417
+416 do_navigate2 rover9 waypoint4 waypoint26 -> m4_do_navigate2 418 419 420 421
+420 do_navigate2 rover9 waypoint9 waypoint26 -> m3_do_navigate2 422
+400 send_image_data rover9 objective1 low_res -> m14_send_image_data 423 424
+423 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 425 426 427
+426 do_navigate2 rover9 waypoint26 waypoint28 -> m4_do_navigate2 428 429 430 431
+430 do_navigate2 rover9 waypoint9 waypoint28 -> m4_do_navigate2 432 433 434 435
+434 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 436
+12 get_image_data objective5 high_res -> m13_get_image_data 437 438 439 440
+437 do_calibrate rover9 camera5 -> m15_do_calibrate 441 442
+441 do_navigate1 rover9 waypoint4 -> m1_do_navigate1 443 444 445
+444 do_navigate2 rover9 waypoint28 waypoint4 -> m4_do_navigate2 446 447 448 449
+448 do_navigate2 rover9 waypoint24 waypoint4 -> m4_do_navigate2 450 451 452 453
+452 do_navigate2 rover9 waypoint9 waypoint4 -> m3_do_navigate2 454
+438 do_navigate1 rover9 waypoint29 -> m1_do_navigate1 455 456 457
+456 do_navigate2 rover9 waypoint4 waypoint29 -> m4_do_navigate2 458 459 460 461
+460 do_navigate2 rover9 waypoint9 waypoint29 -> m4_do_navigate2 462 463 464 465
+464 do_navigate2 rover9 waypoint10 waypoint29 -> m3_do_navigate2 466
+440 send_image_data rover9 objective5 high_res -> m14_send_image_data 467 468
+467 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 469 470 471
+470 do_navigate2 rover9 waypoint29 waypoint28 -> m4_do_navigate2 472 473 474 475
+474 do_navigate2 rover9 waypoint10 waypoint28 -> m4_do_navigate2 476 477 478 479
+478 do_navigate2 rover9 waypoint9 waypoint28 -> m4_do_navigate2 480 481 482 483
+482 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 484
+13 get_image_data objective0 high_res -> m13_get_image_data 485 486 487 488
+485 do_calibrate rover9 camera5 -> m15_do_calibrate 489 490
+489 do_navigate1 rover9 waypoint4 -> m1_do_navigate1 491 492 493
+492 do_navigate2 rover9 waypoint28 waypoint4 -> m4_do_navigate2 494 495 496 497
+496 do_navigate2 rover9 waypoint24 waypoint4 -> m4_do_navigate2 498 499 500 501
+500 do_navigate2 rover9 waypoint9 waypoint4 -> m3_do_navigate2 502
+486 do_navigate1 rover9 waypoint16 -> m1_do_navigate1 503 504 505
+504 do_navigate2 rover9 waypoint4 waypoint16 -> m4_do_navigate2 506 507 508 509
+508 do_navigate2 rover9 waypoint9 waypoint16 -> m4_do_navigate2 510 511 512 513
+512 do_navigate2 rover9 waypoint2 waypoint16 -> m3_do_navigate2 514
+488 send_image_data rover9 objective0 high_res -> m14_send_image_data 515 516
+515 do_navigate1 rover9 waypoint28 -> m1_do_navigate1 517 518 519
+518 do_navigate2 rover9 waypoint16 waypoint28 -> m4_do_navigate2 520 521 522 523
+522 do_navigate2 rover9 waypoint2 waypoint28 -> m4_do_navigate2 524 525 526 527
+526 do_navigate2 rover9 waypoint9 waypoint28 -> m4_do_navigate2 528 529 530 531
+530 do_navigate2 rover9 waypoint24 waypoint28 -> m3_do_navigate2 532
+<==

@@ -1,0 +1,58 @@
+==>
+4 turn-on-lamp s1f10
+9 turn-on-lamp s1f6
+15 turn-on-lamp s1e4
+21 turn-on-lamp s1d6
+26 turn-on-lamp s1d10
+34 turn-on-lamp s1h6
+39 turn-on-lamp s1h2
+root 0
+0 adjust s1 -> adjust-area-for-presence 1 2
+1 adjust-for-presence a5 -> deficient-light-level 3
+3 increase-level a5 -> deficient-light-level-still-lamps-to-turned-on 4 5 6
+5 adjust-light-level-by-increasing s1f10 -> lamp-belongs-directly-to-an-area 7
+7 adjust-light-level-by-increasing s1f10 -> lamp-is-near-by-other-areas 8
+8 adjust-light-level-by-increasing s1f10 -> all-done
+6 increase-level a5 -> deficient-light-level-still-lamps-to-turned-on 9 10 11
+10 adjust-light-level-by-increasing s1f6 -> lamp-belongs-directly-to-an-area 12
+12 adjust-light-level-by-increasing s1f6 -> lamp-is-near-by-other-areas 13
+13 adjust-light-level-by-increasing s1f6 -> lamp-is-near-by-other-areas 14
+14 adjust-light-level-by-increasing s1f6 -> all-done
+11 increase-level a5 -> deficient-light-level-still-lamps-to-turned-on 15 16 17
+16 adjust-light-level-by-increasing s1e4 -> lamp-belongs-directly-to-an-area 18
+18 adjust-light-level-by-increasing s1e4 -> lamp-is-near-by-other-areas 19
+19 adjust-light-level-by-increasing s1e4 -> lamp-is-near-by-other-areas 20
+20 adjust-light-level-by-increasing s1e4 -> all-done
+17 increase-level a5 -> deficient-light-level-still-lamps-to-turned-on 21 22 23
+22 adjust-light-level-by-increasing s1d6 -> lamp-belongs-directly-to-an-area 24
+24 adjust-light-level-by-increasing s1d6 -> lamp-is-near-by-other-areas 25
+25 adjust-light-level-by-increasing s1d6 -> all-done
+23 increase-level a5 -> deficient-light-level-still-lamps-to-turned-on 26 27 28
+27 adjust-light-level-by-increasing s1d10 -> lamp-belongs-directly-to-an-area 29
+29 adjust-light-level-by-increasing s1d10 -> lamp-is-near-by-other-areas 30
+30 adjust-light-level-by-increasing s1d10 -> all-done
+28 increase-level a5 -> deficient-light-level-but-all-lamps-turned-on
+2 adjust s1 -> adjust-area-for-presence 31 32
+31 adjust-for-presence a2 -> deficient-light-level 33
+33 increase-level a2 -> deficient-light-level-still-lamps-to-turned-on 34 35 36
+35 adjust-light-level-by-increasing s1h6 -> lamp-belongs-directly-to-an-area 37
+37 adjust-light-level-by-increasing s1h6 -> lamp-is-near-by-other-areas 38
+38 adjust-light-level-by-increasing s1h6 -> all-done
+36 increase-level a2 -> deficient-light-level-still-lamps-to-turned-on 39 40 41
+40 adjust-light-level-by-increasing s1h2 -> lamp-belongs-directly-to-an-area 42
+42 adjust-light-level-by-increasing s1h2 -> all-done
+41 increase-level a2 -> deficient-light-level-but-all-lamps-turned-on
+32 adjust s1 -> adjust-area-for-absence 43 44
+43 adjust-for-absence a6 -> turn-off-all-lamps 45
+45 turn-off-lamps a6 -> no-more-lamps
+44 adjust s1 -> adjust-area-for-absence 46 47
+46 adjust-for-absence a4 -> turn-off-all-lamps 48
+48 turn-off-lamps a4 -> no-more-lamps
+47 adjust s1 -> adjust-area-for-absence 49 50
+49 adjust-for-absence a3 -> turn-off-all-lamps 51
+51 turn-off-lamps a3 -> no-more-lamps
+50 adjust s1 -> adjust-area-for-absence 52 53
+52 adjust-for-absence a1 -> turn-off-all-lamps 54
+54 turn-off-lamps a1 -> no-more-lamps
+53 adjust s1 -> all-areas-checked
+<==

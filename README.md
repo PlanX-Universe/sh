@@ -185,13 +185,14 @@ are kept in one global object.
 The golden plan test re-plans a fixed set of problems and compares the plans, byte for byte, with
 plans recorded earlier. It detects any change to the plans SH finds. The golden directory holds a
 `cases.tsv` (case name, domain and problem, and optional options) and a `plans/` folder with the
-expected IPC output. It is kept outside the repository and passed to the test; without it, the test
-is skipped. A domain or problem path in `cases.tsv` is read from `src/test/resources/repository`
-when it has no prefix, from the golden directory when it starts with `golden:`, and from a checkout
-of htn-domains when it starts with `domains:`. The checkout is passed with `SH_DOMAINS`:
+expected IPC output; the folder is `golden` in the repository, and its README describes the cases. A
+domain or problem path in `cases.tsv` is read from `src/test/resources/repository` when it has no
+prefix, from the golden folder when it starts with `golden:`, and from a checkout of htn-domains when it
+starts with `domains:`. The test is skipped unless `SH_GOLDEN` is set; CI runs it against a fixed version
+of htn-domains:
 
 ```
-SH_GOLDEN=../sh-golden SH_DOMAINS=../htn-domains sbt "testOnly org.planx.sh.GoldenPlanSuite"
+SH_GOLDEN=golden SH_DOMAINS=../htn-domains sbt "testOnly org.planx.sh.GoldenPlanSuite"
 ```
 
 The cases cover HPDL and HDDL (including HDDL versions of the IPC problems and problems of the IPC
