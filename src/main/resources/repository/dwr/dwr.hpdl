@@ -10,7 +10,7 @@
  (:types location container robot krane pile)
  (:predicates
      (adjacent ?one ?two)
-     (ar ?r ?l)
+     (at ?r ?l)
      (occupied ?l)
      ;(unoccupied ?l)
      (belong ?k ?l)

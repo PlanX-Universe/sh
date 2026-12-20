@@ -1,5 +1,6 @@
 package org.planx.sh.services
 
+import org.planx.sh.solving.LoopDetection
 import scala.collection.mutable.ListBuffer
 
 /** Parsed command-line options for the SH client.
@@ -9,7 +10,8 @@ import scala.collection.mutable.ListBuffer
   * No argument-parsing library is used (guideline §9).
   */
 case class CliOptions(domainPath: String, problemPath: String, format: CliOptions.Format,
-                      planPath: Option[String], statsPath: Option[String], energy: Boolean)
+                      planPath: Option[String], statsPath: Option[String], energy: Boolean,
+                      loops: LoopDetection = LoopDetection.Off, goalCheck: Boolean = true)
 
 object CliOptions {
   sealed abstract class Format(val name: String)
@@ -23,6 +25,9 @@ object CliOptions {
     var planPath: Option[String] = None
     var statsPath: Option[String] = None
     var energy = false
+    var loopSetting: Option[String] = None
+    var maxRepetitions: Option[Int] = None
+    var goalSetting: Option[String] = None
     val positionals = ListBuffer[String]()
 
     while (i < args.length) {
@@ -51,6 +56,27 @@ object CliOptions {
           if (!hasExtension(value, ".json")) return Left("--stats path must end with .json (got '" + value + "')")
           statsPath = Some(value)
           i += 2
+        case "--loops" =>
+          if (missingValue(args, i)) return Left("Missing value for --loops")
+          if (loopSetting.nonEmpty) return Left("Duplicate flag: --loops")
+          val value = args(i + 1)
+          if (LoopDetection.parse(value, -1).isEmpty) return Left("Expected --loops to be 'off', 'path', 'left' or 'both' (got '" + value + "')")
+          loopSetting = Some(value)
+          i += 2
+        case "--max-repetitions" =>
+          if (missingValue(args, i)) return Left("Missing value for --max-repetitions")
+          if (maxRepetitions.nonEmpty) return Left("Duplicate flag: --max-repetitions")
+          val value = args(i + 1)
+          if (!value.matches("[0-9]+")) return Left("Expected --max-repetitions to be a non-negative integer (got '" + value + "')")
+          maxRepetitions = Some(value.toInt)
+          i += 2
+        case "--goal" =>
+          if (missingValue(args, i)) return Left("Missing value for --goal")
+          if (goalSetting.nonEmpty) return Left("Duplicate flag: --goal")
+          val value = args(i + 1)
+          if (value != "on" && value != "off") return Left("Expected --goal to be 'on' or 'off' (got '" + value + "')")
+          goalSetting = Some(value)
+          i += 2
         case "--energy" =>
           energy = true
           i += 1
@@ -64,10 +90,12 @@ object CliOptions {
 
     positionals.toList match {
       case d :: p :: Nil =>
-        if (!hasExtension(d, ".hpdl") || !hasExtension(p, ".hpdl"))
-          Left("Domain and problem must be .hpdl files (got '" + d + "', '" + p + "')")
+        if (!List(".hpdl", ".hddl").exists(hasExtension(d, _)) || !List(".hpdl", ".hddl").exists(hasExtension(p, _)))
+          Left("Domain and problem must be .hpdl or .hddl files (got '" + d + "', '" + p + "')")
         else
-          Right(CliOptions(d, p, format, planPath, statsPath, energy))
+          Right(CliOptions(d, p, format, planPath, statsPath, energy,
+            LoopDetection.parse(loopSetting.getOrElse("off"), maxRepetitions.getOrElse(-1)).get,
+            goalSetting.getOrElse("on") == "on"))
       case other =>
         Left("Expected exactly two positional arguments (<domain> <problem>); got " + other.length)
     }

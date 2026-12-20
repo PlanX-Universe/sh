@@ -9,7 +9,7 @@ import scala.concurrent.ExecutionContextExecutor
 
 object HTTPServer extends App {
   /** an ActorSystem to host the application */
-  implicit val system = ActorSystem("shplanner-api")
+  implicit val system: akka.actor.ActorSystem = ActorSystem("shplanner-api")
   val shRestServices = new PlanningServicesAPIRoutes
   val apiRoutes = shRestServices.routes
 

@@ -20,7 +20,7 @@ class TaskDecomposeSuite {
     val o = new Operator {
       _name = "p"
     }
-    o.parameters = List(Var('x))
+    o.parameters = List(Var(Symbol("x")))
     o
   }
 
@@ -54,8 +54,8 @@ class TaskDecomposeSuite {
     s.add("p", Array(Constant("a")))
     s.add("p", Array(Constant("b")))
     val inst = instanceWith(
-      Method("m", ExpressionAtomic("p", Bindable(List(Var('x)))),
-        TaskList("sequence", List(Predicate("p", List(Var('x)))))))
+      Method("m", ExpressionAtomic("p", Bindable(List(Var(Symbol("x"))))),
+        TaskList("sequence", List(Predicate("p", List(Var(Symbol("x"))))))))
     val result = inst.decompose(s, List(), List(operatorP)).toList
     assertEquals(2, result.size)
     assertEquals(List("m", "m"), result.map { case (name, _) => name })

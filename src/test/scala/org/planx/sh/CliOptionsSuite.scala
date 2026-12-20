@@ -4,6 +4,8 @@ import org.junit._
 import org.junit.Assert._
 import org.planx.sh.services.CliOptions
 
+import org.planx.sh.solving.LoopDetection
+
 class CliOptionsSuite {
 
   private def ok(args: Array[String]): CliOptions = CliOptions.parse(args) match {
@@ -14,6 +16,21 @@ class CliOptionsSuite {
   private def err(args: Array[String]): String = CliOptions.parse(args) match {
     case Left(m)  => m
     case Right(o) => fail("unexpected Right: " + o); throw new RuntimeException("unexpected Right")
+  }
+
+  @Test def verifyLoopDetectionDefaultsToOff(): Unit =
+    assertEquals(LoopDetection.Off, ok(Array("d.hpdl", "p.hpdl")).loops)
+
+  @Test def verifyLoopDetectionSettings(): Unit = {
+    assertEquals(LoopDetection(left = true), ok(Array("--loops", "left", "d.hpdl", "p.hpdl")).loops)
+    assertEquals(LoopDetection(path = true, left = true, maxRepetitions = 2),
+      ok(Array("d.hpdl", "p.hpdl", "--loops", "both", "--max-repetitions", "2")).loops)
+  }
+
+  @Test def verifyLoopDetectionErrors(): Unit = {
+    assertTrue(err(Array("--loops", "maybe", "d.hpdl", "p.hpdl")).contains("--loops"))
+    assertTrue(err(Array("--max-repetitions", "-1", "d.hpdl", "p.hpdl")).contains("--max-repetitions"))
+    assertTrue(err(Array("--loops", "left", "--loops", "path", "d.hpdl", "p.hpdl")).contains("Duplicate"))
   }
 
   @Test def verifyDefaultsToIpc(): Unit = {
@@ -84,24 +101,24 @@ class CliOptionsSuite {
   // Case 2 — wrong extension at the 1st / 2nd positional (one correct, one wrong).
 
   @Test def verifyRejectsWrongFirstPositional(): Unit = {
-    assertEquals("Domain and problem must be .hpdl files (got 'd.txt', 'p.hpdl')",
+    assertEquals("Domain and problem must be .hpdl or .hddl files (got 'd.txt', 'p.hpdl')",
       err(Array("d.txt", "p.hpdl")))
   }
 
   @Test def verifyRejectsWrongSecondPositional(): Unit = {
-    assertEquals("Domain and problem must be .hpdl files (got 'd.hpdl', 'p.txt')",
+    assertEquals("Domain and problem must be .hpdl or .hddl files (got 'd.hpdl', 'p.txt')",
       err(Array("d.hpdl", "p.txt")))
   }
 
   // Case 3 — .json / .txt extensions used as positionals, with and without flags.
 
   @Test def verifyRejectsJsonAndTxtPositionals(): Unit = {
-    assertEquals("Domain and problem must be .hpdl files (got 'd.json', 'p.txt')",
+    assertEquals("Domain and problem must be .hpdl or .hddl files (got 'd.json', 'p.txt')",
       err(Array("d.json", "p.txt")))
   }
 
   @Test def verifyRejectsJsonAndTxtPositionalsWithFlags(): Unit = {
-    assertEquals("Domain and problem must be .hpdl files (got 'd.json', 'p.txt')",
+    assertEquals("Domain and problem must be .hpdl or .hddl files (got 'd.json', 'p.txt')",
       err(Array("d.json", "p.txt", "--format", "simple")))
   }
 
@@ -167,4 +184,7 @@ class CliOptionsSuite {
     assertEquals(Some("S.JSON"), o.statsPath)
     assertEquals(Some("P.TXT"), o.planPath)
   }
+
+  @Test def verifyAcceptsHddl(): Unit =
+    assertTrue(CliOptions.parse(Array("d.hddl", "p.hddl")).isRight)
 }

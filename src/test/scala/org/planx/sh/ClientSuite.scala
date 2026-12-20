@@ -17,10 +17,12 @@ class ClientSuite {
     assertEquals(3, Client.Mismatch.code)
     assertEquals("error", Client.Failure.status)
     assertEquals(4, Client.Failure.code)
+    assertEquals("loops pruned", Client.LoopsPruned.status)
+    assertEquals(6, Client.LoopsPruned.code)
   }
 
   @Test def verifyOnlyUsageAndFailureShareStatus(): Unit = {
-    val all = List(Client.Solved, Client.NoPlan, Client.BadUsage, Client.Mismatch, Client.Failure)
+    val all = List(Client.Solved, Client.NoPlan, Client.BadUsage, Client.Mismatch, Client.Failure, Client.ResourceLimit, Client.LoopsPruned)
     val shared = all.groupBy(_.status).filter { case (_, os) => os.size > 1 }
     assertEquals(Set("error"), shared.keySet)
   }

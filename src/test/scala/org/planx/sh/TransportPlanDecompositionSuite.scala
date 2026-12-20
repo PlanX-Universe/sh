@@ -15,23 +15,16 @@ import java.io.File
   */
 class TransportPlanDecompositionSuite {
 
-  /** Walk up from the working directory until `data/…` or `task1/data/…` exists. */
+  /** Locate a file of the planning repository (`src/main/resources/repository`) on the classpath. */
   private def dataFile(relative: String): File = {
-    var dir: File = new File(sys.props("user.dir")).getAbsoluteFile
-    while (dir != null) {
-      val direct = new File(dir, relative)
-      val nested = new File(new File(dir, "task1"), relative)
-      if (direct.isFile) return direct
-      if (nested.isFile) return nested
-      dir = dir.getParentFile
-    }
-    fail("cannot locate " + relative + " above " + sys.props("user.dir"))
-    null
+    val url = getClass.getResource("/repository/" + relative)
+    if (url == null) fail("cannot locate /repository/" + relative + " on the classpath")
+    new File(url.toURI)
   }
 
   private lazy val plan: Plan = {
-    val domain = dataFile("data/domains/hpdl/transport.hpdl")
-    val problem = dataFile("data/problems/ipc/hpdl/transport/pfile01.hpdl")
+    val domain = dataFile("domains/hpdl/transport.hpdl")
+    val problem = dataFile("problems/ipc/hpdl/transport/pfile01.hpdl")
     val (d, p) = PlanningServices.parseDomainAndProblem(domain.getAbsolutePath, problem.getAbsolutePath)
     val plans = PlanningServices.planWithParsedDomainAndProblem(d, p, 1)
     assertTrue("transport/pfile01 should solve", plans.isDefined)

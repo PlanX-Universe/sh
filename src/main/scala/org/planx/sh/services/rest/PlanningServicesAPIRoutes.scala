@@ -5,7 +5,7 @@ import org.planx.sh.services.PlanningServices
 import akka.http.scaladsl.server.{HttpApp, Route}
 
 class PlanningServicesAPIRoutes extends HttpApp {
-  implicit def actorRefFactory = ActorSystem("SH Planning System")
+  implicit def actorRefFactory: akka.actor.ActorSystem = ActorSystem("SH Planning System")
 
   val services: Route = {
     pathPrefix("services") {

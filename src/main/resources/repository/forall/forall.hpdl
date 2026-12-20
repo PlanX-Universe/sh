@@ -37,7 +37,7 @@
      :parameters (?x - city ?t - truck)
 	 ; Are all the packages loaded?
      (:method all-packages-already-loaded
-	     :precondition (forall (?z - package) (and (at ?z ?x) (in ?z ?t)))
+	     :precondition (forall (?z - package) (imply (at ?z ?x) (in ?z ?t)))
          :tasks ()
 	 )
      ; If not, choose a package, load it, and recursively call the same method.

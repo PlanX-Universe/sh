@@ -6,7 +6,7 @@ import org.planx.sh.problem.{Constant, Number, Var}
 import org.planx.sh.solving.{Bindable, Binding}
 
 class TermSuite {
-  @Test def verifyNumber = {
+  @Test def verifyNumber() = {
     val number = Number(2.0)
 
     val bindable = Bindable(List(number))
@@ -16,7 +16,7 @@ class TermSuite {
     assert(!binding.isDefined)
   }
 
-  @Test def verifyConstant = {
+  @Test def verifyConstant() = {
     val constant = Constant("empty")
 
     val bindable = Bindable(List(constant))
@@ -26,8 +26,8 @@ class TermSuite {
     assert(!binding.isDefined)
   }
 
-  @Test def verifyVar = {
-    val variable = Var('a)
+  @Test def verifyVar() = {
+    val variable = Var(Symbol("a"))
 
     val bindable = Bindable(List(variable))
     assertFalse(bindable.isGround)
@@ -35,15 +35,15 @@ class TermSuite {
     val con = Constant("foo")
     val binding = bindable.unify(List(con), Binding())
 
-    assertEquals(binding.get(Var('a)), con)
+    assertEquals(binding.get(Var(Symbol("a"))), con)
     //assertTrue(bindable.isGround)
     assert(binding.isDefined)
   }
 
-  @Test def verifyVars = {
-    val variable1 = Var('a)
-    val variable2 = Var('b)
-    val variable3 = Var('c)
+  @Test def verifyVars() = {
+    val variable1 = Var(Symbol("a"))
+    val variable2 = Var(Symbol("b"))
+    val variable3 = Var(Symbol("c"))
 
     val bindable = Bindable(List(variable1, variable2, variable3))
     assertFalse(bindable.isGround)
@@ -54,17 +54,17 @@ class TermSuite {
 
     val binding = bindable.unify(List(con1, con2, con3), Binding())
 
-    assertEquals(binding.get(Var('a)), con1)
-    assertEquals(binding.get(Var('b)), con2)
-    assertEquals(binding.get(Var('c)), con3)
+    assertEquals(binding.get(Var(Symbol("a"))), con1)
+    assertEquals(binding.get(Var(Symbol("b"))), con2)
+    assertEquals(binding.get(Var(Symbol("c"))), con3)
 
     assert(binding.isDefined)
     //assertTrue(bindable.isGround)
   }
 
-  @Test def verifyPrebound = {
+  @Test def verifyPrebound() = {
     val ac = Constant("a")
-    val bv = Var('b)
+    val bv = Var(Symbol("b"))
 
     val bindable = Bindable(List(ac, bv))
 
@@ -75,21 +75,21 @@ class TermSuite {
     assertTrue(bindable.unify(List(ac, cc), Binding()).isDefined)
   }
 
-  @Test def verifyApply = {
+  @Test def verifyApply() = {
     val ac = Constant("a")
-    val bv = Var('b)
+    val bv = Var(Symbol("b"))
 
     val bindable = Bindable(List(ac, bv))
 
     val foo = Constant("foo")
-    val cv = Var('c)
+    val cv = Var(Symbol("c"))
 
     assertEquals(bindable.apply(Binding((cv, foo))), List(ac, bv))
     assertEquals(bindable.apply(Binding((bv, foo))), List(ac, foo))
   }
 
-  @Test def verifyDuplicate = {
-    val av = Var('a)
+  @Test def verifyDuplicate() = {
+    val av = Var(Symbol("a"))
     val foo = Constant("foo")
     val bar = Constant("bar")
 
@@ -100,9 +100,9 @@ class TermSuite {
     assertTrue(bindable.unify(List(foo, foo), binding).isDefined)
   }
 
-  @Test def verifyExisting = {
-    val av = Var('a)
-    val bv = Var('b)
+  @Test def verifyExisting() = {
+    val av = Var(Symbol("a"))
+    val bv = Var(Symbol("b"))
 
     val bindable = Bindable(List(av, bv))
 

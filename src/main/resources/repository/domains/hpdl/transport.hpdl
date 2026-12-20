@@ -1,0 +1,78 @@
+; Transport: HPDL model for SH, counterpart of hddl/transport.hddl (IPC 2023, Transport).
+; Same operators, tasks and methods (names and order); the differences are listed in data/README.md.
+
+(define (domain transport)
+ (:requirements :negative-preconditions :typing :equality)
+ (:types package - locatable
+     capacity_number - object
+     location - object
+     target - object
+     vehicle - locatable
+     locatable - object
+ )
+ (:predicates
+     (road ?arg0 - location ?arg1 - location)
+     (at ?arg0 - locatable ?arg1 - location)
+     (in ?arg0 - package ?arg1 - vehicle)
+     (capacity ?arg0 - vehicle ?arg1 - capacity_number)
+     (capacity_predecessor ?arg0 - capacity_number ?arg1 - capacity_number)
+ )
+ (:action drive
+     :parameters (?v - vehicle ?l1 - location ?l2 - location)
+     :precondition (and (at ?v ?l1) (road ?l1 ?l2))
+     :effect (and (not (at ?v ?l1)) (at ?v ?l2))
+ )
+ ; IPC noop: no effect
+ (:action noop
+     :parameters (?v - vehicle ?l2 - location)
+     :precondition (at ?v ?l2)
+     :effect ()
+ )
+ (:action pick_up
+     :parameters (?v - vehicle ?l - location ?p - package ?s1 - capacity_number ?s2 - capacity_number)
+     :precondition (and (at ?v ?l) (at ?p ?l) (capacity_predecessor ?s1 ?s2) (capacity ?v ?s2))
+     :effect (and (not (at ?p ?l)) (in ?p ?v) (capacity ?v ?s1) (not (capacity ?v ?s2)))
+ )
+ (:action drop
+     :parameters (?v - vehicle ?l - location ?p - package ?s1 - capacity_number ?s2 - capacity_number)
+     :precondition (and (at ?v ?l) (in ?p ?v) (capacity_predecessor ?s1 ?s2) (capacity ?v ?s1))
+     :effect (and (not (in ?p ?v)) (at ?p ?l) (capacity ?v ?s2) (not (capacity ?v ?s1)))
+ )
+
+ (:task deliver
+     :parameters (?p - package ?l - location)
+     (:method m_deliver_ordering_0
+         :precondition (and (vehicle ?v) (location ?l1) (at ?p ?l1))
+         :tasks (sequence (get_to ?v ?l1) (load ?v ?l1 ?p) (get_to ?v ?l) (unload ?v ?l ?p))
+     )
+ )
+ (:task unload
+     :parameters (?v - vehicle ?l - location ?p - package)
+     (:method m_unload_ordering_0
+         :precondition (and (capacity_number ?s1) (capacity_number ?s2))
+         :tasks (sequence (drop ?v ?l ?p ?s1 ?s2))
+     )
+ )
+ (:task load
+     :parameters (?v - vehicle ?l - location ?p - package)
+     (:method m_load_ordering_0
+         :precondition (and (capacity_number ?s1) (capacity_number ?s2))
+         :tasks (sequence (pick_up ?v ?l ?p ?s1 ?s2))
+     )
+ )
+ (:task get_to
+     :parameters (?v - vehicle ?l - location)
+     (:method m_i_am_there_ordering_0
+         :precondition (and (at ?v ?l))
+         :tasks (sequence (noop ?v ?l))
+     )
+     (:method m_drive_to_ordering_0
+         :precondition (and (location ?l1) (at ?v ?l1) (road ?l1 ?l) (not (= ?l1 ?l)))
+         :tasks (sequence (drive ?v ?l1 ?l))
+     )
+     (:method m_drive_to_via_ordering_0
+         :precondition (and (location ?l2) (road ?l2 ?l) (not (= ?l2 ?l)))
+         :tasks (sequence (get_to ?v ?l2) (drive ?v ?l2 ?l))
+     )
+ )
+)

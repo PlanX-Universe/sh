@@ -15,6 +15,7 @@
  (:types rover waypoint store lander objective camera mode)
  (:predicates
      (canTraverse ?x ?y ?z)
+     (visited ?x)
      (available ?x)
      (at ?x ?y)
      (visible ?x ?y)

@@ -78,14 +78,14 @@ class ShMbBacktrackingSuite {
     state.add("r", Array(Constant("c")))
 
     val inst = instanceWith(
-      Method("m1", ExpressionAtomic("p", Bindable(List(Var('x)))),
-        TaskList("sequence", List(Predicate("p", List(Var('x)))))),
-      Method("m2", ExpressionAtomic("r", Bindable(List(Var('y)))),
-        TaskList("sequence", List(Predicate("r", List(Var('y)))))))
+      Method("m1", ExpressionAtomic("p", Bindable(List(Var(Symbol("x"))))),
+        TaskList("sequence", List(Predicate("p", List(Var(Symbol("x"))))))),
+      Method("m2", ExpressionAtomic("r", Bindable(List(Var(Symbol("y"))))),
+        TaskList("sequence", List(Predicate("r", List(Var(Symbol("y"))))))))
 
     val ops = List(
-      operator("p", ExpressionNil(), List(Var('x))),
-      operator("r", ExpressionNil(), List(Var('y))))
+      operator("p", ExpressionNil(), List(Var(Symbol("x")))),
+      operator("r", ExpressionNil(), List(Var(Symbol("y")))))
 
     val result = inst.decompose(state, List(), ops).toList
 
@@ -102,10 +102,10 @@ class ShMbBacktrackingSuite {
     Seq("a", "b", "c").foreach(v => state.add("p", Array(Constant(v))))
 
     val inst = instanceWith(
-      Method("m", ExpressionAtomic("p", Bindable(List(Var('x)))),
-        TaskList("sequence", List(Predicate("p", List(Var('x)))))))
+      Method("m", ExpressionAtomic("p", Bindable(List(Var(Symbol("x"))))),
+        TaskList("sequence", List(Predicate("p", List(Var(Symbol("x"))))))))
 
-    val result = inst.decompose(state, List(), List(operator("p", ExpressionNil(), List(Var('x))))).toList
+    val result = inst.decompose(state, List(), List(operator("p", ExpressionNil(), List(Var(Symbol("x")))))).toList
 
     assertEquals(3, result.size)
     assertEquals(List("m", "m", "m"), result.map { case (name, _) => name })
@@ -126,11 +126,11 @@ class ShMbBacktrackingSuite {
     val counter = new AtomicInteger(0)
 
     val inst = instanceWith(
-      Method("m1", ExpressionAtomic("p", Bindable(List(Var('x)))),
-        TaskList("sequence", List(Predicate("p", List(Var('x)))))),
+      Method("m1", ExpressionAtomic("p", Bindable(List(Var(Symbol("x"))))),
+        TaskList("sequence", List(Predicate("p", List(Var(Symbol("x"))))))),
       Method("m2", new CountingExpression(ExpressionNil(), counter), emptyList))
 
-    val it = inst.decompose(state, List(), List(operator("p", ExpressionNil(), List(Var('x)))))
+    val it = inst.decompose(state, List(), List(operator("p", ExpressionNil(), List(Var(Symbol("x"))))))
 
     it.next()
     assertTrue("m2 was evaluated while producing m1's first decomposition", counter.get() == 0)
@@ -168,13 +168,13 @@ class ShMbBacktrackingSuite {
   /** TC-016: nested task lists are deep-cloned per decomposition, so `decompose` is repeatable and
     * the domain definition is never mutated by instantiating a binding. */
   @Test def verifyNestedTaskListsAreClonedAndDecomposeIsRepeatable(): Unit = {
-    val nested = TaskList("sequence", List(Predicate("p", List(Var('x)))))
-    val body = TaskList("sequence", List(Predicate("p", List(Var('x))), nested))
-    val inst = instanceWith(Method("m", ExpressionAtomic("p", Bindable(List(Var('x)))), body))
+    val nested = TaskList("sequence", List(Predicate("p", List(Var(Symbol("x"))))))
+    val body = TaskList("sequence", List(Predicate("p", List(Var(Symbol("x")))), nested))
+    val inst = instanceWith(Method("m", ExpressionAtomic("p", Bindable(List(Var(Symbol("x"))))), body))
 
     val state = new State
     state.add("p", Array(Constant("a")))
-    val ops = List(operator("p", ExpressionNil(), List(Var('x))))
+    val ops = List(operator("p", ExpressionNil(), List(Var(Symbol("x")))))
 
     val first = inst.decompose(state, List(), ops).toList
     val second = inst.decompose(state, List(), ops).toList
@@ -228,15 +228,15 @@ class ShMbBacktrackingSuite {
     val state = new State
     if (withQ) state.add("q", Array(Constant("a")))
 
-    val del = operator("del", ExpressionAtomic("q", Bindable(List(Var('x)))),
+    val del = operator("del", ExpressionAtomic("q", Bindable(List(Var(Symbol("x"))))),
       delete = List(Delete(Predicate("q", List(Constant("a"))))))
-    val dead = operator("dead", ExpressionAtomic("q", Bindable(List(Var('x)))))
+    val dead = operator("dead", ExpressionAtomic("q", Bindable(List(Var(Symbol("x"))))))
     val ok = operator("ok", ExpressionNil())
 
     val t = new Task { _name = "t" }
     t.addMethod(Method("m1", ExpressionNil(),
       TaskList("sequence", List(Predicate("del", List()), Predicate("dead", List())))))
-    t.addMethod(Method("m2", ExpressionAtomic("q", Bindable(List(Var('x)))),
+    t.addMethod(Method("m2", ExpressionAtomic("q", Bindable(List(Var(Symbol("x"))))),
       TaskList("sequence", List(Predicate("ok", List())))))
 
     PlanGeneration(state, List(), List(del, dead, ok)).process(List(List(t(List()))), 1)

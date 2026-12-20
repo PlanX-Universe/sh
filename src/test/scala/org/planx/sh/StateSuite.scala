@@ -19,9 +19,9 @@ class StateSuite {
     assertEquals(2, e.size("reachable"))
   }
   
-  @Test def verifyRemove() {
+  @Test def verifyRemove(): Unit = {
     val e = new State
-    val b = new Bindable(List(Var('a), Var('b)))
+    val b = new Bindable(List(Var(Symbol("a")), Var(Symbol("b"))))
     var iter:Iterator[Binding] = null
 
     e.add("reachable", Array(Constant("r1"), Constant("r2")))
@@ -38,7 +38,7 @@ class StateSuite {
     e.add("reachable", Array(Constant("r1"), Constant("r2")))
     e.add("reachable", Array(Constant("r1"), Constant("r3")))
 
-    val b = new Bindable(List(Var('a), Var('b)))
+    val b = new Bindable(List(Var(Symbol("a")), Var(Symbol("b"))))
     val iter = e.getBindings("reachable",b,Binding())
     assertEquals(2, iter.size)
   }
@@ -48,8 +48,8 @@ class StateSuite {
     e.add("reachable", Array(Constant("r1"), Constant("r2")))
     e.add("reachable", Array(Constant("r1"), Constant("r3")))
 
-    val blueprint = new Bindable(List(Var('a), Var('b)))
-    val binding = Binding((Var('b), Constant("r2")))
+    val blueprint = new Bindable(List(Var(Symbol("a")), Var(Symbol("b"))))
+    val binding = Binding((Var(Symbol("b")), Constant("r2")))
     val iter = e.getBindings("reachable", blueprint, binding)
     assertEquals(1, iter.size)
   }

@@ -1,6 +1,6 @@
 package org.planx.sh.client
 
-import org.planx.sh.parsing.hpdl.HPDLParseException
+import org.planx.sh.ir.IrException
 import org.planx.sh.services.{CliOptions, DomainName, PlanningServices}
 import org.planx.sh.solution.Plan
 import org.planx.sh.storing.FileStorer
@@ -16,10 +16,15 @@ object Client {
   case object BadUsage extends Outcome("error", 2)
   case object Mismatch extends Outcome("domain mismatch", 3)   // produced from P3 on
   case object Failure  extends Outcome("error", 4)
+  /** The search stopped because it ran out of memory or stack; whether a plan exists is unknown. */
+  case object ResourceLimit extends Outcome("resource limit", 5)
+  /** No plan was found, but loop detection pruned repetitions up to the allowed maximum; a plan that
+    * needs more repetitions may exist. */
+  case object LoopsPruned extends Outcome("loops pruned", 6)
 
   def main(args: Array[String]): Unit = {
     val outcome = run(args)
-    Console.flush
+    Console.flush()
     sys.exit(outcome.code)                                     // the only sys.exit (D12)
   }
 
@@ -76,8 +81,12 @@ object Client {
             "' does not match the problem's domain '" + problem.domainName + "'")
           Mismatch                                   // exit 3, no planning, no plan file (D28/Q8)
         } else {
-          PlanningServices.planWithParsedDomainAndProblem(domain, problem, 1) match {
-            case None => NoPlan
+          PlanningServices.planWithParsedDomainAndProblem(domain, problem, 1, options.loops, options.goalCheck) match {
+            case None =>
+              // The search sets the status when it stops on a resource limit (out of memory, stack overflow).
+              if (Statistics.status == "out of memory" || Statistics.status == "stack overflow") ResourceLimit
+              else if (Statistics.status == "loops pruned") LoopsPruned
+              else NoPlan
             case Some(plans) =>
               options.planPath match {
                 case Some(path) => FileStorer.writeText(path, planOutput(plans, options.format))
@@ -87,7 +96,7 @@ object Client {
           }
         }
       } catch {
-        case e: HPDLParseException  => reportFailure(e); Failure
+        case e: IrException         => reportFailure(e); Failure
         case e: java.io.IOException => reportFailure(e); Failure
         case e: RuntimeException    => reportFailure(e); Failure
       }
@@ -101,7 +110,7 @@ object Client {
     for ((p, i) <- plans.reverse.zipWithIndex) {
       println("Plan %d:".format(i + 1))
       p.print()
-      println
+      println()
     }
   }
 
@@ -126,5 +135,6 @@ object Client {
       Option(e.getMessage).filter(_.nonEmpty).getOrElse(e.getClass.getSimpleName))
 
   private def usage: String =
-    "Usage: Client <domain.hpdl> <problem.hpdl> [--format simple|ipc] [--plan <file>] [--stats <file>] [--energy]"
+    "Usage: Client <domain.hpdl|.hddl> <problem.hpdl|.hddl> [--format simple|ipc] [--plan <file>] [--stats <file>]" +
+      " [--loops off|path|left|both] [--max-repetitions <n>] [--goal on|off] [--energy]"
 }

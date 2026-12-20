@@ -139,7 +139,7 @@
          :tasks (sequence (bind ?p ?i ?i1) (makeRun ?i))
      )
      ; there are require ports which are inactive
-     (:method
+     (:method require-port-inactive
          :precondition (and (type ?i ?c) (running-require ?c ?p) (not (active ?p)))
          :tasks (sequence (activatePort ?c ?p) (makeRun ?i))
      )

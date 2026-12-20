@@ -1,0 +1,217 @@
+; Rover: HPDL model for SH, counterpart of hddl/rover.hddl (IPC 2023, Rover-GTOHP).
+; Same operators, tasks and methods (names and order); the differences are listed in data/README.md.
+
+(define (domain rover)
+ (:requirements :strips :typing :negative-preconditions)
+ (:types rover waypoint store lander objective camera mode)
+ (:predicates
+     (can_traverse ?x ?y ?z)
+     (available ?x)
+     (at ?x ?y)
+     (visible ?x ?y)
+     (at_soil_sample ?p)
+     (equipped_for_soil_analysis ?x)
+     (store_of ?s ?x)
+     (empty ?s)
+     (have_soil_analysis ?x ?p)
+     (full ?s)
+     (at_rock_sample ?p)
+     (equipped_for_rock_analysis ?x)
+     (have_rock_analysis ?x ?p)
+     (equipped_for_imaging ?r)
+     (calibration_target ?i ?t)
+     (visible_from ?t ?w)
+     (on_board ?i ?r)
+     (supports ?i ?m)
+     (have_image ?r ?o ?m)
+     (calibrated ?i ?r)
+     (at_lander ?l ?y)
+     (channel_free ?l)
+     (communicated_soil_data ?p)
+     (communicated_rock_data ?p)
+     (communicated_image_data ?o ?m)
+     (visited ?w)
+ )
+
+ (:action navigate
+     :parameters (?x - rover ?y - waypoint ?z - waypoint)
+     :precondition (and (can_traverse ?x ?y ?z) (available ?x) (at ?x ?y) (visible ?y ?z))
+     :effect (and (not (at ?x ?y)) (at ?x ?z))
+ )
+ (:action sample_soil
+     :parameters (?x - rover ?s - store ?p - waypoint)
+     :precondition (and (at ?x ?p) (at_soil_sample ?p) (equipped_for_soil_analysis ?x) (store_of ?s ?x) (empty ?s))
+     :effect (and (not (empty ?s)) (not (at_soil_sample ?p)) (full ?s) (have_soil_analysis ?x ?p))
+ )
+ (:action sample_rock
+     :parameters (?x - rover ?s - store ?p - waypoint)
+     :precondition (and (at ?x ?p) (at_rock_sample ?p) (equipped_for_rock_analysis ?x) (store_of ?s ?x) (empty ?s))
+     :effect (and (not (empty ?s)) (not (at_rock_sample ?p)) (full ?s) (have_rock_analysis ?x ?p))
+ )
+ (:action drop
+     :parameters (?x - rover ?s - store)
+     :precondition (and (store_of ?s ?x) (full ?s))
+     :effect (and (not (full ?s)) (empty ?s))
+ )
+ (:action calibrate
+     :parameters (?x - rover ?c - camera ?o - objective ?p - waypoint)
+     :precondition (and (equipped_for_imaging ?x) (calibration_target ?c ?o) (at ?x ?p) (visible_from ?o ?p) (on_board ?c ?x))
+     :effect (calibrated ?c ?x)
+ )
+ (:action take_image
+     :parameters (?x - rover ?p - waypoint ?o - objective ?c - camera ?m - mode)
+     :precondition (and (calibrated ?c ?x) (on_board ?c ?x) (equipped_for_imaging ?x) (supports ?c ?m) (at ?x ?p) (visible_from ?o ?p))
+     :effect (and (not (calibrated ?c ?x)) (have_image ?x ?o ?m))
+ )
+ (:action communicate_soil_data1
+     :parameters (?x - rover ?l - lander ?p1 - waypoint ?p2 - waypoint ?p3 - waypoint)
+     :precondition (and (at ?x ?p2) (at_lander ?l ?p3) (have_soil_analysis ?x ?p1) (visible ?p2 ?p3) (available ?x) (channel_free ?l))
+     :effect (and (communicated_soil_data ?p1) (available ?x))
+ )
+ (:action communicate_soil_data2
+     :parameters (?x - rover ?l - lander ?p1 - waypoint ?p2 - waypoint)
+     :precondition (and (at ?x ?p1) (at_lander ?l ?p2) (have_soil_analysis ?x ?p1) (visible ?p1 ?p2) (available ?x) (channel_free ?l))
+     :effect (and (communicated_soil_data ?p1) (available ?x))
+ )
+ (:action communicate_rock_data1
+     :parameters (?x - rover ?l - lander ?p1 - waypoint ?p2 - waypoint ?p3 - waypoint)
+     :precondition (and (at ?x ?p2) (at_lander ?l ?p3) (have_rock_analysis ?x ?p1) (visible ?p2 ?p3) (available ?x) (channel_free ?l))
+     :effect (and (communicated_rock_data ?p1) (available ?x))
+ )
+ (:action communicate_rock_data2
+     :parameters (?x - rover ?l - lander ?p1 - waypoint ?p2 - waypoint)
+     :precondition (and (at ?x ?p1) (at_lander ?l ?p2) (have_rock_analysis ?x ?p1) (visible ?p1 ?p2) (available ?x) (channel_free ?l))
+     :effect (and (communicated_rock_data ?p1) (available ?x))
+ )
+ (:action communicate_image_data
+     :parameters (?x - rover ?l - lander ?o - objective ?m - mode ?p1 - waypoint ?p2 - waypoint)
+     :precondition (and (at ?x ?p1) (at_lander ?l ?p2) (have_image ?x ?o ?m) (visible ?p1 ?p2) (available ?x) (channel_free ?l))
+     :effect (and (communicated_image_data ?o ?m) (available ?x) (channel_free ?l))
+ )
+ (:action visit
+     :parameters (?p - waypoint)
+     :precondition ()
+     :effect (visited ?p)
+ )
+ (:action unvisit
+     :parameters (?p - waypoint)
+     :precondition (visited ?p)
+     :effect (not (visited ?p))
+ )
+ (:action nop
+     :parameters ()
+     :precondition ()
+     :effect ()
+ )
+ ; Goal checks (bookkeeping, not part of the plan): appended to the goal tasks for each goal literal
+ (:action bk-goal-communicated_soil_data
+     :parameters (?p - waypoint)
+     :precondition (communicated_soil_data ?p)
+     :effect ()
+ )
+ (:action bk-goal-communicated_rock_data
+     :parameters (?p - waypoint)
+     :precondition (communicated_rock_data ?p)
+     :effect ()
+ )
+ (:action bk-goal-communicated_image_data
+     :parameters (?o - objective ?m - mode)
+     :precondition (communicated_image_data ?o ?m)
+     :effect ()
+ )
+
+ (:task do_navigate1
+     :parameters (?rover - rover ?to - waypoint)
+     (:method m0_do_navigate1
+         :precondition (at ?rover ?to)
+         :tasks (sequence (nop))
+     )
+     (:method m1_do_navigate1
+         :precondition (at ?rover ?from)
+         :tasks (sequence (visit ?from) (do_navigate2 ?rover ?from ?to) (unvisit ?from))
+     )
+ )
+ (:task do_navigate2
+     :parameters (?rover - rover ?from - waypoint ?to - waypoint)
+     (:method m2_do_navigate2
+         :precondition (at ?rover ?to)
+         :tasks (sequence (nop))
+     )
+     (:method m3_do_navigate2
+         :precondition (can_traverse ?rover ?from ?to)
+         :tasks (sequence (navigate ?rover ?from ?to))
+     )
+     (:method m4_do_navigate2
+         :precondition (and (waypoint ?mid) (not (can_traverse ?rover ?from ?to)) (not (visited ?mid)) (can_traverse ?rover ?from ?mid))
+         :tasks (sequence (navigate ?rover ?from ?mid) (visit ?mid) (do_navigate2 ?rover ?mid ?to) (unvisit ?mid))
+     )
+ )
+ (:task empty_store
+     :parameters (?s - store ?rover - rover)
+     (:method m5_empty_store
+         :precondition (empty ?s)
+         :tasks (sequence (nop))
+     )
+     (:method m6_empty_store
+         :precondition (and (not (empty ?s)))
+         :tasks (sequence (drop ?rover ?s))
+     )
+ )
+ (:task get_soil_data
+     :parameters (?waypoint - waypoint)
+     (:method m7_get_soil_data
+         :precondition (and (rover ?rover) (store_of ?s ?rover) (equipped_for_soil_analysis ?rover))
+         :tasks (sequence (do_navigate1 ?rover ?waypoint) (empty_store ?s ?rover) (sample_soil ?rover ?s ?waypoint) (send_soil_data ?rover ?waypoint))
+     )
+ )
+ (:task send_soil_data
+     :parameters (?rover - rover ?waypoint - waypoint)
+     (:method m8_send_soil_data
+         :precondition (and (lander ?l) (at_lander ?l ?y) (visible ?x ?y))
+         :tasks (sequence (do_navigate1 ?rover ?x) (communicate_soil_data1 ?rover ?l ?waypoint ?x ?y))
+     )
+     (:method m9_send_soil_data
+         :precondition (and (lander ?l) (at_lander ?l ?y) (visible ?waypoint ?y) (at ?rover ?waypoint))
+         :tasks (sequence (communicate_soil_data2 ?rover ?l ?waypoint ?y))
+     )
+ )
+ (:task get_rock_data
+     :parameters (?waypoint - waypoint)
+     (:method m10_get_rock_data
+         :precondition (and (rover ?rover) (equipped_for_rock_analysis ?rover) (store_of ?s ?rover))
+         :tasks (sequence (do_navigate1 ?rover ?waypoint) (empty_store ?s ?rover) (sample_rock ?rover ?s ?waypoint) (send_rock_data ?rover ?waypoint))
+     )
+ )
+ (:task send_rock_data
+     :parameters (?rover - rover ?waypoint - waypoint)
+     (:method m11_send_rock_data
+         :precondition (and (lander ?l) (at_lander ?l ?y) (visible ?x ?y))
+         :tasks (sequence (do_navigate1 ?rover ?x) (communicate_rock_data1 ?rover ?l ?waypoint ?x ?y))
+     )
+     (:method m12_send_rock_data
+         :precondition (and (lander ?l) (at_lander ?l ?y) (visible ?waypoint ?y) (at ?rover ?waypoint))
+         :tasks (sequence (communicate_rock_data2 ?rover ?l ?waypoint ?y))
+     )
+ )
+ (:task get_image_data
+     :parameters (?objective - objective ?mode - mode)
+     (:method m13_get_image_data
+         :precondition (and (equipped_for_imaging ?rover) (on_board ?camera ?rover) (supports ?camera ?mode) (visible_from ?objective ?waypoint))
+         :tasks (sequence (do_calibrate ?rover ?camera) (do_navigate1 ?rover ?waypoint) (take_image ?rover ?waypoint ?objective ?camera ?mode) (send_image_data ?rover ?objective ?mode))
+     )
+ )
+ (:task send_image_data
+     :parameters (?rover - rover ?objective - objective ?mode - mode)
+     (:method m14_send_image_data
+         :precondition (and (lander ?l) (at_lander ?l ?y) (visible ?x ?y))
+         :tasks (sequence (do_navigate1 ?rover ?x) (communicate_image_data ?rover ?l ?objective ?mode ?x ?y))
+     )
+ )
+ (:task do_calibrate
+     :parameters (?rover - rover ?camera - camera)
+     (:method m15_do_calibrate
+         :precondition (and (calibration_target ?camera ?objective) (visible_from ?objective ?waypoint))
+         :tasks (sequence (do_navigate1 ?rover ?waypoint) (calibrate ?rover ?camera ?objective ?waypoint))
+     )
+ )
+)

@@ -38,7 +38,8 @@ class StatisticsJsonSuite {
   private def text(o: JsObject, key: String): String =
     o.fields(key).asInstanceOf[JsString].value
 
-  @Test def verifyAllThirteenKeysPresent() = {
+  /** The 13 original keys keep their names and meaning; 9 measurement keys and 6 loop detection keys were added (Dec 2026). */
+  @Test def verifyAllTwentyNineKeysPresent() = {
     reset()
     Statistics.planLength = 7
     Statistics.parsingTime = 12.5
@@ -48,12 +49,27 @@ class StatisticsJsonSuite {
     Statistics.numberOfRecursiveCalls = 99
     Statistics.memory = 5000000.0
     Statistics.status = "solved"
+    Statistics.parsingCpuTime = 10.0
+    Statistics.planningCpuTime = 30.5
+    Statistics.allocatedBytes = 8000000L
+    Statistics.peakHeapBytes = 6000000L
+    Statistics.gcCount = 2L
+    Statistics.gcTimeMs = 3L
+    Statistics.unificationCalls = 40L
+    Statistics.unificationSuccesses = 25L
+    Statistics.loopDetection = "left"
+    Statistics.maxRepetitions = 4
+    Statistics.loopPrunedPath = 0L
+    Statistics.loopPrunedLeft = 7L
+    Statistics.deepeningPasses = 2
+    Statistics.finalRepetitions = 1
+    Statistics.goalCheck = "on"
 
     val f = tempJson()
     Statistics.writeJson(f.getAbsolutePath, "d.hpdl", "p.hpdl", "SH")
 
     val obj = readUtf8(f).parseJson.asJsObject
-    assertEquals(13, obj.fields.size)
+    assertEquals(29, obj.fields.size)
     assertEquals("d.hpdl", text(obj, "domain"))
     assertEquals("p.hpdl", text(obj, "problem"))
     assertEquals("SH", text(obj, "planner"))
@@ -67,6 +83,22 @@ class StatisticsJsonSuite {
     assertEquals(BigDecimal(5), number(obj, "heap_used_mb"))
     assertEquals("", text(obj, "energy_parsing_j"))
     assertEquals("", text(obj, "energy_planning_j"))
+    assertEquals(BigDecimal(10), number(obj, "parsing_cpu_ms"))
+    assertEquals(BigDecimal(30.5), number(obj, "planning_cpu_ms"))
+    assertEquals(BigDecimal(8), number(obj, "allocated_mb"))
+    assertEquals(BigDecimal(6), number(obj, "heap_peak_mb"))
+    assertEquals(BigDecimal(2), number(obj, "gc_count"))
+    assertEquals(BigDecimal(3), number(obj, "gc_time_ms"))
+    assertTrue(number(obj, "process_cpu_ms") > 0)
+    assertEquals(BigDecimal(40), number(obj, "unification_calls"))
+    assertEquals(BigDecimal(25), number(obj, "unification_successes"))
+    assertEquals("left", text(obj, "loop_detection"))
+    assertEquals(BigDecimal(4), number(obj, "max_repetitions"))
+    assertEquals(BigDecimal(0), number(obj, "loop_pruned_path"))
+    assertEquals(BigDecimal(7), number(obj, "loop_pruned_left"))
+    assertEquals(BigDecimal(2), number(obj, "deepening_passes"))
+    assertEquals(BigDecimal(1), number(obj, "final_repetitions"))
+    assertEquals("on", text(obj, "goal_check"))
   }
 
 
